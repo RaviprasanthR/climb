@@ -36,12 +36,15 @@ from climb.mail.domain.confirmations.readers import (
     ConfirmationJob,
 )
 from climb.mail.domain.mime import Flat
+from climb.mail.domain.updates.read import ReadUpdate, opening_of
+from climb.mail.domain.updates.when import read_when
 from climb.platform.llm.infra.calls_repo import CallsRepo, LlmCallRecord
 from climb.platform.llm.port import AiUnavailable, LlmPort, LlmRequest, RetryableLlmError
 from climb.platform.llm.prompts import PromptRegistry
 from climb.platform.llm.validation import TaskSpec, ValidatedLlm
 from climb.platform.untrusted.delimit import delimit
 from climb.prompts.read_application_email.v1.checks import rule_errors as confirmation_rules
+from climb.prompts.read_application_email.v2.checks import rule_errors as update_rules
 from climb.prompts.read_job_alert.v1.checks import rule_errors
 
 PROMPT_NAME: Final = "read_job_alert"
@@ -124,6 +127,8 @@ async def read_with_ai(
 
 
 CONFIRMATION_PROMPT: Final = "read_application_email"
+CONFIRMATION_VERSION: Final = 1  # the sender-list path of 004; v2 is the updates reader (007)
+UPDATE_VERSION: Final = 2
 
 
 async def ask_confirmation_ai(
@@ -141,7 +146,7 @@ async def ask_confirmation_ai(
 ) -> tuple[Kind | str, ConfirmationJob | None]:
     """Is this email a confirmation, and of which job (004 FR-007, research R4)? Only the subject
     and the cut opening lines are sent (FR-011). No usable answer counts as ``unsure``."""
-    prompt = prompts.load(CONFIRMATION_PROMPT)
+    prompt = prompts.load(CONFIRMATION_PROMPT, CONFIRMATION_VERSION)
     schema: type[BaseModel] = prompt.output_schema
     text = "\n".join([subject_of(raw), *cut([line.text for line in flat.lines])])
     request = LlmRequest(
@@ -192,6 +197,84 @@ async def read_confirmation_with_ai(
             flat,
             site=site,
             received=received,
+            run_id=run_id,
+            provider=deps.provider,
+        )
+    except (AiUnavailable, RetryableLlmError) as error:
+        raise MailAiUnavailableError(str(error)) from error
+
+
+async def ask_update_ai(
+    llm: LlmPort,
+    record: Callable[[LlmCallRecord], Awaitable[None]],
+    prompts: PromptRegistry,
+    subject: str,
+    lines: list[str],
+    sent: datetime,
+    *,
+    run_id: UUID | None = None,
+    provider: str = "openai",
+    tier: str = "fast",
+) -> ReadUpdate:
+    """What the AI makes of an email the rules could not place (007 FR-007, research R11).
+
+    Only the subject and the cut opening lines are sent (FR-002, FR-008). The answer is checked
+    against the email: company, role and time are words of the email, and the time is re-read by
+    the same reader as the rules use, so the AI never makes up a date. No usable answer is
+    ``unsure``. ``AiUnavailable`` and provider errors pass.
+    """
+    prompt = prompts.load(CONFIRMATION_PROMPT, UPDATE_VERSION)
+    schema: type[BaseModel] = prompt.output_schema
+    text = "\n".join([subject, *opening_of(lines)])
+    request = LlmRequest(
+        task=CONFIRMATION_PROMPT,
+        prompt=prompt.render(email_block=delimit("email_text", text).text),
+        output_schema=schema,
+        tier=tier,  # type: ignore[arg-type]
+        max_output_tokens=prompt.version.max_output_tokens,
+    )
+    chain = ValidatedLlm(llm, record, provider=provider)
+    answered = await chain.run(
+        request,
+        TaskSpec(
+            fallback=lambda: schema.model_validate({"kind": "unsure"}),
+            rules=update_rules(text),
+        ),
+        run_id=run_id,
+    )
+    out: Any = answered.value
+    if answered.outcome == "fallback" or out.kind != "update":
+        return ReadUpdate("unsure" if answered.outcome == "fallback" else out.kind, read_by="ai")
+    when = read_when("", [out.interview_at_text], sent) if out.interview_at_text else None
+    return ReadUpdate(
+        "update",
+        out.event,
+        out.company and out.company[:COMPANY_MAX],
+        out.role and out.role[:TITLE_MAX],
+        out.round_number,
+        when,
+        read_by="ai",
+    )
+
+
+async def read_update_with_ai(
+    deps: MailAiDeps, subject: str, lines: list[str], sent: datetime, *, run_id: UUID
+) -> ReadUpdate:
+    """Raises ``MailAiUnavailableError`` when the AI cannot be asked (the email waits)."""
+
+    async def record(call: LlmCallRecord) -> None:
+        async with deps.sessions() as session:
+            await CallsRepo(session).record(call)
+            await session.commit()
+
+    try:
+        return await ask_update_ai(
+            deps.llm,
+            record,
+            deps.prompts,
+            subject,
+            lines,
+            sent,
             run_id=run_id,
             provider=deps.provider,
         )

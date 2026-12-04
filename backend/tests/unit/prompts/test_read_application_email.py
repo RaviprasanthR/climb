@@ -20,8 +20,13 @@ EMAIL = (
 
 
 def test_registry_loads_the_agreed_settings() -> None:
-    version = PromptRegistry(PROMPTS).load("read_application_email").version
+    version = PromptRegistry(PROMPTS).load("read_application_email", 1).version
     assert (version.name, version.version, version.tier) == ("read_application_email", 1, "fast")
+
+
+def test_007_the_latest_version_is_the_updates_reader() -> None:
+    version = PromptRegistry(PROMPTS).load("read_application_email").version
+    assert (version.version, version.tier) == (2, "fast")
 
 
 def test_FR007_schema_is_strict() -> None:
