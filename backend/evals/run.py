@@ -567,6 +567,42 @@ def _main_confirmations(
     return 0 if all(r.passes for r in reports) else 3
 
 
+def _main_application_updates(
+    args: argparse.Namespace,
+    specs: list[tuple[str, str]],
+    catalog: ModelCatalog,
+    llm_for: Callable[[str], LlmPort] | None,
+    today: Callable[[], str],
+) -> int:
+    """007 SC-001: the AI step on 60 hard cases, and the rules plus the AI on the whole corpus."""
+    from evals.application_updates.hard import HARD_IDS
+    from evals.application_updates.runner import evaluate as evaluate_updates
+    from evals.application_updates.runner import render_report as render_updates
+
+    print(
+        f"This run uses your AI credit ({len(HARD_IDS)} emails per model, one call each, "
+        "plus the few the rules cannot place in the whole-corpus run)."
+    )
+    if not args.yes:
+        print("Nothing was sent. Re-run with --yes to run the eval.")
+        return 2
+    build = llm_for or _real_llm_for(catalog)
+    try:
+        reports = [
+            asyncio.run(evaluate_updates(build(model), tier=label, model=model))
+            for label, model in specs
+        ]
+    except AiUnavailable as exc:
+        print(f"Stopped: the AI is unavailable ({exc}). Check OPENAI_API_KEY in .env.")
+        print("No report was written.")
+        return 1
+    args.reports_dir.mkdir(parents=True, exist_ok=True)
+    out = args.reports_dir / f"application_updates-{today()}.md"
+    out.write_text(render_updates(reports, day=today()), encoding="utf-8")
+    print(f"Report written to {out}")
+    return 0 if all(r.passes for r in reports) else 3
+
+
 def _main_posting_identity(
     args: argparse.Namespace,
     specs: list[tuple[str, str]],
@@ -634,6 +670,7 @@ def main(
             "read_job_alert",
             "mikasa",
             "confirmations",
+            "application_updates",
             "posting_identity",
         ],
     )
@@ -682,6 +719,8 @@ def main(
         return _main_mikasa(args, specs, catalog, llm_for, today)
     if args.eval == "confirmations":
         return _main_confirmations(args, specs, catalog, llm_for, today)
+    if args.eval == "application_updates":
+        return _main_application_updates(args, specs, catalog, llm_for, today)
     if args.eval == "posting_identity":
         return _main_posting_identity(args, specs, catalog, llm_for, today)
 
