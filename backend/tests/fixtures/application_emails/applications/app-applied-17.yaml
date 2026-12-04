@@ -1,0 +1,28 @@
+id: app-applied-17
+group: application
+system: company
+sender: Kwik Commerce <recruiting@kwik-commerce.example.invalid>
+subject: 'Application submitted: Data Engineer | Kwik Commerce'
+date: Thu, 19 Nov 2026 10:12:00 +0800
+format: html
+body: |-
+  Hi there,
+
+  Your application has been submitted.
+
+  Role: Data Engineer
+  Company: Kwik Commerce
+
+  Sincerely,
+  Kwik Commerce Recruiting
+
+  © 2026 Kwik Commerce. All rights reserved.
+expected:
+  kind: job
+  event: applied
+  company: Kwik Commerce
+  role: Data Engineer
+  job:
+    company: Kwik Commerce
+    title: Data Engineer
+message_id: <app-applied-17@mail.kwik-commerce.example.invalid>

@@ -1,0 +1,32 @@
+id: app-personal-07
+group: application
+system: workable
+sender: Stark Mobility <no-reply@workablemail.com>
+subject: 'Confirmation: QA Engineer application'
+date: Tue, 17 Nov 2026 13:12:00 +0530
+format: html
+body: |-
+  Hello, this is to let you know we received your application to Stark Mobility for the QA Engineer role.
+
+  Sincerely,
+  Stark Mobility Recruiting
+
+  Here's a copy of your application data
+  Personal information
+  Name Jane Doe
+  Email jane.doe@example.invalid
+  Phone +91 90000 00000
+  Resume jane_doe_resume.pdf
+  Answers
+  What is your notice period? 30 days
+  What is your current CTC? 15 LPA
+expected:
+  kind: job
+  event: applied
+  company: Stark Mobility
+  role: QA Engineer
+  job:
+    company: Stark Mobility
+    title: QA Engineer II
+personal: true
+message_id: <app-personal-07@mail.workablemail.com>

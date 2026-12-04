@@ -1,0 +1,16 @@
+id: look-orders-03
+group: lookalike
+system: lookalike
+sender: FoodNow <hello@foodnow.example.invalid>
+subject: Unfortunately an item is out of stock
+date: Fri, 27 Nov 2026 11:47:00 -0500
+format: text
+body: |-
+  Unfortunately one item in your order is out of stock. We will refund it within 3 days.
+
+  This is an automated message.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-03@mail.foodnow.example.invalid>

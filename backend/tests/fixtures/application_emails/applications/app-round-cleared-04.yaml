@@ -1,0 +1,28 @@
+id: app-round-cleared-04
+group: application
+system: company
+sender: Hiring Team at Massive Payments <hr@massive-payments.example.invalid>
+subject: Congratulations on passing round 2
+date: Wed, 04 Nov 2026 16:30:00 +0000
+format: html
+body: |-
+  Well done, you completed round 2 successfully.
+
+  Round 3 will be held 2026-11-09 17:45 SGT.
+
+  Thanks,
+  The Massive Payments Hiring Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: round_cleared
+  company: Massive Payments
+  role: null
+  interview_at: '2026-11-09T17:45:00+08:00'
+  round_kind: null
+  round_number: 3
+  job:
+    company: Massive Payments
+    title: Data Analyst - Platform
+message_id: <app-round-cleared-04@mail.massive-payments.example.invalid>

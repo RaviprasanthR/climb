@@ -1,0 +1,32 @@
+id: app-interview-13
+group: application
+system: naukri
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: Interview invitation - QA Engineer at Prestige Games
+date: Fri, 06 Nov 2026 10:12:00 +0800
+format: text
+body: |-
+  Dear Jane,
+
+  We would like to invite you to a HR discussion interview for the QA Engineer position.
+
+  When: Wednesday, November 11th at 2:00 PM UTC
+
+  A calendar invite will follow.
+
+  Thank you,
+  Prestige Games
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: interview
+  company: Prestige Games
+  role: QA Engineer
+  interview_at: '2026-11-11T14:00:00+00:00'
+  round_kind: hr
+  round_number: null
+  job:
+    company: Prestige Games
+    title: QA Engineer
+message_id: <app-interview-13@mail.naukri.com>

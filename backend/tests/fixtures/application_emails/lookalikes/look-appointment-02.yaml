@@ -1,0 +1,13 @@
+id: look-appointment-02
+group: lookalike
+system: lookalike
+sender: Licence Office <no-reply@licence-office.example.invalid>
+subject: Driving test interview scheduled
+date: Mon, 23 Nov 2026 16:12:00 +0800
+format: text
+body: Your driving licence interview is scheduled for Thursday 17 December. Bring your learner permit.
+lookalike_group: appointment
+expected:
+  kind: not_job
+  job: null
+message_id: <look-appointment-02@mail.licence-office.example.invalid>

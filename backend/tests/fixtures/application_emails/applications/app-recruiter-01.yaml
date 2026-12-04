@@ -1,0 +1,28 @@
+id: app-recruiter-01
+group: application
+system: recruiter
+sender: Sam Reyes <sam.reyes@mailbox.example.invalid>
+subject: 'Acme Robotics: phone screen'
+date: Fri, 27 Nov 2026 09:30:00 +0000
+format: html
+body: |-
+  Hello Jane Doe,
+
+  We would like to set up a phone screen for the Android Developer position on Monday, 30 November 2026 at 9:00 AM JST.
+
+  It will take about 30 minutes.
+
+  Best regards,
+  Acme Robotics Talent Team
+
+  © 2026 Acme Robotics. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Acme Robotics
+  role: Android Developer
+  interview_at: '2026-11-30T09:00:00+09:00'
+  round_kind: null
+  round_number: null
+  job: null
+message_id: <app-recruiter-01@mail.mailbox.example.invalid>

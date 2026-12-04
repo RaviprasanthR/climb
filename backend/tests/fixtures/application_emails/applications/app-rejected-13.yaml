@@ -1,0 +1,25 @@
+id: app-rejected-13
+group: application
+system: indeed
+sender: Indeed Apply <no-reply@indeed.com>
+subject: Application update
+date: Thu, 05 Nov 2026 11:47:00 +0000
+format: text
+body: |-
+  Hi Jane,
+
+  Thank you for applying to Bluth Homes Tech. At this time we are not able to move forward with your candidacy.
+
+  Regards,
+  Bluth Homes Tech HR
+
+  © 2026 Bluth Homes Tech. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Bluth Homes Tech
+  role: null
+  job:
+    company: Bluth Homes Tech
+    title: DevOps Engineer
+message_id: <app-rejected-13@mail.indeed.com>

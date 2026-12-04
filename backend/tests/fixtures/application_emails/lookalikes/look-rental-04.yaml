@@ -1,0 +1,13 @@
+id: look-rental-04
+group: lookalike
+system: lookalike
+sender: Tenant Desk <desk@cityrentals.example.invalid>
+subject: 'Tenancy application: reference check'
+date: Tue, 10 Nov 2026 14:00:00 +0800
+format: text
+body: We are running reference checks as the next step for your tenancy application.
+lookalike_group: rental
+expected:
+  kind: not_job
+  job: null
+message_id: <look-rental-04@mail.cityrentals.example.invalid>

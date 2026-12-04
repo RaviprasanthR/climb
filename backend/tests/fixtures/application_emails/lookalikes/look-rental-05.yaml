@@ -1,0 +1,18 @@
+id: look-rental-05
+group: lookalike
+system: lookalike
+sender: Lettings Team <lets@greenview-homes.example.invalid>
+subject: Parking permit application received
+date: Mon, 16 Nov 2026 18:30:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  Your parking permit application has been received. Processing may take 10 days.
+
+  Unsubscribe | Privacy policy
+lookalike_group: rental
+expected:
+  kind: not_job
+  job: null
+message_id: <look-rental-05@mail.greenview-homes.example.invalid>

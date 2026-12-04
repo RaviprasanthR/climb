@@ -1,0 +1,34 @@
+id: app-personal-10
+group: application
+system: smartrecruiters
+sender: Gringotts Fintech <no-reply@smartrecruiters.com>
+subject: Video interview scheduled
+date: Tue, 03 Nov 2026 13:47:00 +0530
+format: html
+body: |-
+  Hi there,
+
+  Your video interview for iOS Engineer at Gringotts Fintech is set for a time we will confirm shortly. Please join five minutes early.
+
+  Here's a copy of your application data
+  Personal information
+  Name Jane Doe
+  Email jane.doe@example.invalid
+  Phone +91 90000 00000
+  Resume jane_doe_resume.pdf
+  Answers
+  What is your notice period? 30 days
+  What is your current CTC? 15 LPA
+expected:
+  kind: job
+  event: interview
+  company: Gringotts Fintech
+  role: iOS Engineer
+  interview_at: null
+  round_kind: null
+  round_number: null
+  job:
+    company: Gringotts Fintech
+    title: iOS Engineer (Remote)
+personal: true
+message_id: <app-personal-10@mail.smartrecruiters.com>

@@ -1,0 +1,18 @@
+id: look-appointment-06
+group: lookalike
+system: lookalike
+sender: Bright Smiles Dental <desk@brightsmiles.example.invalid>
+subject: 'Reminder: your appointment tomorrow'
+date: Mon, 23 Nov 2026 08:00:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  This is a reminder about your appointment tomorrow.
+
+  This is an automated message.
+lookalike_group: appointment
+expected:
+  kind: not_job
+  job: null
+message_id: <look-appointment-06@mail.brightsmiles.example.invalid>

@@ -1,0 +1,16 @@
+id: look-course-05
+group: lookalike
+system: lookalike
+sender: SkillBridge <learn@skillbridge.example.invalid>
+subject: Your enrolment application
+date: Mon, 09 Nov 2026 09:47:00 +0100
+format: html
+body: |-
+  Thank you for applying to the Data Science programme. Your application is being reviewed.
+
+  This is an automated message.
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-05@mail.skillbridge.example.invalid>

@@ -1,0 +1,21 @@
+id: app-rejected-30
+group: application
+system: company
+sender: Monarch Media Talent Acquisition <talent@monarch-media.example.invalid>
+subject: Your application was not shortlisted
+date: Mon, 23 Nov 2026 14:12:00 +0000
+format: html
+body: |-
+  Monarch Media has reviewed your application for Data Engineer and it was not shortlisted this time.
+
+  Thanks,
+  The Monarch Media Hiring Team
+expected:
+  kind: job
+  event: rejected
+  company: Monarch Media
+  role: Data Engineer
+  job:
+    company: Monarch Media
+    title: Data Engineer - Platform
+message_id: <app-rejected-30@mail.monarch-media.example.invalid>

@@ -1,0 +1,16 @@
+id: look-bulk_recruiter-01
+group: lookalike
+system: lookalike
+sender: TalentBridge Staffing <jobs@talentbridge-staffing.example.invalid>
+subject: Urgent openings for Java developers
+date: Mon, 02 Nov 2026 08:12:00 +0000
+format: html
+body: |-
+  Dear candidate, we have 40 openings with top MNC clients in Pune and Bengaluru. Reply with your resume to be considered for interviews.
+
+  Unsubscribe | Privacy policy
+lookalike_group: bulk_recruiter
+expected:
+  kind: alert
+  job: null
+message_id: <look-bulk_recruiter-01@mail.talentbridge-staffing.example.invalid>

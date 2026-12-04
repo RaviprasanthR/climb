@@ -1,0 +1,27 @@
+id: app-rejected-01
+group: application
+system: icims
+sender: Cyberdyne Analytics Careers <noreply@icims.com>
+subject: Update on your application to Cyberdyne Analytics
+date: Mon, 30 Nov 2026 16:47:00 -0500
+format: text
+body: |-
+  Dear Candidate,
+
+  Thank you for your interest in the Engineering Manager role.
+
+  Unfortunately, we will not be moving forward with your application at this time.
+
+  Thank you,
+  Cyberdyne Analytics
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Cyberdyne Analytics
+  role: Engineering Manager
+  job:
+    company: Cyberdyne Analytics
+    title: Engineering Manager
+message_id: <app-rejected-01@mail.icims.com>

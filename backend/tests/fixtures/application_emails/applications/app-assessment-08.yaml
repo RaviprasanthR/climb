@@ -1,0 +1,24 @@
+id: app-assessment-08
+group: application
+system: breezy
+sender: Pied Pipeline <no-reply@breezy.hr>
+subject: Aptitude test for Customer Success Manager
+date: Tue, 17 Nov 2026 14:47:00 +0100
+format: text
+body: |-
+  Hi there,
+
+  You are invited to an aptitude and reasoning test as part of the selection for Customer Success Manager at Pied Pipeline.
+
+  https://assess.pied-pipeline.example.invalid/t/479786
+
+  © 2026 Pied Pipeline. All rights reserved.
+expected:
+  kind: job
+  event: assessment
+  company: Pied Pipeline
+  role: Customer Success Manager
+  job:
+    company: Pied Pipeline
+    title: Customer Success Manager II
+message_id: <app-assessment-08@mail.breezy.hr>

@@ -1,0 +1,25 @@
+id: app-rejected-29
+group: application
+system: naukri
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: Application update
+date: Thu, 12 Nov 2026 11:47:00 +0100
+format: text
+body: |-
+  Hi Jane,
+
+  Thank you for applying to Gringotts Fintech. At this time we are not able to move forward with your candidacy.
+
+  Best regards,
+  Gringotts Fintech Talent Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Gringotts Fintech
+  role: null
+  job:
+    company: Gringotts Fintech
+    title: Technical Writer II
+message_id: <app-rejected-29@mail.naukri.com>

@@ -1,0 +1,18 @@
+id: look-loan-06
+group: lookalike
+system: lookalike
+sender: QuickCash Lending <support@quickcash-lending.example.invalid>
+subject: Interview with your loan officer
+date: Tue, 10 Nov 2026 11:00:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  Your interview with a loan officer is scheduled for Wednesday 16 December at 11:00 AM. Bring your ID and proof of address.
+
+  Unsubscribe | Privacy policy
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-06@mail.quickcash-lending.example.invalid>

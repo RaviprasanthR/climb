@@ -1,0 +1,143 @@
+id: m10
+group: multi
+company: Stark Mobility
+role: Android Developer
+job:
+  company: Stark Mobility
+  title: Android Developer
+emails:
+- step: 1
+  id: m10-01
+  system: indeed
+  account: job_search
+  sender: Indeed Apply <no-reply@indeed.com>
+  subject: 'Indeed Application: Android Developer'
+  date: Mon, 02 Nov 2026 09:00:00 +0530
+  message_id: <m10-01@mail.indeed.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application for Android Developer at Stark Mobility has been submitted.
+
+    Best regards,
+    Stark Mobility Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m10-02
+  system: company
+  account: job_search
+  sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
+  subject: Interview invitation - Android Developer at Stark Mobility
+  date: Mon, 09 Nov 2026 09:00:00 +0530
+  message_id: <m10-02@mail.stark-mobility.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We would like to invite you to a technical interview for the Android Developer position.
+
+    When: Monday, 16 November 2026 at 3:00 PM IST
+
+    Best regards,
+    Stark Mobility Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-16T15:00:00+05:30'
+- step: 3
+  id: m10-03
+  system: company
+  account: job_search
+  sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
+  subject: 'Reminder: your interview'
+  date: Sun, 15 Nov 2026 09:00:00 +0530
+  message_id: <m10-03@mail.stark-mobility.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    This is a reminder about your upcoming technical interview with Stark Mobility on Monday, 16 November 2026 at 3:00 PM IST.
+
+    Best regards,
+    Stark Mobility Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-16T15:00:00+05:30'
+- step: 4
+  id: m10-04
+  system: company
+  account: job_search
+  sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
+  subject: 'Update: you''re through to round 2'
+  date: Tue, 17 Nov 2026 09:00:00 +0530
+  message_id: <m10-04@mail.stark-mobility.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    You cleared the technical round. Round 2, a managerial discussion, is on Thursday, 26 November 2026 at 4:00 PM IST.
+
+    Best regards,
+    Stark Mobility Talent Team
+  expected:
+    kind: job
+    event: round_cleared
+    interview_at: '2026-11-26T16:00:00+05:30'
+    round_number: 2
+- step: 5
+  id: m10-05
+  system: company
+  account: job_search
+  sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
+  subject: Interview rescheduled
+  date: Mon, 23 Nov 2026 09:00:00 +0530
+  message_id: <m10-05@mail.stark-mobility.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your round 2 managerial interview has been rescheduled to Friday, 27 November 2026 at 11:00 AM IST.
+
+    Best regards,
+    Stark Mobility Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-27T11:00:00+05:30'
+    round_number: 2
+- step: 6
+  id: m10-06
+  system: company
+  account: job_search
+  sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
+  subject: Your offer of employment
+  date: Mon, 30 Nov 2026 09:00:00 +0530
+  message_id: <m10-06@mail.stark-mobility.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    On behalf of Stark Mobility, we are happy to extend an offer of employment for the role of Android Developer.
+
+    Best regards,
+    Stark Mobility Talent Team
+  expected:
+    kind: job
+    event: offer
+final:
+  jobs: 1
+  outcome: offer
+  outcome_on: '2026-11-30'
+  rounds:
+  - number: 1
+    kind: technical
+    state: cleared
+    at: '2026-11-16T15:00:00+05:30'
+  - number: 2
+    kind: managerial
+    state: cleared
+    at: '2026-11-27T11:00:00+05:30'

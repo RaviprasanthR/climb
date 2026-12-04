@@ -1,0 +1,25 @@
+id: app-applied-14
+group: application
+system: company
+sender: Globex Careers <hiring@globex.example.invalid>
+subject: 'Globex - Application received: Machine Learning Engineer'
+date: Tue, 10 Nov 2026 11:00:00 -0500
+format: text
+body: |-
+  We have received your application for Machine Learning Engineer.
+
+  You can expect to hear from us within two weeks.
+
+  Warm wishes,
+  People Operations, Globex
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: applied
+  company: Globex
+  role: Machine Learning Engineer
+  job:
+    company: Globex
+    title: Machine Learning Engineer II
+message_id: <app-applied-14@mail.globex.example.invalid>

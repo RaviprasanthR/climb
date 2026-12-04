@@ -1,0 +1,16 @@
+id: look-visa-06
+group: lookalike
+system: lookalike
+sender: Passport Seva Desk <noreply@passport-desk.example.invalid>
+subject: 'Work permit application: status changed'
+date: Wed, 25 Nov 2026 08:30:00 +0100
+format: html
+body: |-
+  Your work permit application status changed to: in review. This is an automated notice from the immigration portal.
+
+  This is an automated message.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-06@mail.passport-desk.example.invalid>

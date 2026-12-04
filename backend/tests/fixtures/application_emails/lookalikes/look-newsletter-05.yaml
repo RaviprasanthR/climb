@@ -1,0 +1,16 @@
+id: look-newsletter-05
+group: lookalike
+system: lookalike
+sender: Career Weekly <digest@careerweekly.example.invalid>
+subject: What to do when you get a rejection
+date: Thu, 12 Nov 2026 10:12:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Getting a rejection email is never easy. Here are five ways to bounce back and improve your next application.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-05@mail.careerweekly.example.invalid>

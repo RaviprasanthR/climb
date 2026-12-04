@@ -1,0 +1,25 @@
+id: app-applied-02
+group: application
+system: workable
+sender: Oscorp Biotech <no-reply@workablemail.com>
+subject: 'Oscorp Biotech - Application received: Site Reliability Engineer'
+date: Mon, 16 Nov 2026 09:30:00 +0530
+format: text
+body: |-
+  Dear Candidate,
+
+  We have received your application for Site Reliability Engineer.
+
+  You can expect to hear from us within two weeks.
+
+  Thanks,
+  The Oscorp Biotech Hiring Team
+expected:
+  kind: job
+  event: applied
+  company: Oscorp Biotech
+  role: Site Reliability Engineer
+  job:
+    company: Oscorp Biotech
+    title: Site Reliability Engineer II
+message_id: <app-applied-02@mail.workablemail.com>

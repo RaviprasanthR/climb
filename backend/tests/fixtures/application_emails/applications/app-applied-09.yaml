@@ -1,0 +1,25 @@
+id: app-applied-09
+group: application
+system: icims
+sender: Aperture Cloudworks Careers <noreply@icims.com>
+subject: Your Aperture Cloudworks application has been received
+date: Mon, 30 Nov 2026 18:47:00 +0530
+format: html
+body: |-
+  Dear Jane,
+
+  Thank you for applying to Aperture Cloudworks.
+
+  We are excited that you are interested in the Customer Success Manager role.
+
+  Regards,
+  Aperture Cloudworks HR
+expected:
+  kind: job
+  event: applied
+  company: Aperture Cloudworks
+  role: Customer Success Manager
+  job:
+    company: Aperture Cloudworks
+    title: Customer Success Manager (Remote)
+message_id: <app-applied-09@mail.icims.com>

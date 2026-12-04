@@ -1,0 +1,16 @@
+id: look-promo-01
+group: lookalike
+system: lookalike
+sender: Deals Daily <deals@dealsdaily.example.invalid>
+subject: Special offer just for you
+date: Tue, 01 Dec 2026 10:47:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  We are pleased to offer you 25% off everything this weekend. Shop now.
+lookalike_group: promo
+expected:
+  kind: not_job
+  job: null
+message_id: <look-promo-01@mail.dealsdaily.example.invalid>

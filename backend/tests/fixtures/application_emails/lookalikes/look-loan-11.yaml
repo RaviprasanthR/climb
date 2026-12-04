@@ -1,0 +1,18 @@
+id: look-loan-11
+group: lookalike
+system: lookalike
+sender: Riverbank Credit <no-reply@riverbank-credit.example.invalid>
+subject: 'Application update: business account'
+date: Mon, 30 Nov 2026 11:12:00 +0100
+format: text
+body: |-
+  Dear customer,
+
+  Your application for a business current account has moved to the next step: identity verification.
+
+  This is an automated message.
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-11@mail.riverbank-credit.example.invalid>

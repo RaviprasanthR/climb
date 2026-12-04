@@ -1,0 +1,21 @@
+id: app-foreign-1
+group: application
+system: personio
+sender: Pied Pipeline <no-reply@personio.de>
+subject: Bewerbung bei Pied Pipeline
+date: Thu, 19 Nov 2026 16:47:00 -0500
+format: text
+body: |-
+  Hallo Jane,
+
+  vielen Dank für Ihre Bewerbung als Engineering Manager. Leider müssen wir Ihnen mitteilen, dass wir Ihre Bewerbung nicht weiter berücksichtigen können.
+needs_ai: true
+expected:
+  kind: job
+  event: rejected
+  company: Pied Pipeline
+  role: Engineering Manager
+  job:
+    company: Pied Pipeline
+    title: Engineering Manager
+message_id: <app-foreign-1@mail.personio.de>

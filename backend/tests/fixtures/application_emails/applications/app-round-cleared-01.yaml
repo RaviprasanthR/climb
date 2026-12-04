@@ -1,0 +1,28 @@
+id: app-round-cleared-01
+group: application
+system: jobvite
+sender: Stark Mobility Recruiting <no-reply@jobvite.com>
+subject: Great news! You've cleared the managerial round
+date: Thu, 26 Nov 2026 14:30:00 +0530
+format: text
+body: |-
+  Hi there,
+
+  Congratulations, you cleared the managerial round for Security Engineer at Stark Mobility.
+
+  Your next round is Friday, November 27th at 2:00 PM GMT.
+
+  Thank you,
+  Stark Mobility
+expected:
+  kind: job
+  event: round_cleared
+  company: Stark Mobility
+  role: Security Engineer
+  interview_at: '2026-11-27T14:00:00+00:00'
+  round_kind: managerial
+  round_number: null
+  job:
+    company: Stark Mobility
+    title: Security Engineer II
+message_id: <app-round-cleared-01@mail.jobvite.com>

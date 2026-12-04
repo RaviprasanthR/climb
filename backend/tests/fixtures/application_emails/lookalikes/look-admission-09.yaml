@@ -1,0 +1,16 @@
+id: look-admission-09
+group: lookalike
+system: lookalike
+sender: Graduate School <apply@lakeside-college.example.invalid>
+subject: 'Financial aid application: documents missing'
+date: Fri, 06 Nov 2026 18:00:00 +0000
+format: html
+body: |-
+  Dear customer,
+
+  Your financial aid application needs one more document to move forward.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-09@mail.lakeside-college.example.invalid>

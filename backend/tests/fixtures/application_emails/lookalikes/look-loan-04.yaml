@@ -1,0 +1,16 @@
+id: look-loan-04
+group: lookalike
+system: lookalike
+sender: First Maple Bank <loans@firstmaple-bank.example.invalid>
+subject: 'Application received: home loan'
+date: Fri, 27 Nov 2026 13:47:00 +0530
+format: html
+body: |-
+  Thank you for your home loan application. Your reference number is RF4912700. Our officer will call you to discuss next steps.
+
+  Unsubscribe | Privacy policy
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-04@mail.firstmaple-bank.example.invalid>

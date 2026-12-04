@@ -1,0 +1,26 @@
+id: app-recruiter-03
+group: application
+system: recruiter
+sender: Maya Iyer <maya.iyer@mailbox.example.invalid>
+subject: 'Reminder: your interview'
+date: Wed, 18 Nov 2026 08:12:00 +0530
+format: html
+body: |-
+  Dear Candidate,
+
+  This is a reminder about your upcoming system design interview with Aperture Cloudworks on Wednesday, November 25th at 10:00 AM GMT.
+
+  Best regards,
+  Aperture Cloudworks Talent Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: interview
+  company: Aperture Cloudworks
+  role: null
+  interview_at: '2026-11-25T10:00:00+00:00'
+  round_kind: technical
+  round_number: null
+  job: null
+message_id: <app-recruiter-03@mail.mailbox.example.invalid>

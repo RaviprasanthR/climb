@@ -1,0 +1,23 @@
+id: app-offer-03
+group: application
+system: taleo
+sender: Monarch Media Careers <donotreply@taleo.net>
+subject: Your offer of employment
+date: Tue, 24 Nov 2026 16:30:00 +0000
+format: html
+body: |-
+  Hi Jane,
+
+  On behalf of Monarch Media, we are happy to extend an offer of employment for the role of Customer Success Manager.
+
+  Best regards,
+  Monarch Media Talent Team
+expected:
+  kind: job
+  event: offer
+  company: Monarch Media
+  role: Customer Success Manager
+  job:
+    company: Monarch Media
+    title: Customer Success Manager II
+message_id: <app-offer-03@mail.taleo.net>

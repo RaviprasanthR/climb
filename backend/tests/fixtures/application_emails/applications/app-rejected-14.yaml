@@ -1,0 +1,25 @@
+id: app-rejected-14
+group: application
+system: darwinbox
+sender: Soylent Labs HR Team <noreply@darwinbox.in>
+subject: Your application was not shortlisted
+date: Mon, 02 Nov 2026 14:00:00 +0530
+format: html
+body: |-
+  Hi there,
+
+  Soylent Labs has reviewed your application for Full Stack Developer and it was not shortlisted this time.
+
+  Thanks,
+  The Soylent Labs Hiring Team
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: rejected
+  company: Soylent Labs
+  role: Full Stack Developer
+  job:
+    company: Soylent Labs
+    title: Full Stack Developer
+message_id: <app-rejected-14@mail.darwinbox.in>

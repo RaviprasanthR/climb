@@ -1,0 +1,16 @@
+id: look-membership-03
+group: lookalike
+system: lookalike
+sender: Book Circle <club@bookcircle.example.invalid>
+subject: Unfortunately your card was declined
+date: Tue, 17 Nov 2026 13:47:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  Unfortunately your payment for the membership was declined. Update your card to continue.
+lookalike_group: membership
+expected:
+  kind: not_job
+  job: null
+message_id: <look-membership-03@mail.bookcircle.example.invalid>

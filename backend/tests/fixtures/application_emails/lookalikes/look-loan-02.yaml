@@ -1,0 +1,18 @@
+id: look-loan-02
+group: lookalike
+system: lookalike
+sender: Riverbank Credit <no-reply@riverbank-credit.example.invalid>
+subject: Update on your credit card application
+date: Tue, 24 Nov 2026 11:47:00 +0530
+format: html
+body: |-
+  Hello,
+
+  Thank you for applying for the Platinum card. Your application is under review and we will update you within 3 working days.
+
+  This is an automated message.
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-02@mail.riverbank-credit.example.invalid>

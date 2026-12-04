@@ -1,0 +1,23 @@
+id: app-assessment-05
+group: application
+system: greenhouse
+sender: Oscorp Biotech <no-reply@greenhouse.io>
+subject: Please complete the following assessment
+date: Mon, 16 Nov 2026 10:00:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  To move forward with your application for Data Analyst, we need you to complete a short skills assessment: https://assess.oscorp-biotech.example.invalid/t/188012
+
+  Best regards,
+  Oscorp Biotech Talent Team
+expected:
+  kind: job
+  event: assessment
+  company: Oscorp Biotech
+  role: Data Analyst
+  job:
+    company: Oscorp Biotech
+    title: Data Analyst - Platform
+message_id: <app-assessment-05@mail.greenhouse.io>

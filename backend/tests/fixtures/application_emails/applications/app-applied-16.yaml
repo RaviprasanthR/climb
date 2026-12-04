@@ -1,0 +1,25 @@
+id: app-applied-16
+group: application
+system: breezy
+sender: Blue Sun Logistics <no-reply@breezy.hr>
+subject: We got your application!
+date: Fri, 06 Nov 2026 11:47:00 -0500
+format: html
+body: |-
+  Dear Jane,
+
+  Thanks for your interest in Blue Sun Logistics. Your application for Technical Writer is in.
+
+  A recruiter will take a look and get back to you.
+
+  Warm wishes,
+  People Operations, Blue Sun Logistics
+expected:
+  kind: job
+  event: applied
+  company: Blue Sun Logistics
+  role: Technical Writer
+  job:
+    company: Blue Sun Logistics
+    title: Technical Writer - Platform
+message_id: <app-applied-16@mail.breezy.hr>

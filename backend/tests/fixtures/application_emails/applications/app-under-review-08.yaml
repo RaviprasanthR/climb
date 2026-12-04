@@ -1,0 +1,23 @@
+id: app-under-review-08
+group: application
+system: workable
+sender: Stark Mobility <no-reply@workablemail.com>
+subject: Application viewed
+date: Mon, 09 Nov 2026 13:30:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Stark Mobility viewed your application for Security Engineer.
+
+  Sincerely,
+  Stark Mobility Recruiting
+expected:
+  kind: job
+  event: under_review
+  company: Stark Mobility
+  role: Security Engineer
+  job:
+    company: Stark Mobility
+    title: Security Engineer
+message_id: <app-under-review-08@mail.workablemail.com>

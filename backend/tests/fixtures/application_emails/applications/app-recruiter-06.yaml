@@ -1,0 +1,26 @@
+id: app-recruiter-06
+group: application
+system: recruiter
+sender: Jordan Lee <jordan.lee@mailbox.example.invalid>
+subject: Video interview scheduled
+date: Tue, 03 Nov 2026 16:12:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  Your video interview for DevOps Engineer at Gringotts Fintech is set for 11 November 2026, 10:00 UTC. Please join five minutes early.
+
+  Sincerely,
+  Gringotts Fintech Recruiting
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: interview
+  company: Gringotts Fintech
+  role: DevOps Engineer
+  interview_at: '2026-11-11T10:00:00+00:00'
+  round_kind: null
+  round_number: null
+  job: null
+message_id: <app-recruiter-06@mail.mailbox.example.invalid>

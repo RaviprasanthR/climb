@@ -1,0 +1,30 @@
+id: app-interview-05
+group: application
+system: workday
+sender: Stark Mobility Talent <donotreply@myworkday.com>
+subject: 'Stark Mobility: phone screen'
+date: Thu, 26 Nov 2026 18:47:00 +0000
+format: html
+body: |-
+  Hello Jane Doe,
+
+  We would like to set up a phone screen for the Senior Frontend Developer position on Wednesday, 2 December 2026 at 4:30 PM GMT.
+
+  It will take about 30 minutes.
+
+  Best regards,
+  Stark Mobility Talent Team
+
+  © 2026 Stark Mobility. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Stark Mobility
+  role: Senior Frontend Developer
+  interview_at: '2026-12-02T16:30:00+00:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Stark Mobility
+    title: Senior Frontend Developer II
+message_id: <app-interview-05@mail.myworkday.com>

@@ -1,0 +1,25 @@
+id: app-under-review-04
+group: application
+system: recruitee
+sender: Tyrell Software Hiring Team <no-reply@recruitee.com>
+subject: 'Application status: In review'
+date: Mon, 02 Nov 2026 14:12:00 +0530
+format: html
+body: |-
+  Hi there,
+
+  Status: In review
+  Role: Senior Frontend Developer
+  Company: Tyrell Software
+
+  Thank you,
+  Tyrell Software
+expected:
+  kind: job
+  event: under_review
+  company: Tyrell Software
+  role: Senior Frontend Developer
+  job:
+    company: Tyrell Software
+    title: Senior Frontend Developer - Platform
+message_id: <app-under-review-04@mail.recruitee.com>

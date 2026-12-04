@@ -1,0 +1,24 @@
+id: app-layout-rejected-2
+group: application
+system: lever
+sender: Initech Recruiting <no-reply@hire.lever.co>
+subject: Initech | Backend Engineer | Application update
+date: Thu, 05 Nov 2026 08:00:00 +0800
+format: html
+body: |-
+  APPLICATION UPDATE
+
+  Role: Backend Engineer
+  Company: Initech
+
+  Status: we have decided to pursue other candidates.
+layout: 2
+expected:
+  kind: job
+  event: rejected
+  company: Initech
+  role: Backend Engineer
+  job:
+    company: Initech
+    title: Backend Engineer
+message_id: <app-layout-rejected-2@mail.hire.lever.co>

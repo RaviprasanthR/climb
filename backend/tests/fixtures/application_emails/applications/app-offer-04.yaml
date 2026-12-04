@@ -1,0 +1,23 @@
+id: app-offer-04
+group: application
+system: breezy
+sender: Globex <no-reply@breezy.hr>
+subject: Congratulations! Offer for Business Analyst
+date: Tue, 03 Nov 2026 10:12:00 +0530
+format: html
+body: |-
+  After a great interview process, we would like to offer you the job.
+
+  Warm wishes,
+  People Operations, Globex
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: offer
+  company: Globex
+  role: Business Analyst
+  job:
+    company: Globex
+    title: Business Analyst
+message_id: <app-offer-04@mail.breezy.hr>

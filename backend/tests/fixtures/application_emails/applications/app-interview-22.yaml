@@ -1,0 +1,26 @@
+id: app-interview-22
+group: application
+system: breezy
+sender: Gringotts Fintech <no-reply@breezy.hr>
+subject: Video interview scheduled
+date: Thu, 05 Nov 2026 18:47:00 +0000
+format: text
+body: |-
+  Your video interview for Technical Writer at Gringotts Fintech is set for 6 November at 5:00 PM SGT. Please join five minutes early.
+
+  Warm wishes,
+  People Operations, Gringotts Fintech
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: interview
+  company: Gringotts Fintech
+  role: Technical Writer
+  interview_at: '2026-11-06T17:00:00+08:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Gringotts Fintech
+    title: Technical Writer
+message_id: <app-interview-22@mail.breezy.hr>

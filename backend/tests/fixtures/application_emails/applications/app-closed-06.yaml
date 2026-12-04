@@ -1,0 +1,23 @@
+id: app-closed-06
+group: application
+system: recruitee
+sender: Dunder Retail Hiring Team <no-reply@recruitee.com>
+subject: Application withdrawn
+date: Wed, 04 Nov 2026 10:47:00 +0000
+format: text
+body: |-
+  Hi Jane,
+
+  You have withdrawn your application for Senior Frontend Developer.
+
+  Warm wishes,
+  People Operations, Dunder Retail
+expected:
+  kind: job
+  event: closed
+  company: Dunder Retail
+  role: Senior Frontend Developer
+  job:
+    company: Dunder Retail
+    title: Senior Frontend Developer
+message_id: <app-closed-06@mail.recruitee.com>

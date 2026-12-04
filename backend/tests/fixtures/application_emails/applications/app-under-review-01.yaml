@@ -1,0 +1,20 @@
+id: app-under-review-01
+group: application
+system: keka
+sender: Gringotts Fintech Careers <noreply@keka.com>
+subject: Your application is under review
+date: Mon, 09 Nov 2026 13:47:00 +0000
+format: html
+body: |-
+  Your application for Technical Writer at Gringotts Fintech is currently being reviewed by our hiring team.
+
+  © 2026 Gringotts Fintech. All rights reserved.
+expected:
+  kind: job
+  event: under_review
+  company: Gringotts Fintech
+  role: Technical Writer
+  job:
+    company: Gringotts Fintech
+    title: Technical Writer
+message_id: <app-under-review-01@mail.keka.com>

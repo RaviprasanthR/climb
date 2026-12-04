@@ -1,0 +1,25 @@
+id: app-rejected-04
+group: application
+system: bamboohr
+sender: Hooli Cloud <no-reply@bamboohr.com>
+subject: An update from Hooli Cloud
+date: Fri, 13 Nov 2026 08:00:00 +0800
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Thank you for taking the time to interview with us. We won't be progressing your application any further.
+
+  Sincerely,
+  Hooli Cloud Recruiting
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: rejected
+  company: Hooli Cloud
+  role: null
+  job:
+    company: Hooli Cloud
+    title: Platform Engineer (Remote)
+message_id: <app-rejected-04@mail.bamboohr.com>

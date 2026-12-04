@@ -1,0 +1,25 @@
+id: app-closed-02
+group: application
+system: company
+sender: Hiring Team at Stark Mobility <talent@stark-mobility.example.invalid>
+subject: 'Update: requisition closed'
+date: Wed, 18 Nov 2026 09:00:00 +0530
+format: html
+body: |-
+  Dear Jane,
+
+  We have cancelled the requisition for Android Developer at Stark Mobility. Your application will not be processed further.
+
+  Regards,
+  Stark Mobility HR
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: closed
+  company: Stark Mobility
+  role: Android Developer
+  job:
+    company: Stark Mobility
+    title: Android Developer
+message_id: <app-closed-02@mail.stark-mobility.example.invalid>

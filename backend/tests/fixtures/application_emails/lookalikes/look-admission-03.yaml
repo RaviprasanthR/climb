@@ -1,0 +1,16 @@
+id: look-admission-03
+group: lookalike
+system: lookalike
+sender: Graduate School <apply@lakeside-college.example.invalid>
+subject: 'Scholarship application: outcome'
+date: Tue, 10 Nov 2026 16:47:00 +0530
+format: html
+body: |-
+  We regret to inform you that your scholarship application was not successful this year.
+
+  This is an automated message.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-03@mail.lakeside-college.example.invalid>

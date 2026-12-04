@@ -1,0 +1,25 @@
+id: app-offer-06
+group: application
+system: freshteam
+sender: Blue Sun Logistics HR <no-reply@freshteam.com>
+subject: Extending an offer
+date: Tue, 24 Nov 2026 09:12:00 +0530
+format: html
+body: |-
+  The team has asked me to extend you an offer for Backend Engineer.
+
+  Please review the terms and reply by Friday.
+
+  Regards,
+  Blue Sun Logistics HR
+
+  © 2026 Blue Sun Logistics. All rights reserved.
+expected:
+  kind: job
+  event: offer
+  company: Blue Sun Logistics
+  role: Backend Engineer
+  job:
+    company: Blue Sun Logistics
+    title: Backend Engineer
+message_id: <app-offer-06@mail.freshteam.com>

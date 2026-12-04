@@ -155,6 +155,7 @@ async def _run(session: AsyncSession, state: State) -> SearchRunRow:
 
 
 async def _rules(session: AsyncSession, run: SearchRunRow) -> SearchRules:
+    assert run.rule_set_id is not None  # only an updates check (007) has none, and it is no search
     row = await RuleSetsRepo(session).get(run.rule_set_id)
     assert row is not None
     return rules_from_dict(row.rules)

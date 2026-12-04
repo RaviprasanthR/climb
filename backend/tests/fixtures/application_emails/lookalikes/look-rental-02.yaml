@@ -1,0 +1,18 @@
+id: look-rental-02
+group: lookalike
+system: lookalike
+sender: Tenant Desk <desk@cityrentals.example.invalid>
+subject: Viewing and interview scheduled
+date: Wed, 25 Nov 2026 18:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  We have scheduled a viewing and a short tenant interview on Tuesday 15 December at 4 PM.
+
+  This is an automated message.
+lookalike_group: rental
+expected:
+  kind: not_job
+  job: null
+message_id: <look-rental-02@mail.cityrentals.example.invalid>

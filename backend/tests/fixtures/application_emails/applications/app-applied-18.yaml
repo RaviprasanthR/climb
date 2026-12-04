@@ -1,0 +1,25 @@
+id: app-applied-18
+group: application
+system: freshteam
+sender: Vandelay Systems HR <no-reply@freshteam.com>
+subject: Thank you for your interest in Vandelay Systems
+date: Tue, 10 Nov 2026 16:00:00 +0530
+format: text
+body: |-
+  Dear Candidate,
+
+  We appreciate you taking the time to apply for the Solutions Architect opening.
+
+  Best regards,
+  Vandelay Systems Talent Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: applied
+  company: Vandelay Systems
+  role: Solutions Architect
+  job:
+    company: Vandelay Systems
+    title: Solutions Architect
+message_id: <app-applied-18@mail.freshteam.com>

@@ -1,0 +1,27 @@
+id: app-personal-03
+group: application
+system: lever
+sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
+subject: Your application for Security Engineer
+date: Thu, 05 Nov 2026 14:12:00 +0530
+format: html
+body: |-
+  Hello Jane Doe,
+
+  This email confirms that your application for the role of Security Engineer at Tyrell Software was submitted successfully.
+
+  Profile
+  Name: Jane Doe
+  Phone: +91 90000 00000
+  LinkedIn profile: linkedin.com/in/jane-doe-synthetic
+  Date of birth: 01/01/1990
+expected:
+  kind: job
+  event: applied
+  company: Tyrell Software
+  role: Security Engineer
+  job:
+    company: Tyrell Software
+    title: Security Engineer
+personal: true
+message_id: <app-personal-03@mail.hire.lever.co>

@@ -1,0 +1,27 @@
+id: app-applied-20
+group: application
+system: zohorecruit
+sender: Bluth Homes Tech Recruitment <no-reply@zohorecruit.com>
+subject: DevOps Engineer at Bluth Homes Tech - we received your application
+date: Mon, 23 Nov 2026 18:12:00 +0530
+format: text
+body: |-
+  Hi there,
+
+  Your application is now with our recruiting team.
+
+  There is nothing more you need to do right now.
+
+  Warm wishes,
+  People Operations, Bluth Homes Tech
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: applied
+  company: Bluth Homes Tech
+  role: DevOps Engineer
+  job:
+    company: Bluth Homes Tech
+    title: DevOps Engineer (Remote)
+message_id: <app-applied-20@mail.zohorecruit.com>

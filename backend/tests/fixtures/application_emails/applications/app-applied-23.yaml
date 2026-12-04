@@ -1,0 +1,25 @@
+id: app-applied-23
+group: application
+system: jobvite
+sender: Dunder Retail Recruiting <no-reply@jobvite.com>
+subject: Application received
+date: Mon, 02 Nov 2026 10:12:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  Dunder Retail has received your application for Security Engineer. We will contact you if there is a match.
+
+  Thanks,
+  The Dunder Retail Hiring Team
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: applied
+  company: Dunder Retail
+  role: Security Engineer
+  job:
+    company: Dunder Retail
+    title: Security Engineer II
+message_id: <app-applied-23@mail.jobvite.com>

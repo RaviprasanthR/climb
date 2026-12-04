@@ -1,0 +1,18 @@
+id: look-platform-01
+group: lookalike
+system: lookalike
+sender: LinkedIn <notifications-noreply@linkedin.com>
+subject: Jane, you appeared in 9 searches this week
+date: Thu, 05 Nov 2026 08:12:00 +0100
+format: html
+body: |-
+  Dear customer,
+
+  See who is looking at your profile. Update your skills to appear in more searches.
+
+  This is an automated message.
+lookalike_group: platform
+expected:
+  kind: not_job
+  job: null
+message_id: <look-platform-01@mail.linkedin.com>

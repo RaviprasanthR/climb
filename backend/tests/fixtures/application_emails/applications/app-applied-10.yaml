@@ -1,0 +1,27 @@
+id: app-applied-10
+group: application
+system: teamtailor
+sender: Sterling Insure careers <no-reply@teamtailor.com>
+subject: Thanks for applying, Jane
+date: Mon, 23 Nov 2026 16:00:00 +0800
+format: html
+body: |-
+  Hello Jane Doe,
+
+  We have received your application for the Business Analyst position with Sterling Insure.
+
+  Please keep an eye on your inbox for further updates.
+
+  Regards,
+  Sterling Insure HR
+
+  © 2026 Sterling Insure. All rights reserved.
+expected:
+  kind: job
+  event: applied
+  company: Sterling Insure
+  role: Business Analyst
+  job:
+    company: Sterling Insure
+    title: Business Analyst
+message_id: <app-applied-10@mail.teamtailor.com>

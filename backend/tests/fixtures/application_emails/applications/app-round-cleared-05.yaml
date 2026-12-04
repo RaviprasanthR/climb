@@ -1,0 +1,28 @@
+id: app-round-cleared-05
+group: application
+system: jazzhr
+sender: Dunder Retail <no-reply@jazzhr.com>
+subject: 'Next round: system design discussion'
+date: Tue, 10 Nov 2026 11:30:00 +0100
+format: text
+body: |-
+  Hello,
+
+  You have cleared the earlier round at Dunder Retail. The system design discussion for QA Engineer is scheduled for this Friday at 10:00 AM SGT.
+
+  Warm wishes,
+  People Operations, Dunder Retail
+
+  © 2026 Dunder Retail. All rights reserved.
+expected:
+  kind: job
+  event: round_cleared
+  company: Dunder Retail
+  role: QA Engineer
+  interview_at: '2026-11-13T10:00:00+08:00'
+  round_kind: technical
+  round_number: null
+  job:
+    company: Dunder Retail
+    title: QA Engineer
+message_id: <app-round-cleared-05@mail.jazzhr.com>

@@ -1,0 +1,20 @@
+id: look-alerts-05
+group: lookalike
+system: lookalike
+sender: foundit <jobs@foundit.in>
+subject: 'Recommended for you: DevOps Engineer'
+date: Mon, 23 Nov 2026 18:00:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  We found 25 jobs that match your preferences.
+
+  DevOps Engineer - Tyrell Software - Chennai
+
+  Unsubscribe | Privacy policy
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-05@mail.foundit.in>

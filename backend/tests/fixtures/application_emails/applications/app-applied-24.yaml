@@ -1,0 +1,25 @@
+id: app-applied-24
+group: application
+system: company
+sender: Hiring Team at Initech <recruiting@initech.example.invalid>
+subject: You applied to iOS Engineer at Initech
+date: Wed, 18 Nov 2026 13:47:00 -0500
+format: html
+body: |-
+  Your application was sent to Initech.
+
+  Applied on 18 November.
+
+  Best regards,
+  Initech Talent Team
+
+  © 2026 Initech. All rights reserved.
+expected:
+  kind: job
+  event: applied
+  company: Initech
+  role: iOS Engineer
+  job:
+    company: Initech
+    title: iOS Engineer
+message_id: <app-applied-24@mail.initech.example.invalid>

@@ -1,0 +1,21 @@
+id: app-closed-07
+group: application
+system: workday
+sender: Initech Talent <donotreply@myworkday.com>
+subject: Hiring paused for DevOps Engineer
+date: Fri, 27 Nov 2026 18:47:00 +0530
+format: text
+body: |-
+  We have paused hiring for this role and have closed all open applications.
+
+  Regards,
+  Initech HR
+expected:
+  kind: job
+  event: closed
+  company: Initech
+  role: DevOps Engineer
+  job:
+    company: Initech
+    title: DevOps Engineer (Remote)
+message_id: <app-closed-07@mail.myworkday.com>

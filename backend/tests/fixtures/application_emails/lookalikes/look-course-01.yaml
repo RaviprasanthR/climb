@@ -1,0 +1,18 @@
+id: look-course-01
+group: lookalike
+system: lookalike
+sender: CodeCamp Academy <hello@codecamp-academy.example.invalid>
+subject: Applications are open for our bootcamp
+date: Wed, 11 Nov 2026 18:30:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Applications for the January cohort are open. Apply now, take our free assessment, and book an interview with an advisor.
+
+  Unsubscribe | Privacy policy
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-01@mail.codecamp-academy.example.invalid>

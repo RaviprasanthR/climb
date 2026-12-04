@@ -1,0 +1,30 @@
+id: app-round-cleared-16
+group: application
+system: company
+sender: Sterling Insure <talent@sterling-insure.example.invalid>
+subject: You passed! What's next
+date: Mon, 09 Nov 2026 14:30:00 +0530
+format: html
+body: |-
+  Hello,
+
+  Good news from Sterling Insure: you passed the final round for Solutions Architect.
+
+  Next, we will meet 19 November 2026, 12:00 CET.
+
+  Thank you,
+  Sterling Insure
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: round_cleared
+  company: Sterling Insure
+  role: Solutions Architect
+  interview_at: '2026-11-19T12:00:00+01:00'
+  round_kind: other
+  round_number: null
+  job:
+    company: Sterling Insure
+    title: Solutions Architect II
+message_id: <app-round-cleared-16@mail.sterling-insure.example.invalid>

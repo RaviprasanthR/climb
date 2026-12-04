@@ -1,0 +1,16 @@
+id: look-platform-02
+group: lookalike
+system: lookalike
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: A recruiter viewed your profile
+date: Fri, 27 Nov 2026 14:30:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  A recruiter at a company in your industry viewed your profile. Complete your profile to stand out.
+lookalike_group: platform
+expected:
+  kind: not_job
+  job: null
+message_id: <look-platform-02@mail.naukri.com>

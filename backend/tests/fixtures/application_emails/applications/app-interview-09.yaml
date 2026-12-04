@@ -1,0 +1,27 @@
+id: app-interview-09
+group: application
+system: ashby
+sender: Dunder Retail Careers <no-reply@ashbyhq.com>
+subject: Meet the team
+date: Mon, 16 Nov 2026 14:30:00 +0530
+format: text
+body: |-
+  Dear Candidate,
+
+  The next step is a conversation with the team you would join as Security Engineer.
+
+  Time: a time we will confirm shortly
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: interview
+  company: Dunder Retail
+  role: Security Engineer
+  interview_at: null
+  round_kind: null
+  round_number: null
+  job:
+    company: Dunder Retail
+    title: Security Engineer
+message_id: <app-interview-09@mail.ashbyhq.com>

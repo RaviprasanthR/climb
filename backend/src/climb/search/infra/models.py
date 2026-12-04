@@ -45,7 +45,8 @@ def _in(column: str, values: tuple[str, ...]) -> str:
 
 
 RULE_SET_STATUSES = ("proposed", "approved", "superseded")
-RUN_MODES = ("rules_and_ai", "rules_only", "mail_alerts")
+RUN_MODES = ("rules_and_ai", "rules_only", "mail_alerts", "mail_updates")
+JOB_OUTCOMES = ("rejected", "offer", "closed")  # 007
 # "budget_reached" is an outcome of searches from before Climb dropped its AI budget
 RUN_OUTCOMES = ("finished", "stopped_by_user", "budget_reached", "out_of_credit", "failed")
 JOB_STATES = ("explore", "skipped", "inquired", "applied", "deleted", "staged")
@@ -146,10 +147,16 @@ class SearchRunRow(IdTimestampMixin, Base):
             "outcome IS NULL OR " + _in("outcome", RUN_OUTCOMES), name="outcome_values"
         ),
         CheckConstraint("char_length(stop_message) <= 300", name="stop_message_length"),
+        # an updates check never adds to Explore, so it needs no approved rules (007)
+        CheckConstraint(
+            "rule_set_id IS NOT NULL OR mode = 'mail_updates'", name="rule_set_required"
+        ),
     )
 
     workflow_run_id: Mapped[UUID] = mapped_column(ForeignKey(f"{APP_SCHEMA}.workflow_runs.id"))
-    rule_set_id: Mapped[UUID] = mapped_column(ForeignKey(f"{APP_SCHEMA}.search_rule_sets.id"))
+    rule_set_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey(f"{APP_SCHEMA}.search_rule_sets.id")
+    )
     mode: Mapped[str] = mapped_column(Text)
     outcome: Mapped[str | None] = mapped_column(Text)
     stop_message: Mapped[str | None] = mapped_column(Text)
@@ -223,6 +230,10 @@ class JobRow(IdTimestampMixin, Base):
             + ")",
             name="inquired_via_values",
         ),
+        CheckConstraint(
+            "outcome IS NULL OR " + _in("outcome", JOB_OUTCOMES), name="outcome_values"
+        ),
+        CheckConstraint("(outcome IS NULL) = (outcome_on IS NULL)", name="outcome_on_iff_outcome"),
         Index("ix_jobs_state_sort", "state", text("sort_key DESC"), "id"),
         Index("ix_jobs_company", "company_id"),
         Index("ix_jobs_company_name_lower", text("lower(company_name)")),
@@ -233,6 +244,8 @@ class JobRow(IdTimestampMixin, Base):
     )
     company_name: Mapped[str] = mapped_column(Text)
     title: Mapped[str] = mapped_column(Text)
+    outcome: Mapped[str | None] = mapped_column(Text)  # 007: rejected, offer or closed
+    outcome_on: Mapped[date | None] = mapped_column(Date)
     role_short: Mapped[str | None] = mapped_column(Text)
     location_text: Mapped[str | None] = mapped_column(Text)
     city: Mapped[str | None] = mapped_column(Text)
@@ -470,9 +483,18 @@ class InterviewRoundRow(IdTimestampMixin, Base):
         CheckConstraint("number >= 1", name="number_positive"),
         CheckConstraint("char_length(interviewers) <= 300", name="interviewers_length"),
         CheckConstraint("char_length(feedback) <= 10000", name="feedback_length"),
+        Index(
+            "ix_interview_rounds_from_reading_id",
+            "from_reading_id",
+            postgresql_where=text("from_reading_id IS NOT NULL"),
+        ),
     )
 
     job_id: Mapped[UUID] = mapped_column(ForeignKey(f"{APP_SCHEMA}.jobs.id", ondelete="CASCADE"))
+    # 007: the email reading that added this round; Undo removes only such a round
+    from_reading_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey(f"{APP_SCHEMA}.application_readings.id", ondelete="SET NULL")
+    )
     number: Mapped[int] = mapped_column(Integer)
     kind: Mapped[str] = mapped_column(Text)
     scheduled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -1,0 +1,21 @@
+id: app-foreign-4
+group: application
+system: personio
+sender: Bluth Homes Tech <no-reply@personio.de>
+subject: Tu solicitud en Bluth Homes Tech
+date: Thu, 05 Nov 2026 10:30:00 +0100
+format: text
+body: |-
+  Hola Jane,
+
+  Hemos recibido tu solicitud para el puesto de Technical Writer. Gracias por tu interés en Bluth Homes Tech.
+needs_ai: true
+expected:
+  kind: job
+  event: applied
+  company: Bluth Homes Tech
+  role: Technical Writer
+  job:
+    company: Bluth Homes Tech
+    title: Technical Writer
+message_id: <app-foreign-4@mail.personio.de>

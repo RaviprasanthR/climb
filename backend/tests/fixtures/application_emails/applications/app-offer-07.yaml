@@ -1,0 +1,25 @@
+id: app-offer-07
+group: application
+system: successfactors
+sender: Kwik Commerce Recruiting <noreply@successfactors.com>
+subject: Kwik Commerce | Offer
+date: Wed, 04 Nov 2026 14:47:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  It is our pleasure to inform you that you have been selected for Product Designer. Your offer letter follows.
+
+  Thank you,
+  Kwik Commerce
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: offer
+  company: Kwik Commerce
+  role: Product Designer
+  job:
+    company: Kwik Commerce
+    title: Product Designer II
+message_id: <app-offer-07@mail.successfactors.com>

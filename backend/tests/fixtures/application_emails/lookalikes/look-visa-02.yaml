@@ -1,0 +1,18 @@
+id: look-visa-02
+group: lookalike
+system: lookalike
+sender: Consulate Appointments <appointments@consulate-visas.example.invalid>
+subject: Visa interview scheduled
+date: Wed, 25 Nov 2026 13:30:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  Your visa interview is scheduled for Thursday 17 December at 9:30 AM. Please arrive 30 minutes early with your passport.
+
+  This is an automated message.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-02@mail.consulate-visas.example.invalid>

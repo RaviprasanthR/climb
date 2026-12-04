@@ -1,0 +1,16 @@
+id: look-newsletter-11
+group: lookalike
+system: lookalike
+sender: DevJobs Digest <news@devjobsdigest.example.invalid>
+subject: 5 signs your application will stand out
+date: Tue, 10 Nov 2026 16:30:00 +0100
+format: html
+body: |-
+  Applying for jobs? Make sure you do these five things. Unsubscribe from this list at any time.
+
+  This is an automated message.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-11@mail.devjobsdigest.example.invalid>

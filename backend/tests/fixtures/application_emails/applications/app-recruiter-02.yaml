@@ -1,0 +1,26 @@
+id: app-recruiter-02
+group: application
+system: recruiter
+sender: Maya Iyer <maya.iyer@mailbox.example.invalid>
+subject: Interview rescheduled
+date: Thu, 05 Nov 2026 11:12:00 +0100
+format: text
+body: |-
+  Dear Candidate,
+
+  Your HR discussion interview for Technical Writer has been rescheduled to Nov 11, 2026 at 11:15 AM AEST.
+
+  Sorry for the inconvenience.
+
+  Warm wishes,
+  People Operations, Cyberdyne Analytics
+expected:
+  kind: job
+  event: interview
+  company: Cyberdyne Analytics
+  role: Technical Writer
+  interview_at: '2026-11-11T11:15:00+10:00'
+  round_kind: hr
+  round_number: null
+  job: null
+message_id: <app-recruiter-02@mail.mailbox.example.invalid>

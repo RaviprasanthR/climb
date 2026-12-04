@@ -1,0 +1,26 @@
+id: app-quoted-03
+group: application
+system: company
+sender: Aperture Cloudworks <hr@aperture-cloudworks.example.invalid>
+subject: 'Re: Technical Writer at Aperture Cloudworks'
+date: Tue, 03 Nov 2026 16:12:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Good news, you cleared the technical round for Technical Writer. The next round is 5th November at 17:15 EST.
+
+  On Tue, 3 Nov 2026 at 10:00, Aperture Cloudworks <hr@aperture-cloudworks.example.invalid> wrote:
+  > Your application is under review and we will not be moving forward before the panel meets.
+  > Regards, Aperture Cloudworks
+quoted: true
+expected:
+  kind: job
+  event: round_cleared
+  company: Aperture Cloudworks
+  role: Technical Writer
+  job:
+    company: Aperture Cloudworks
+    title: Technical Writer
+  interview_at: '2026-11-05T17:15:00-05:00'
+message_id: <app-quoted-03@mail.aperture-cloudworks.example.invalid>

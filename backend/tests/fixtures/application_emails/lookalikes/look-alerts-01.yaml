@@ -1,0 +1,22 @@
+id: look-alerts-01
+group: lookalike
+system: lookalike
+sender: LinkedIn Job Alerts <jobalerts-noreply@linkedin.com>
+subject: 3 new jobs for Backend Engineer in Bengaluru
+date: Wed, 04 Nov 2026 13:47:00 -0500
+format: html
+body: |-
+  Dear customer,
+
+  Jobs recommended for you:
+
+  Backend Engineer - Initech - Bengaluru
+  Apply now | Be an early applicant
+
+  Platform Engineer - Globex - Remote
+  Easy Apply
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-01@mail.linkedin.com>

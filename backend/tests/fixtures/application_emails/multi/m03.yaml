@@ -1,0 +1,94 @@
+id: m03
+group: multi
+company: Acme Robotics
+role: Data Analyst
+job:
+  company: Acme Robotics
+  title: Data Analyst
+emails:
+- step: 1
+  id: m03-01
+  system: lever
+  account: job_search
+  sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
+  subject: 'Acme Robotics - Application received: Data Analyst'
+  date: Tue, 03 Nov 2026 10:00:00 +0530
+  message_id: <m03-01@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We have received your application for Data Analyst.
+
+    Best regards,
+    Acme Robotics Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m03-02
+  system: lever
+  account: job_search
+  sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
+  subject: Application received
+  date: Wed, 04 Nov 2026 10:00:00 +0530
+  message_id: <m03-02@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hello,
+
+    Just a note that Acme Robotics still has your application for Data Analyst on file and we will be in touch.
+
+    Best regards,
+    Acme Robotics Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 3
+  id: m03-03
+  system: lever
+  account: job_search
+  sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
+  subject: Your interview with Acme Robotics is confirmed
+  date: Fri, 06 Nov 2026 10:00:00 +0530
+  message_id: <m03-03@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your interview for Data Analyst is confirmed for Wednesday 11 November 2026, 14:00 IST.
+
+    Best regards,
+    Acme Robotics Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-11T14:00:00+05:30'
+- step: 4
+  id: m03-04
+  system: lever
+  account: job_search
+  sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
+  subject: Your application to Acme Robotics
+  date: Fri, 13 Nov 2026 10:00:00 +0530
+  message_id: <m03-04@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    After careful consideration, we have decided to pursue other candidates.
+
+    Best regards,
+    Acme Robotics Talent Team
+  expected:
+    kind: job
+    event: rejected
+final:
+  jobs: 1
+  outcome: rejected
+  outcome_on: '2026-11-13'
+  rounds:
+  - number: 1
+    kind: other
+    state: failed
+    at: '2026-11-11T14:00:00+05:30'

@@ -1,0 +1,18 @@
+id: look-orders-01
+group: lookalike
+system: lookalike
+sender: KwikShop <orders@kwikshop.example.invalid>
+subject: Unfortunately, your order has been delayed
+date: Fri, 27 Nov 2026 18:12:00 +0000
+format: html
+body: |-
+  Hi Jane,
+
+  Unfortunately your order RF3114578 has been delayed. We are sorry and will keep you updated.
+
+  This is an automated message.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-01@mail.kwikshop.example.invalid>

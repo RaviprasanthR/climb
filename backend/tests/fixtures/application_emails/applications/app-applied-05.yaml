@@ -1,0 +1,25 @@
+id: app-applied-05
+group: application
+system: smartrecruiters
+sender: Pied Pipeline <no-reply@smartrecruiters.com>
+subject: 'Application submitted: Product Manager | Pied Pipeline'
+date: Mon, 23 Nov 2026 08:12:00 +0800
+format: html
+body: |-
+  Dear Jane,
+
+  Your application has been submitted.
+
+  Role: Product Manager
+  Company: Pied Pipeline
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: applied
+  company: Pied Pipeline
+  role: Product Manager
+  job:
+    company: Pied Pipeline
+    title: Product Manager II
+message_id: <app-applied-05@mail.smartrecruiters.com>

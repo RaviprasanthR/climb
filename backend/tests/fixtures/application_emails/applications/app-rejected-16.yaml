@@ -1,0 +1,25 @@
+id: app-rejected-16
+group: application
+system: company
+sender: Dunder Retail <talent@dunder-retail.example.invalid>
+subject: About your interview at Dunder Retail
+date: Fri, 06 Nov 2026 10:12:00 +0530
+format: text
+body: |-
+  Hello,
+
+  We are sorry to let you know that after your interview we've chosen not to proceed.
+
+  Best regards,
+  Dunder Retail Talent Team
+
+  © 2026 Dunder Retail. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Dunder Retail
+  role: null
+  job:
+    company: Dunder Retail
+    title: Security Engineer
+message_id: <app-rejected-16@mail.dunder-retail.example.invalid>

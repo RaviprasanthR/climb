@@ -1,0 +1,16 @@
+id: look-newsletter-06
+group: lookalike
+system: lookalike
+sender: The Interview Coach <tips@interviewcoach.example.invalid>
+subject: 'Negotiating your offer: a guide'
+date: Wed, 18 Nov 2026 18:30:00 +0100
+format: text
+body: |-
+  Hi Jane,
+
+  You have an offer, now what? Our guide shows how to negotiate salary and benefits. Free download.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-06@mail.interviewcoach.example.invalid>

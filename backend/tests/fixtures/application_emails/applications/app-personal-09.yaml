@@ -1,0 +1,27 @@
+id: app-personal-09
+group: application
+system: lever
+sender: Cyberdyne Analytics Recruiting <no-reply@hire.lever.co>
+subject: Your application status has changed
+date: Wed, 04 Nov 2026 10:47:00 +0530
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Your application for iOS Engineer has moved to the review stage.
+
+  Profile
+  Name: Jane Doe
+  Phone: +91 90000 00000
+  LinkedIn profile: linkedin.com/in/jane-doe-synthetic
+  Date of birth: 01/01/1990
+expected:
+  kind: job
+  event: under_review
+  company: Cyberdyne Analytics
+  role: iOS Engineer
+  job:
+    company: Cyberdyne Analytics
+    title: iOS Engineer (Remote)
+personal: true
+message_id: <app-personal-09@mail.hire.lever.co>

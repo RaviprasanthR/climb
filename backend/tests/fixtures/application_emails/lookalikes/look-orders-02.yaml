@@ -1,0 +1,16 @@
+id: look-orders-02
+group: lookalike
+system: lookalike
+sender: Parcel Tracker <no-reply@parceltracker.example.invalid>
+subject: Your order has shipped
+date: Wed, 18 Nov 2026 18:12:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  Good news, your order is on its way. Track your parcel here. Next steps: someone must be home to sign.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-02@mail.parceltracker.example.invalid>

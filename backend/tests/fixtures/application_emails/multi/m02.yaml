@@ -1,0 +1,163 @@
+id: m02
+group: multi
+company: Globex
+role: Platform Engineer
+job:
+  company: Globex
+  title: Platform Engineer
+emails:
+- step: 1
+  id: m02-01
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: 'Application received: Platform Engineer'
+  date: Mon, 02 Nov 2026 09:30:00 +0530
+  message_id: <m02-01@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We have received your application for Platform Engineer at Globex.
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m02-02
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: Your application is under review
+  date: Wed, 04 Nov 2026 09:30:00 +0530
+  message_id: <m02-02@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application for Platform Engineer is currently being reviewed by our hiring team.
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: under_review
+- step: 3
+  id: m02-03
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: 'Next step: online assessment for Platform Engineer'
+  date: Thu, 05 Nov 2026 09:30:00 +0530
+  message_id: <m02-03@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Please complete our online assessment: https://assess.globex.example.invalid/t/000102
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: assessment
+- step: 4
+  id: m02-04
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: Let's schedule a call
+  date: Fri, 06 Nov 2026 09:30:00 +0530
+  message_id: <m02-04@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We would like to set up a phone screening for Platform Engineer on Tuesday, 10 November 2026 at 11:00 AM IST.
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-10T11:00:00+05:30'
+- step: 5
+  id: m02-05
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: 'Update: you''re through to round 2'
+  date: Thu, 12 Nov 2026 09:30:00 +0530
+  message_id: <m02-05@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    You cleared the screening round. Round 2, a technical interview, is on Monday, 16 November 2026 at 2:00 PM IST.
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: round_cleared
+    interview_at: '2026-11-16T14:00:00+05:30'
+    round_number: 2
+- step: 6
+  id: m02-06
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: 'Update: you''re through to round 3'
+  date: Tue, 17 Nov 2026 09:30:00 +0530
+  message_id: <m02-06@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    You cleared round 2. Round 3, the HR discussion, is on Friday, 20 November 2026 at 10:30 AM IST.
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: round_cleared
+    interview_at: '2026-11-20T10:30:00+05:30'
+    round_number: 3
+- step: 7
+  id: m02-07
+  system: company
+  account: job_search
+  sender: Globex Careers <careers@globex.example.invalid>
+  subject: We're pleased to offer you the Platform Engineer position
+  date: Tue, 24 Nov 2026 09:30:00 +0530
+  message_id: <m02-07@mail.globex.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Congratulations! We are pleased to offer you the position of Platform Engineer at Globex.
+
+    Best regards,
+    Globex Talent Team
+  expected:
+    kind: job
+    event: offer
+final:
+  jobs: 1
+  outcome: offer
+  outcome_on: '2026-11-24'
+  rounds:
+  - number: 1
+    kind: screening
+    state: cleared
+    at: '2026-11-10T11:00:00+05:30'
+  - number: 2
+    kind: technical
+    state: cleared
+    at: '2026-11-16T14:00:00+05:30'
+  - number: 3
+    kind: hr
+    state: cleared
+    at: '2026-11-20T10:30:00+05:30'

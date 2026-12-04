@@ -1,0 +1,25 @@
+id: app-applied-03
+group: application
+system: ashby
+sender: Prestige Games Careers <no-reply@ashbyhq.com>
+subject: Your application for Security Engineer
+date: Fri, 13 Nov 2026 08:30:00 +0530
+format: text
+body: |-
+  Dear Candidate,
+
+  This email confirms that your application for the role of Security Engineer at Prestige Games was submitted successfully.
+
+  Sincerely,
+  Prestige Games Recruiting
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: applied
+  company: Prestige Games
+  role: Security Engineer
+  job:
+    company: Prestige Games
+    title: Security Engineer (Remote)
+message_id: <app-applied-03@mail.ashbyhq.com>

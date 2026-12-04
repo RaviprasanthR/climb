@@ -1,0 +1,21 @@
+id: app-foreign-5
+group: application
+system: personio
+sender: Wonka Digital <no-reply@personio.de>
+subject: Ihr Angebot von Wonka Digital
+date: Mon, 23 Nov 2026 09:30:00 +0100
+format: text
+body: |-
+  Liebe Jane,
+
+  wir freuen uns, Ihnen die Stelle als Backend Engineer anzubieten. Das Angebot finden Sie anbei.
+needs_ai: true
+expected:
+  kind: job
+  event: offer
+  company: Wonka Digital
+  role: Backend Engineer
+  job:
+    company: Wonka Digital
+    title: Backend Engineer
+message_id: <app-foreign-5@mail.personio.de>

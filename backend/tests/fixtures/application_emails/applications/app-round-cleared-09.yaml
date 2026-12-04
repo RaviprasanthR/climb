@@ -1,0 +1,28 @@
+id: app-round-cleared-09
+group: application
+system: company
+sender: Prestige Games Talent Acquisition <talent@prestige-games.example.invalid>
+subject: Great news! You've cleared the coding round
+date: Wed, 18 Nov 2026 14:00:00 +0530
+format: text
+body: |-
+  Hello Jane Doe,
+
+  Congratulations, you cleared the coding round for Platform Engineer at Prestige Games.
+
+  Your next round is 26th November at 16:15.
+
+  Best regards,
+  Prestige Games Talent Team
+expected:
+  kind: job
+  event: round_cleared
+  company: Prestige Games
+  role: Platform Engineer
+  interview_at: '2026-11-26T16:15:00+05:30'
+  round_kind: technical
+  round_number: null
+  job:
+    company: Prestige Games
+    title: Platform Engineer
+message_id: <app-round-cleared-09@mail.prestige-games.example.invalid>

@@ -1,0 +1,13 @@
+id: look-newsletter-08
+group: lookalike
+system: lookalike
+sender: Resume Lab <hello@resumelab.example.invalid>
+subject: Is your cover letter holding you back?
+date: Thu, 05 Nov 2026 11:00:00 +0000
+format: html
+body: Hiring managers read your application in 7 seconds. Make them count. Get our template pack.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-08@mail.resumelab.example.invalid>

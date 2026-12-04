@@ -1,0 +1,23 @@
+id: app-applied-15
+group: application
+system: taleo
+sender: Tyrell Software Careers <donotreply@taleo.net>
+subject: Your application for Android Developer
+date: Tue, 17 Nov 2026 10:00:00 +0530
+format: text
+body: |-
+  Hello,
+
+  This email confirms that your application for the role of Android Developer at Tyrell Software was submitted successfully.
+
+  Warm wishes,
+  People Operations, Tyrell Software
+expected:
+  kind: job
+  event: applied
+  company: Tyrell Software
+  role: Android Developer
+  job:
+    company: Tyrell Software
+    title: Android Developer (Remote)
+message_id: <app-applied-15@mail.taleo.net>

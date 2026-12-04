@@ -1,0 +1,18 @@
+id: look-admission-01
+group: lookalike
+system: lookalike
+sender: Admissions Office <admissions@northfield-university.example.invalid>
+subject: Your application to Northfield University
+date: Mon, 23 Nov 2026 16:47:00 -0500
+format: html
+body: |-
+  Dear Jane,
+
+  Thank you for applying to the MSc programme. Your application is under review by the admissions committee.
+
+  This is an automated message.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-01@mail.northfield-university.example.invalid>

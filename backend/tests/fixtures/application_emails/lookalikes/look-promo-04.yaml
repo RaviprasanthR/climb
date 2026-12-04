@@ -1,0 +1,16 @@
+id: look-promo-04
+group: lookalike
+system: lookalike
+sender: Deals Daily <deals@dealsdaily.example.invalid>
+subject: Congratulations! You have won
+date: Thu, 19 Nov 2026 08:30:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  You have been selected to receive a gift card. Click to claim your offer.
+lookalike_group: promo
+expected:
+  kind: not_job
+  job: null
+message_id: <look-promo-04@mail.dealsdaily.example.invalid>

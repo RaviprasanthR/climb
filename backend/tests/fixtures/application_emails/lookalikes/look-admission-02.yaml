@@ -1,0 +1,16 @@
+id: look-admission-02
+group: lookalike
+system: lookalike
+sender: Scholarships <awards@brightfuture-foundation.example.invalid>
+subject: Admission interview invitation
+date: Wed, 25 Nov 2026 14:30:00 +0000
+format: html
+body: |-
+  Dear customer,
+
+  We would like to invite you to an admission interview on Monday 14 December. Please confirm your slot.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-02@mail.brightfuture-foundation.example.invalid>

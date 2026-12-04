@@ -1,0 +1,25 @@
+id: app-applied-19
+group: application
+system: successfactors
+sender: Stark Mobility Recruiting <noreply@successfactors.com>
+subject: 'Confirmation: Senior Frontend Developer application'
+date: Mon, 02 Nov 2026 08:47:00 +0530
+format: text
+body: |-
+  Hello,
+
+  Hello, this is to let you know we received your application to Stark Mobility for the Senior Frontend Developer role.
+
+  Regards,
+  Stark Mobility HR
+
+  © 2026 Stark Mobility. All rights reserved.
+expected:
+  kind: job
+  event: applied
+  company: Stark Mobility
+  role: Senior Frontend Developer
+  job:
+    company: Stark Mobility
+    title: Senior Frontend Developer
+message_id: <app-applied-19@mail.successfactors.com>

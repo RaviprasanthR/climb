@@ -1,0 +1,25 @@
+id: app-interview-23
+group: application
+system: company
+sender: Monarch Media Talent Acquisition <talent@monarch-media.example.invalid>
+subject: 'Calendar invitation: final interview'
+date: Thu, 26 Nov 2026 08:30:00 -0500
+format: html
+body: |-
+  Hi Jane,
+
+  Monarch Media has sent you a calendar invitation for 2 December at 12:45 PM GMT regarding Data Engineer.
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: interview
+  company: Monarch Media
+  role: Data Engineer
+  interview_at: '2026-12-02T12:45:00+00:00'
+  round_kind: other
+  round_number: null
+  job:
+    company: Monarch Media
+    title: Data Engineer (Remote)
+message_id: <app-interview-23@mail.monarch-media.example.invalid>

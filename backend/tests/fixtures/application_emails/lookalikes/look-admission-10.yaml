@@ -1,0 +1,13 @@
+id: look-admission-10
+group: lookalike
+system: lookalike
+sender: Admissions Office <admissions@northfield-university.example.invalid>
+subject: Waitlist update
+date: Thu, 05 Nov 2026 14:12:00 +0000
+format: html
+body: We are sorry to tell you that you remain on the waitlist for the programme.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-10@mail.northfield-university.example.invalid>

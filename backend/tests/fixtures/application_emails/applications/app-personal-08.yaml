@@ -1,0 +1,29 @@
+id: app-personal-08
+group: application
+system: greenhouse
+sender: Bluth Homes Tech <no-reply@greenhouse.io>
+subject: Engineering Manager at Bluth Homes Tech - we received your application
+date: Tue, 01 Dec 2026 10:30:00 +0530
+format: text
+body: |-
+  Your application is now with our recruiting team.
+
+  There is nothing more you need to do right now.
+
+  Your answers
+  Full name: Jane Doe
+  E-mail: jane.doe@example.invalid
+  Mobile: +91 90000 00000
+  Address: 12 Elm Street, Springfield
+  Salary expectation: 18 LPA
+  CV: jane_doe_resume.pdf
+expected:
+  kind: job
+  event: applied
+  company: Bluth Homes Tech
+  role: Engineering Manager
+  job:
+    company: Bluth Homes Tech
+    title: Engineering Manager
+personal: true
+message_id: <app-personal-08@mail.greenhouse.io>

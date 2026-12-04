@@ -1,0 +1,16 @@
+id: look-insurance-02
+group: lookalike
+system: lookalike
+sender: HealthFirst <care@healthfirst.example.invalid>
+subject: Update on your policy application
+date: Thu, 12 Nov 2026 13:47:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  Unfortunately we are unable to offer you cover at this time. We regret the inconvenience.
+lookalike_group: insurance
+expected:
+  kind: not_job
+  job: null
+message_id: <look-insurance-02@mail.healthfirst.example.invalid>

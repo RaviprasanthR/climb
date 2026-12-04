@@ -1,0 +1,104 @@
+id: m07
+group: multi
+company: Tyrell Software
+role: Security Engineer
+job:
+  company: Tyrell Software
+  title: Security Engineer
+emails:
+- step: 1
+  id: m07-01
+  system: lever
+  account: job_search
+  sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
+  subject: 'Application submitted: Security Engineer | Tyrell Software'
+  date: Mon, 02 Nov 2026 10:00:00 +0530
+  message_id: <m07-01@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application has been submitted.
+
+    Role: Security Engineer
+    Company: Tyrell Software
+
+    Best regards,
+    Tyrell Software Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m07-02
+  system: lever
+  account: linkedin
+  sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
+  subject: 'Application submitted: Security Engineer | Tyrell Software'
+  date: Mon, 02 Nov 2026 10:00:00 +0530
+  message_id: <m07-01@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application has been submitted.
+
+    Role: Security Engineer
+    Company: Tyrell Software
+
+    Best regards,
+    Tyrell Software Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 3
+  id: m07-03
+  system: lever
+  account: job_search
+  sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
+  subject: Interview invitation - Security Engineer at Tyrell Software
+  date: Mon, 09 Nov 2026 10:00:00 +0530
+  message_id: <m07-03@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We would like to invite you to a technical interview.
+
+    When: Tuesday, 17 November 2026 at 3:00 PM GMT
+
+    Best regards,
+    Tyrell Software Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-17T15:00:00+00:00'
+- step: 4
+  id: m07-04
+  system: lever
+  account: linkedin
+  sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
+  subject: Interview invitation - Security Engineer at Tyrell Software
+  date: Mon, 09 Nov 2026 10:00:00 +0530
+  message_id: <m07-03@mail.hire.lever.co>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We would like to invite you to a technical interview.
+
+    When: Tuesday, 17 November 2026 at 3:00 PM GMT
+
+    Best regards,
+    Tyrell Software Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-17T15:00:00+00:00'
+final:
+  jobs: 1
+  outcome: null
+  rounds:
+  - number: 1
+    kind: technical
+    state: scheduled
+    at: '2026-11-17T15:00:00+00:00'

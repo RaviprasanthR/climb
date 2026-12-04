@@ -1,0 +1,25 @@
+id: app-recruiter-04
+group: application
+system: recruiter
+sender: Priya Nair <priya.nair@mailbox.example.invalid>
+subject: HackerRank test invitation from Kwik Commerce
+date: Wed, 25 Nov 2026 16:47:00 -0500
+format: html
+body: |-
+  Hello Jane Doe,
+
+  You have been invited to take a test for Product Manager.
+
+  Start here: https://assess.kwik-commerce.example.invalid/t/214538
+
+  Thanks,
+  The Kwik Commerce Hiring Team
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: assessment
+  company: Kwik Commerce
+  role: Product Manager
+  job: null
+message_id: <app-recruiter-04@mail.mailbox.example.invalid>

@@ -1,0 +1,16 @@
+id: look-visa-08
+group: lookalike
+system: lookalike
+sender: Consulate Appointments <appointments@consulate-visas.example.invalid>
+subject: 'Application for citizenship: next steps'
+date: Thu, 05 Nov 2026 08:47:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  Thank you for your application. Your interview date will be sent by post.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-08@mail.consulate-visas.example.invalid>

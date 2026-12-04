@@ -1,0 +1,18 @@
+id: look-newsletter-03
+group: lookalike
+system: lookalike
+sender: DevJobs Digest <news@devjobsdigest.example.invalid>
+subject: Your weekly career digest
+date: Fri, 20 Nov 2026 11:12:00 +0000
+format: text
+body: |-
+  Dear customer,
+
+  This week: salary trends, interview tips for engineers, and the fastest-growing roles. Unsubscribe | Manage preferences
+
+  Unsubscribe | Privacy policy
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-03@mail.devjobsdigest.example.invalid>

@@ -1,0 +1,16 @@
+id: look-insurance-01
+group: lookalike
+system: lookalike
+sender: SafeHarbor Insurance <claims@safeharbor-insure.example.invalid>
+subject: Your claim application
+date: Thu, 19 Nov 2026 09:12:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  We have received your claim application. An assessor will review it and contact you.
+lookalike_group: insurance
+expected:
+  kind: not_job
+  job: null
+message_id: <look-insurance-01@mail.safeharbor-insure.example.invalid>

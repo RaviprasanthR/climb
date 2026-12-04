@@ -1,0 +1,14 @@
+id: look-loan-10
+group: lookalike
+system: lookalike
+sender: First Maple Bank <loans@firstmaple-bank.example.invalid>
+subject: Your car finance application
+date: Mon, 30 Nov 2026 08:30:00 -0500
+format: html
+body: Unfortunately your car finance application was not successful. We are sorry we could not offer you
+  a plan.
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-10@mail.firstmaple-bank.example.invalid>

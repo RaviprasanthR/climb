@@ -1,0 +1,23 @@
+id: app-closed-01
+group: application
+system: jobvite
+sender: Vandelay Systems Recruiting <no-reply@jobvite.com>
+subject: The Machine Learning Engineer position is no longer available
+date: Tue, 03 Nov 2026 13:47:00 +0000
+format: text
+body: |-
+  Hello,
+
+  The job you applied for, Machine Learning Engineer, has been closed and we are no longer accepting applications.
+
+  Warm wishes,
+  People Operations, Vandelay Systems
+expected:
+  kind: job
+  event: closed
+  company: Vandelay Systems
+  role: Machine Learning Engineer
+  job:
+    company: Vandelay Systems
+    title: Machine Learning Engineer
+message_id: <app-closed-01@mail.jobvite.com>

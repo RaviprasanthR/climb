@@ -1,0 +1,27 @@
+id: app-round-cleared-06
+group: application
+system: recruitee
+sender: Initech Hiring Team <no-reply@recruitee.com>
+subject: 'Update: you''re through to round 3'
+date: Fri, 13 Nov 2026 16:30:00 +0530
+format: text
+body: |-
+  Dear Jane,
+
+  Thanks for your time on round 2. You are through to round 3 for the Engineering Manager role.
+
+  Time: next Tuesday at 11:45 EST
+
+  © 2026 Initech. All rights reserved.
+expected:
+  kind: job
+  event: round_cleared
+  company: Initech
+  role: Engineering Manager
+  interview_at: '2026-11-17T11:45:00-05:00'
+  round_kind: null
+  round_number: 3
+  job:
+    company: Initech
+    title: Engineering Manager II
+message_id: <app-round-cleared-06@mail.recruitee.com>

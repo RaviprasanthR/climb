@@ -1,0 +1,25 @@
+id: app-assessment-13
+group: application
+system: indeed
+sender: Indeed Apply <no-reply@indeed.com>
+subject: Take-home assignment for Machine Learning Engineer
+date: Thu, 12 Nov 2026 13:00:00 +0100
+format: text
+body: |-
+  Hello,
+
+  Please find your take-home assignment for the Machine Learning Engineer position.
+
+  Submit it within 4 days.
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: assessment
+  company: null
+  no_company: true
+  role: Machine Learning Engineer
+  job:
+    company: Sterling Insure
+    title: Machine Learning Engineer
+message_id: <app-assessment-13@mail.indeed.com>

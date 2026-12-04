@@ -1,0 +1,14 @@
+id: look-loan-09
+group: lookalike
+system: lookalike
+sender: QuickCash Lending <support@quickcash-lending.example.invalid>
+subject: Education loan application status
+date: Tue, 03 Nov 2026 10:30:00 +0530
+format: text
+body: Your education loan application is being reviewed. We will let you know the decision soon. Thank
+  you for applying.
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-09@mail.quickcash-lending.example.invalid>

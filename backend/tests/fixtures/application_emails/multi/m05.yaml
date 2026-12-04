@@ -1,0 +1,78 @@
+id: m05
+group: multi
+company: Vandelay Systems
+role: QA Engineer
+job:
+  company: Vandelay Systems
+  title: QA Engineer
+emails:
+- step: 1
+  id: m05-01
+  system: ashby
+  account: job_search
+  sender: Vandelay Systems Careers <no-reply@ashbyhq.com>
+  subject: Thank you for applying to Vandelay Systems
+  date: Mon, 02 Nov 2026 09:00:00 +0530
+  message_id: <m05-01@mail.ashbyhq.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We have received your application for QA Engineer.
+
+    Best regards,
+    Vandelay Systems Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m05-02
+  system: ashby
+  account: job_search
+  sender: Vandelay Systems Careers <no-reply@ashbyhq.com>
+  subject: 'Invitation to interview: QA Engineer'
+  date: Wed, 04 Nov 2026 09:00:00 +0530
+  message_id: <m05-02@mail.ashbyhq.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Following your application, we invite you to an interview.
+
+    Date and time: Thursday, 12 November 2026 at 11:00 AM CET
+
+    Best regards,
+    Vandelay Systems Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-12T11:00:00+01:00'
+- step: 3
+  id: m05-03
+  system: ashby
+  account: job_search
+  sender: Vandelay Systems Careers <no-reply@ashbyhq.com>
+  subject: Regarding your application for QA Engineer
+  date: Tue, 10 Nov 2026 09:00:00 +0530
+  message_id: <m05-03@mail.ashbyhq.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We regret to inform you that you have not been selected for this position.
+
+    Best regards,
+    Vandelay Systems Talent Team
+  expected:
+    kind: job
+    event: rejected
+final:
+  jobs: 1
+  outcome: rejected
+  outcome_on: '2026-11-10'
+  rounds_optional: true
+  rounds:
+  - number: 1
+    kind: other
+    state: failed
+    at: '2026-11-12T11:00:00+01:00'

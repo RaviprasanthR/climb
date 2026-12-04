@@ -1,0 +1,30 @@
+id: app-round-cleared-11
+group: application
+system: ashby
+sender: Pied Pipeline Careers <no-reply@ashbyhq.com>
+subject: You have progressed to the final round
+date: Fri, 20 Nov 2026 16:00:00 +0100
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Congratulations! You have passed the previous stage and move ahead to the final round for Product Designer.
+
+  It is scheduled for 24 November 2026, 17:30 AEST.
+
+  Thanks,
+  The Pied Pipeline Hiring Team
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: round_cleared
+  company: Pied Pipeline
+  role: Product Designer
+  interview_at: '2026-11-24T17:30:00+10:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Pied Pipeline
+    title: Product Designer (Remote)
+message_id: <app-round-cleared-11@mail.ashbyhq.com>

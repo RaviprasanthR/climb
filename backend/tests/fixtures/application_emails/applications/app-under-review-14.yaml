@@ -1,0 +1,25 @@
+id: app-under-review-14
+group: application
+system: company
+sender: Wonka Digital <hiring@wonka-digital.example.invalid>
+subject: 'Wonka Digital: we are looking at your application'
+date: Thu, 19 Nov 2026 14:00:00 -0500
+format: text
+body: |-
+  Dear Jane,
+
+  Your profile is being considered for the Customer Success Manager role. Thank you for your patience.
+
+  Warm wishes,
+  People Operations, Wonka Digital
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: under_review
+  company: Wonka Digital
+  role: Customer Success Manager
+  job:
+    company: Wonka Digital
+    title: Customer Success Manager II
+message_id: <app-under-review-14@mail.wonka-digital.example.invalid>

@@ -1,0 +1,89 @@
+id: m08
+group: multi
+company: Massive Payments
+role: Data Engineer
+job:
+  company: Massive Payments
+  title: Data Engineer
+emails:
+- step: 1
+  id: m08-01
+  system: greenhouse
+  account: job_search
+  sender: Massive Payments <no-reply@greenhouse.io>
+  subject: Thank you for applying to Massive Payments
+  date: Mon, 02 Nov 2026 09:00:00 +0530
+  message_id: <m08-01@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We have received your application for Data Engineer.
+
+    Best regards,
+    Massive Payments Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m08-02
+  system: greenhouse
+  account: job_search
+  sender: Massive Payments <no-reply@greenhouse.io>
+  subject: Your application is under review
+  date: Thu, 05 Nov 2026 09:00:00 +0530
+  message_id: <m08-02@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application for Data Engineer at Massive Payments is currently being reviewed.
+
+    Best regards,
+    Massive Payments Talent Team
+  expected:
+    kind: job
+    event: under_review
+- step: 3
+  id: m08-03
+  system: greenhouse
+  account: job_search
+  sender: Massive Payments <no-reply@greenhouse.io>
+  subject: Offer letter from Massive Payments
+  date: Fri, 20 Nov 2026 09:00:00 +0530
+  message_id: <m08-03@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Please find your offer letter for the Data Engineer position at Massive Payments.
+
+    Best regards,
+    Massive Payments Talent Team
+  expected:
+    kind: job
+    event: offer
+- step: 4
+  id: m08-04
+  system: greenhouse
+  account: job_search
+  sender: Massive Payments <no-reply@greenhouse.io>
+  subject: Your offer is ready
+  date: Mon, 23 Nov 2026 09:00:00 +0530
+  message_id: <m08-04@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Congratulations! Your offer from Massive Payments for Data Engineer is ready for you to review.
+
+    Best regards,
+    Massive Payments Talent Team
+  expected:
+    kind: job
+    event: offer
+final:
+  jobs: 1
+  outcome: offer
+  outcome_on: '2026-11-20'
+  rounds: []

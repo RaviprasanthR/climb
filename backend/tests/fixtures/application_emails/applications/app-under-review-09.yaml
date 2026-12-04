@@ -1,0 +1,25 @@
+id: app-under-review-09
+group: application
+system: ashby
+sender: Bluth Homes Tech Careers <no-reply@ashbyhq.com>
+subject: Your application is under review
+date: Mon, 02 Nov 2026 08:00:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Your application for iOS Engineer at Bluth Homes Tech is currently being reviewed by our hiring team.
+
+  Regards,
+  Bluth Homes Tech HR
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: under_review
+  company: Bluth Homes Tech
+  role: iOS Engineer
+  job:
+    company: Bluth Homes Tech
+    title: iOS Engineer
+message_id: <app-under-review-09@mail.ashbyhq.com>

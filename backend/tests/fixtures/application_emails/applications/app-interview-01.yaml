@@ -1,0 +1,30 @@
+id: app-interview-01
+group: application
+system: keka
+sender: Tyrell Software Careers <noreply@keka.com>
+subject: Interview invitation - Android Developer at Tyrell Software
+date: Mon, 30 Nov 2026 08:30:00 +0530
+format: html
+body: |-
+  Dear Candidate,
+
+  We would like to invite you to a technical interview for the Android Developer position.
+
+  When: Friday 4 Dec, 11:45 AM AEST
+
+  A calendar invite will follow.
+
+  Best regards,
+  Tyrell Software Talent Team
+expected:
+  kind: job
+  event: interview
+  company: Tyrell Software
+  role: Android Developer
+  interview_at: '2026-12-04T11:45:00+10:00'
+  round_kind: technical
+  round_number: null
+  job:
+    company: Tyrell Software
+    title: Android Developer II
+message_id: <app-interview-01@mail.keka.com>

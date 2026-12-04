@@ -1,0 +1,25 @@
+id: app-applied-13
+group: application
+system: greenhouse
+sender: Monarch Media <no-reply@greenhouse.io>
+subject: Thank you for applying to Monarch Media
+date: Mon, 02 Nov 2026 09:00:00 +0000
+format: text
+body: |-
+  Hi there,
+
+  Thanks for applying for the Product Designer position at Monarch Media. We have received your application and our team will review it shortly.
+
+  If your background matches what we are looking for, we will be in touch.
+
+  Warm wishes,
+  People Operations, Monarch Media
+expected:
+  kind: job
+  event: applied
+  company: Monarch Media
+  role: Product Designer
+  job:
+    company: Monarch Media
+    title: Product Designer
+message_id: <app-applied-13@mail.greenhouse.io>

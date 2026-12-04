@@ -1,0 +1,16 @@
+id: look-rental-06
+group: lookalike
+system: lookalike
+sender: Tenant Desk <desk@cityrentals.example.invalid>
+subject: Offer on your flat application
+date: Mon, 30 Nov 2026 18:00:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  The landlord is pleased to offer you the tenancy. Sign the agreement to proceed.
+lookalike_group: rental
+expected:
+  kind: not_job
+  job: null
+message_id: <look-rental-06@mail.cityrentals.example.invalid>

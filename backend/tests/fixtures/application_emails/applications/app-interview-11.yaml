@@ -1,0 +1,28 @@
+id: app-interview-11
+group: application
+system: smartrecruiters
+sender: Wonka Digital <no-reply@smartrecruiters.com>
+subject: 'Calendar invitation: final interview'
+date: Mon, 16 Nov 2026 14:30:00 +0530
+format: html
+body: |-
+  Dear Jane,
+
+  Wonka Digital has sent you a calendar invitation for 25 November 2026, 11:30 regarding Product Manager.
+
+  Best regards,
+  Wonka Digital Talent Team
+
+  © 2026 Wonka Digital. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Wonka Digital
+  role: Product Manager
+  interview_at: '2026-11-25T11:30:00+05:30'
+  round_kind: other
+  round_number: null
+  job:
+    company: Wonka Digital
+    title: Product Manager
+message_id: <app-interview-11@mail.smartrecruiters.com>

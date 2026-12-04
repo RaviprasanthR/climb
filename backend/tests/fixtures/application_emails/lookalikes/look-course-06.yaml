@@ -1,0 +1,18 @@
+id: look-course-06
+group: lookalike
+system: lookalike
+sender: Bootcamp Direct <admissions@bootcamp-direct.example.invalid>
+subject: Mock interview slots available
+date: Mon, 30 Nov 2026 09:47:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  Book a mock interview with an industry mentor. Slots fill fast.
+
+  Unsubscribe | Privacy policy
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-06@mail.bootcamp-direct.example.invalid>

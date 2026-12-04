@@ -1,0 +1,25 @@
+id: app-offer-05
+group: application
+system: company
+sender: Tyrell Software <jobs@tyrell-software.example.invalid>
+subject: 'Job offer: Tyrell Software'
+date: Tue, 01 Dec 2026 13:00:00 +0100
+format: html
+body: |-
+  Dear Jane,
+
+  We are excited to share our offer for the Platform Engineer role. Details are in the document linked below.
+
+  Warm wishes,
+  People Operations, Tyrell Software
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: offer
+  company: Tyrell Software
+  role: Platform Engineer
+  job:
+    company: Tyrell Software
+    title: Platform Engineer (Remote)
+message_id: <app-offer-05@mail.tyrell-software.example.invalid>

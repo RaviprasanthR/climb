@@ -284,7 +284,8 @@ class SqlAlertSink:
                 # Delete all my data or Disconnect happened while this check was running: nothing
                 # may be written back (the read-email records, the jobs) after the person said no
                 raise CheckAbandonedError
-            rule_set = await RuleSetsRepo(session).get(run.rule_set_id)
+            # an updates check (007) has no rule set and adds nothing to Explore
+            rule_set = await RuleSetsRepo(session).get(run.rule_set_id) if run.rule_set_id else None
             if rule_set is None:
                 raise CheckAbandonedError
             reads = ReadMessagesRepo(session)

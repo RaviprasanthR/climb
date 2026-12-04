@@ -1,0 +1,27 @@
+id: app-applied-21
+group: application
+system: indeed
+sender: Indeed Apply <no-reply@indeed.com>
+subject: Your Soylent Labs application has been received
+date: Fri, 20 Nov 2026 11:00:00 -0500
+format: text
+body: |-
+  Dear Candidate,
+
+  Thank you for applying to Soylent Labs.
+
+  We are excited that you are interested in the Full Stack Developer role.
+
+  Best regards,
+  Soylent Labs Talent Team
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: applied
+  company: Soylent Labs
+  role: Full Stack Developer
+  job:
+    company: Soylent Labs
+    title: Full Stack Developer II
+message_id: <app-applied-21@mail.indeed.com>

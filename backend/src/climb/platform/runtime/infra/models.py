@@ -53,6 +53,15 @@ class WorkflowRunRow(IdTimestampMixin, Base):
                 "workflow = 'mail_check' AND status IN ('queued', 'running', 'paused')"
             ),
         ),
+        # and one updates check (007): it runs beside a search, so it has its own lock
+        Index(
+            "uq_workflow_runs_one_active_mail_updates",
+            "workflow",
+            unique=True,
+            postgresql_where=text(
+                "workflow = 'mail_updates' AND status IN ('queued', 'running', 'paused')"
+            ),
+        ),
     )
 
     # id doubles as the LangGraph thread_id

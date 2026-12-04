@@ -1,0 +1,23 @@
+id: app-under-review-06
+group: application
+system: personio
+sender: Kwik Commerce <no-reply@personio.de>
+subject: 'Kwik Commerce: we are looking at your application'
+date: Thu, 05 Nov 2026 13:00:00 +0000
+format: text
+body: |-
+  Dear Jane,
+
+  Your profile is being considered for the Full Stack Developer role. Thank you for your patience.
+
+  Best regards,
+  Kwik Commerce Talent Team
+expected:
+  kind: job
+  event: under_review
+  company: Kwik Commerce
+  role: Full Stack Developer
+  job:
+    company: Kwik Commerce
+    title: Full Stack Developer
+message_id: <app-under-review-06@mail.personio.de>

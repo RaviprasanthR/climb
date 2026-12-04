@@ -1,0 +1,25 @@
+id: app-offer-08
+group: application
+system: zohorecruit
+sender: Vandelay Systems Recruitment <no-reply@zohorecruit.com>
+subject: Your offer is ready
+date: Wed, 04 Nov 2026 08:00:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  Congratulations! Your offer from Vandelay Systems for Machine Learning Engineer is ready for you to review.
+
+  Thank you,
+  Vandelay Systems
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: offer
+  company: Vandelay Systems
+  role: Machine Learning Engineer
+  job:
+    company: Vandelay Systems
+    title: Machine Learning Engineer II
+message_id: <app-offer-08@mail.zohorecruit.com>

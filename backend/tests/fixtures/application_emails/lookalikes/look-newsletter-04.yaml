@@ -1,0 +1,16 @@
+id: look-newsletter-04
+group: lookalike
+system: lookalike
+sender: Resume Lab <hello@resumelab.example.invalid>
+subject: 'Webinar: ace your next interview'
+date: Thu, 19 Nov 2026 08:30:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Join our free webinar on Tuesday 15 December. We will cover behavioural questions and how to handle rejection. Register now.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-04@mail.resumelab.example.invalid>

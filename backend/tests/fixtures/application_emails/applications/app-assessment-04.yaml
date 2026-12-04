@@ -1,0 +1,25 @@
+id: app-assessment-04
+group: application
+system: bamboohr
+sender: Wonka Digital <no-reply@bamboohr.com>
+subject: HackerRank test invitation from Wonka Digital
+date: Wed, 18 Nov 2026 13:12:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  You have been invited to take a test for Product Manager.
+
+  Start here: https://assess.wonka-digital.example.invalid/t/024496
+
+  Regards,
+  Wonka Digital HR
+expected:
+  kind: job
+  event: assessment
+  company: Wonka Digital
+  role: Product Manager
+  job:
+    company: Wonka Digital
+    title: Product Manager (Remote)
+message_id: <app-assessment-04@mail.bamboohr.com>

@@ -1,0 +1,13 @@
+id: look-course-03
+group: lookalike
+system: lookalike
+sender: Bootcamp Direct <admissions@bootcamp-direct.example.invalid>
+subject: Upskill for your next interview
+date: Fri, 13 Nov 2026 13:47:00 +0530
+format: text
+body: Our course helps you prepare for technical interviews. Enrol today and get 20% off.
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-03@mail.bootcamp-direct.example.invalid>

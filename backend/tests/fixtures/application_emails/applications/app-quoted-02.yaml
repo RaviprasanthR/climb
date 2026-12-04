@@ -1,0 +1,26 @@
+id: app-quoted-02
+group: application
+system: company
+sender: Massive Payments <recruiting@massive-payments.example.invalid>
+subject: 'Re: Engineering Manager at Massive Payments'
+date: Mon, 30 Nov 2026 16:12:00 -0500
+format: text
+body: |-
+  Hi Jane,
+
+  Your interview for Engineering Manager at Massive Payments is rescheduled to 2026-12-03 17:45 UTC.
+
+  On Mon, 30 Nov 2026 at 10:00, Massive Payments <recruiting@massive-payments.example.invalid> wrote:
+  > We regret to inform you the earlier slot had no panel free on Friday.
+  > Regards, Massive Payments
+quoted: true
+expected:
+  kind: job
+  event: interview
+  company: Massive Payments
+  role: Engineering Manager
+  job:
+    company: Massive Payments
+    title: Engineering Manager
+  interview_at: '2026-12-03T17:45:00+00:00'
+message_id: <app-quoted-02@mail.massive-payments.example.invalid>

@@ -1,0 +1,25 @@
+id: app-rejected-22
+group: application
+system: personio
+sender: Pied Pipeline <no-reply@personio.de>
+subject: Thank you for applying
+date: Mon, 30 Nov 2026 11:00:00 +0530
+format: text
+body: |-
+  Hello Jane Doe,
+
+  While your background is impressive, we have chosen to move forward with other applicants for the Customer Success Manager position.
+
+  Thanks,
+  The Pied Pipeline Hiring Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Pied Pipeline
+  role: Customer Success Manager
+  job:
+    company: Pied Pipeline
+    title: Customer Success Manager II
+message_id: <app-rejected-22@mail.personio.de>

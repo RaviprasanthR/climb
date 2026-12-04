@@ -1,0 +1,25 @@
+id: app-quoted-07
+group: application
+system: company
+sender: Pied Pipeline <careers@pied-pipeline.example.invalid>
+subject: 'Re: Engineering Manager at Pied Pipeline'
+date: Wed, 04 Nov 2026 14:12:00 +0800
+format: text
+body: |-
+  Hi Jane,
+
+  We're pleased to offer you the Engineering Manager position at Pied Pipeline.
+
+  On Wed, 4 Nov 2026 at 10:00, Pied Pipeline <careers@pied-pipeline.example.invalid> wrote:
+  > Thank you for your interview. Unfortunately we cannot give feedback yet.
+  > Regards, Pied Pipeline
+quoted: true
+expected:
+  kind: job
+  event: offer
+  company: Pied Pipeline
+  role: Engineering Manager
+  job:
+    company: Pied Pipeline
+    title: Engineering Manager
+message_id: <app-quoted-07@mail.pied-pipeline.example.invalid>

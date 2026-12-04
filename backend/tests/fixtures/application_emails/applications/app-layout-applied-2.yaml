@@ -1,0 +1,24 @@
+id: app-layout-applied-2
+group: application
+system: lever
+sender: Initech Recruiting <no-reply@hire.lever.co>
+subject: Initech | Backend Engineer | Application received
+date: Thu, 19 Nov 2026 10:12:00 +0530
+format: html
+body: |-
+  APPLICATION RECEIVED
+
+  Role: Backend Engineer
+  Company: Initech
+
+  We will review your application and contact you if it is a match.
+layout: 2
+expected:
+  kind: job
+  event: applied
+  company: Initech
+  role: Backend Engineer
+  job:
+    company: Initech
+    title: Backend Engineer
+message_id: <app-layout-applied-2@mail.hire.lever.co>

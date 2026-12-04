@@ -1,0 +1,20 @@
+id: look-alerts-07
+group: lookalike
+system: lookalike
+sender: Indeed <alert@indeed.com>
+subject: Your daily job alert
+date: Mon, 02 Nov 2026 09:30:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  Today's matches:
+
+  QA Engineer - Massive Payments
+  SDET - Pied Pipeline
+  See more jobs like these
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-07@mail.indeed.com>

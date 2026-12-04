@@ -1,0 +1,25 @@
+id: app-applied-01
+group: application
+system: linkedin
+sender: LinkedIn <jobs-noreply@linkedin.com>
+subject: Thank you for applying to Wonka Digital
+date: Thu, 12 Nov 2026 14:30:00 +0800
+format: html
+body: |-
+  Dear Candidate,
+
+  Thanks for applying for the Full Stack Developer position at Wonka Digital. We have received your application and our team will review it shortly.
+
+  If your background matches what we are looking for, we will be in touch.
+
+  Thank you,
+  Wonka Digital
+expected:
+  kind: job
+  event: applied
+  company: Wonka Digital
+  role: Full Stack Developer
+  job:
+    company: Wonka Digital
+    title: Full Stack Developer II
+message_id: <app-applied-01@mail.linkedin.com>

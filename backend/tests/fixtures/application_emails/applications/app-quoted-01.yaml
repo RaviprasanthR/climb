@@ -1,0 +1,26 @@
+id: app-quoted-01
+group: application
+system: company
+sender: Hooli Cloud Talent Acquisition <talent@hooli-cloud.example.invalid>
+subject: 'Re: DevOps Engineer at Hooli Cloud'
+date: Mon, 02 Nov 2026 08:12:00 +0800
+format: text
+body: |-
+  Hi Jane,
+
+  Thanks, confirming your interview for DevOps Engineer on Nov 3, 2026 at 5:00 PM GMT.
+
+  On Mon, 2 Nov 2026 at 10:00, Hooli Cloud <talent@hooli-cloud.example.invalid> wrote:
+  > Unfortunately we could not offer you Monday, so we moved it.
+  > Regards, Hooli Cloud
+quoted: true
+expected:
+  kind: job
+  event: interview
+  company: Hooli Cloud
+  role: DevOps Engineer
+  job:
+    company: Hooli Cloud
+    title: DevOps Engineer
+  interview_at: '2026-11-03T17:00:00+00:00'
+message_id: <app-quoted-01@mail.hooli-cloud.example.invalid>

@@ -1,0 +1,30 @@
+id: app-interview-26
+group: application
+system: zohorecruit
+sender: Blue Sun Logistics Recruitment <no-reply@zohorecruit.com>
+subject: Let's schedule a call
+date: Thu, 12 Nov 2026 09:12:00 -0500
+format: html
+body: |-
+  Dear Jane,
+
+  Thanks for applying to Blue Sun Logistics. We would love to speak with you about the DevOps Engineer role.
+
+  Are you free 16 November at 5:00 PM JST?
+
+  Best regards,
+  Blue Sun Logistics Talent Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: interview
+  company: Blue Sun Logistics
+  role: DevOps Engineer
+  interview_at: '2026-11-16T17:00:00+09:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Blue Sun Logistics
+    title: DevOps Engineer (Remote)
+message_id: <app-interview-26@mail.zohorecruit.com>

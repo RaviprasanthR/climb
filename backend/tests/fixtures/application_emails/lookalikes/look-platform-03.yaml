@@ -1,0 +1,18 @@
+id: look-platform-03
+group: lookalike
+system: lookalike
+sender: Indeed <noreply@indeed.com>
+subject: Add skills to your profile
+date: Mon, 23 Nov 2026 10:30:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Members with 5+ skills get more views. Add yours today.
+
+  Unsubscribe | Privacy policy
+lookalike_group: platform
+expected:
+  kind: not_job
+  job: null
+message_id: <look-platform-03@mail.indeed.com>

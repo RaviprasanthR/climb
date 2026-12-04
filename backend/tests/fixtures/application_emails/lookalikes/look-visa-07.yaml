@@ -1,0 +1,16 @@
+id: look-visa-07
+group: lookalike
+system: lookalike
+sender: Immigration Services <no-reply@immigration-portal.example.invalid>
+subject: Your residence permit application
+date: Thu, 19 Nov 2026 14:47:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  We regret to inform you that your residence permit application was refused. You may appeal within 30 days.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-07@mail.immigration-portal.example.invalid>

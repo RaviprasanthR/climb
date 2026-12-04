@@ -1,0 +1,16 @@
+id: look-loan-12
+group: lookalike
+system: lookalike
+sender: QuickCash Lending <support@quickcash-lending.example.invalid>
+subject: We are reviewing your application
+date: Tue, 24 Nov 2026 14:30:00 +0530
+format: html
+body: |-
+  Hi, your application for the savings plan is under review. No action is needed from you.
+
+  Unsubscribe | Privacy policy
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-12@mail.quickcash-lending.example.invalid>

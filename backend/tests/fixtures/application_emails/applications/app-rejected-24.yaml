@@ -1,0 +1,21 @@
+id: app-rejected-24
+group: application
+system: workable
+sender: Acme Robotics <no-reply@workablemail.com>
+subject: 'Platform Engineer: application outcome'
+date: Fri, 27 Nov 2026 11:00:00 +0530
+format: html
+body: |-
+  Thank you for your time. After reviewing, we are unable to offer you the Platform Engineer position.
+
+  Thank you,
+  Acme Robotics
+expected:
+  kind: job
+  event: rejected
+  company: Acme Robotics
+  role: Platform Engineer
+  job:
+    company: Acme Robotics
+    title: Platform Engineer II
+message_id: <app-rejected-24@mail.workablemail.com>

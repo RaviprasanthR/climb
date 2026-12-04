@@ -1,0 +1,23 @@
+id: app-rejected-12
+group: application
+system: zohorecruit
+sender: Stark Mobility Recruitment <no-reply@zohorecruit.com>
+subject: Update about the Senior Frontend Developer position
+date: Thu, 12 Nov 2026 18:12:00 +0530
+format: html
+body: |-
+  Hello Jane Doe,
+
+  The position has been filled and we will not be able to take your application further.
+
+  Thanks,
+  The Stark Mobility Hiring Team
+expected:
+  kind: job
+  event: rejected
+  company: Stark Mobility
+  role: Senior Frontend Developer
+  job:
+    company: Stark Mobility
+    title: Senior Frontend Developer II
+message_id: <app-rejected-12@mail.zohorecruit.com>

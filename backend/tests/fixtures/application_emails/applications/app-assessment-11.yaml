@@ -1,0 +1,27 @@
+id: app-assessment-11
+group: application
+system: successfactors
+sender: Cyberdyne Analytics Recruiting <noreply@successfactors.com>
+subject: 'Next step: online assessment for Backend Engineer'
+date: Thu, 05 Nov 2026 08:12:00 +0800
+format: html
+body: |-
+  Hello,
+
+  As the next step, please complete our online assessment for the Backend Engineer role.
+
+  You have 5 days to finish it: https://assess.cyberdyne-analytics.example.invalid/t/889938
+
+  Warm wishes,
+  People Operations, Cyberdyne Analytics
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: assessment
+  company: Cyberdyne Analytics
+  role: Backend Engineer
+  job:
+    company: Cyberdyne Analytics
+    title: Backend Engineer - Platform
+message_id: <app-assessment-11@mail.successfactors.com>

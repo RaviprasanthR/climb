@@ -1,0 +1,25 @@
+id: app-applied-06
+group: application
+system: wellfound
+sender: Nakatomi Security via Wellfound <no-reply@wellfound.com>
+subject: Thank you for your interest in Nakatomi Security
+date: Tue, 01 Dec 2026 09:47:00 +0000
+format: text
+body: |-
+  Dear Jane,
+
+  We appreciate you taking the time to apply for the Data Analyst opening.
+
+  Sincerely,
+  Nakatomi Security Recruiting
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: applied
+  company: Nakatomi Security
+  role: Data Analyst
+  job:
+    company: Nakatomi Security
+    title: Data Analyst
+message_id: <app-applied-06@mail.wellfound.com>

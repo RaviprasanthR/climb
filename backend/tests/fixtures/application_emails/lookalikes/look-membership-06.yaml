@@ -1,0 +1,13 @@
+id: look-membership-06
+group: lookalike
+system: lookalike
+sender: Book Circle <club@bookcircle.example.invalid>
+subject: Your application to volunteer
+date: Tue, 24 Nov 2026 10:12:00 +0530
+format: text
+body: Thank you for applying to volunteer at the library. A coordinator will contact you.
+lookalike_group: membership
+expected:
+  kind: not_job
+  job: null
+message_id: <look-membership-06@mail.bookcircle.example.invalid>

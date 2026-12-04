@@ -1,0 +1,72 @@
+id: m06
+group: multi
+company: Wonka Digital
+role: Product Designer
+job:
+  company: Wonka Digital
+  title: Product Designer
+emails:
+- step: 1
+  id: m06-01
+  system: wellfound
+  account: job_search
+  sender: Wonka Digital via Wellfound <no-reply@wellfound.com>
+  subject: You applied to Product Designer at Wonka Digital
+  date: Tue, 03 Nov 2026 12:00:00 +0530
+  message_id: <m06-01@mail.wellfound.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application was sent to Wonka Digital.
+
+    Applied on 3 November.
+
+    Best regards,
+    Wonka Digital Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m06-02
+  system: company
+  account: job_search
+  sender: Wonka Digital Careers <careers@wonka-digital.example.invalid>
+  subject: Your Wonka Digital application has been received
+  date: Tue, 03 Nov 2026 12:30:00 +0530
+  message_id: <m06-02@mail.wonka-digital.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Thank you for applying to Wonka Digital. We are excited that you are interested in the Product Designer role.
+
+    Best regards,
+    Wonka Digital Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 3
+  id: m06-03
+  system: company
+  account: job_search
+  sender: Wonka Digital Careers <careers@wonka-digital.example.invalid>
+  subject: The Product Designer position is no longer available
+  date: Wed, 18 Nov 2026 12:00:00 +0530
+  message_id: <m06-03@mail.wonka-digital.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    The job you applied for, Product Designer, has been closed and we are no longer accepting applications.
+
+    Best regards,
+    Wonka Digital Talent Team
+  expected:
+    kind: job
+    event: closed
+final:
+  jobs: 1
+  outcome: closed
+  outcome_on: '2026-11-18'
+  rounds: []

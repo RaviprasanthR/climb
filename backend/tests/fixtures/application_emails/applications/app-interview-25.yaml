@@ -1,0 +1,30 @@
+id: app-interview-25
+group: application
+system: successfactors
+sender: Tyrell Software Recruiting <noreply@successfactors.com>
+subject: Interview invitation - Senior Frontend Developer at Tyrell Software
+date: Fri, 20 Nov 2026 08:30:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  We would like to invite you to a screening interview for the Senior Frontend Developer position.
+
+  When: next Tuesday at 17:00 EST
+
+  A calendar invite will follow.
+
+  Regards,
+  Tyrell Software HR
+expected:
+  kind: job
+  event: interview
+  company: Tyrell Software
+  role: Senior Frontend Developer
+  interview_at: '2026-11-24T17:00:00-05:00'
+  round_kind: screening
+  round_number: null
+  job:
+    company: Tyrell Software
+    title: Senior Frontend Developer II
+message_id: <app-interview-25@mail.successfactors.com>

@@ -1,0 +1,27 @@
+id: app-assessment-02
+group: application
+system: teamtailor
+sender: Dunder Retail careers <no-reply@teamtailor.com>
+subject: Complete your coding challenge
+date: Fri, 13 Nov 2026 08:47:00 -0500
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Dunder Retail invites you to a coding challenge.
+
+  It takes about 90 minutes: https://assess.dunder-retail.example.invalid/t/132432
+
+  Sincerely,
+  Dunder Retail Recruiting
+
+  © 2026 Dunder Retail. All rights reserved.
+expected:
+  kind: job
+  event: assessment
+  company: Dunder Retail
+  role: null
+  job:
+    company: Dunder Retail
+    title: Security Engineer (Remote)
+message_id: <app-assessment-02@mail.teamtailor.com>

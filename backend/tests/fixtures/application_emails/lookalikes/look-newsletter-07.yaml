@@ -1,0 +1,16 @@
+id: look-newsletter-07
+group: lookalike
+system: lookalike
+sender: DevJobs Digest <news@devjobsdigest.example.invalid>
+subject: 'Coding assessment prep: 7 days to ready'
+date: Tue, 17 Nov 2026 11:12:00 +0800
+format: html
+body: |-
+  Hi Jane,
+
+  Preparing for a coding assessment? Practise with our daily challenges. Start your free trial.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-07@mail.devjobsdigest.example.invalid>

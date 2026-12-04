@@ -1,0 +1,20 @@
+id: app-under-review-03
+group: application
+system: jazzhr
+sender: Globex <no-reply@jazzhr.com>
+subject: We're reviewing your application
+date: Wed, 04 Nov 2026 18:30:00 +0000
+format: html
+body: |-
+  Hi there,
+
+  Quick note to say that we are still going through applications for Solutions Architect.
+expected:
+  kind: job
+  event: under_review
+  company: Globex
+  role: Solutions Architect
+  job:
+    company: Globex
+    title: Solutions Architect II
+message_id: <app-under-review-03@mail.jazzhr.com>

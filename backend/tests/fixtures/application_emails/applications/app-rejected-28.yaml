@@ -1,0 +1,25 @@
+id: app-rejected-28
+group: application
+system: wellfound
+sender: Hooli Cloud via Wellfound <no-reply@wellfound.com>
+subject: Update about the Android Developer position
+date: Mon, 30 Nov 2026 14:00:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  The position has been filled and we will not be able to take your application further.
+
+  Thanks,
+  The Hooli Cloud Hiring Team
+
+  © 2026 Hooli Cloud. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Hooli Cloud
+  role: Android Developer
+  job:
+    company: Hooli Cloud
+    title: Android Developer
+message_id: <app-rejected-28@mail.wellfound.com>

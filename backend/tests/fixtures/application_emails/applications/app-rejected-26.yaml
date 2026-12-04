@@ -1,0 +1,23 @@
+id: app-rejected-26
+group: application
+system: company
+sender: Aperture Cloudworks Careers <jobs@aperture-cloudworks.example.invalid>
+subject: Thanks for interviewing with Aperture Cloudworks
+date: Thu, 12 Nov 2026 14:47:00 -0500
+format: html
+body: |-
+  Hello,
+
+  Thank you for meeting our team. We have decided to go in a different direction and will not be extending an offer.
+
+  Thank you,
+  Aperture Cloudworks
+expected:
+  kind: job
+  event: rejected
+  company: Aperture Cloudworks
+  role: null
+  job:
+    company: Aperture Cloudworks
+    title: Product Designer
+message_id: <app-rejected-26@mail.aperture-cloudworks.example.invalid>

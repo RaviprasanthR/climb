@@ -1,0 +1,25 @@
+id: app-interview-20
+group: application
+system: company
+sender: Sterling Insure Careers <people@sterling-insure.example.invalid>
+subject: Onsite interview details
+date: Mon, 02 Nov 2026 10:30:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  We are glad to invite you to our office for an onsite interview for Machine Learning Engineer.
+
+  Scheduled: 9 November 2026, 10:00 JST
+expected:
+  kind: job
+  event: interview
+  company: Sterling Insure
+  role: Machine Learning Engineer
+  interview_at: '2026-11-09T10:00:00+09:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Sterling Insure
+    title: Machine Learning Engineer - Platform
+message_id: <app-interview-20@mail.sterling-insure.example.invalid>

@@ -1,0 +1,27 @@
+id: app-offer-09
+group: application
+system: indeed
+sender: Indeed Apply <no-reply@indeed.com>
+subject: Offer letter from Stark Mobility
+date: Mon, 02 Nov 2026 18:00:00 +0800
+format: text
+body: |-
+  Hi Jane,
+
+  Please find attached your offer letter for the Android Developer position at Stark Mobility.
+
+  We would be delighted to have you on board.
+
+  Warm wishes,
+  People Operations, Stark Mobility
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: offer
+  company: Stark Mobility
+  role: Android Developer
+  job:
+    company: Stark Mobility
+    title: Android Developer (Remote)
+message_id: <app-offer-09@mail.indeed.com>

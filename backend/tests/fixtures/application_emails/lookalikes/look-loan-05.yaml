@@ -1,0 +1,16 @@
+id: look-loan-05
+group: lookalike
+system: lookalike
+sender: Riverbank Credit <no-reply@riverbank-credit.example.invalid>
+subject: Your mortgage application - documents needed
+date: Mon, 02 Nov 2026 18:30:00 +0100
+format: html
+body: |-
+  To move forward with your application, please upload your bank statements. We regret any inconvenience.
+
+  Unsubscribe | Privacy policy
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-05@mail.riverbank-credit.example.invalid>

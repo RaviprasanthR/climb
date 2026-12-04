@@ -1,0 +1,25 @@
+id: app-rejected-06
+group: application
+system: company
+sender: Monarch Media Careers <people@monarch-media.example.invalid>
+subject: Thank you for applying
+date: Tue, 17 Nov 2026 18:00:00 +0100
+format: html
+body: |-
+  Hello Jane Doe,
+
+  While your background is impressive, we have chosen to move forward with other applicants for the Product Designer position.
+
+  Thanks,
+  The Monarch Media Hiring Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Monarch Media
+  role: Product Designer
+  job:
+    company: Monarch Media
+    title: Product Designer (Remote)
+message_id: <app-rejected-06@mail.monarch-media.example.invalid>

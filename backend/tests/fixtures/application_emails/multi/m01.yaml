@@ -1,0 +1,158 @@
+id: m01
+group: multi
+company: Initech
+role: Backend Engineer
+job:
+  company: Initech
+  title: Backend Engineer
+emails:
+- step: 1
+  id: m01-01
+  system: linkedin
+  account: linkedin
+  sender: LinkedIn <jobs-noreply@linkedin.com>
+  subject: Your application to Backend Engineer at Initech
+  date: Mon, 09 Nov 2026 10:05:00 +0530
+  message_id: <m01-01@mail.linkedin.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your application was sent to Initech.
+
+    Backend Engineer
+    Initech
+    Applied on 9 November.
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m01-02
+  system: greenhouse
+  account: job_search
+  sender: Initech <no-reply@greenhouse.io>
+  subject: Thank you for applying to Initech
+  date: Mon, 09 Nov 2026 10:07:00 +0530
+  message_id: <m01-02@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We have received your application for the Backend Engineer position at Initech. Our team will review it shortly.
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 3
+  id: m01-03
+  system: greenhouse
+  account: job_search
+  sender: Initech <no-reply@greenhouse.io>
+  subject: We received your application
+  date: Thu, 12 Nov 2026 09:00:00 +0530
+  message_id: <m01-03@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hello,
+
+    This is a reminder that Initech has received your application for Backend Engineer. We are working through applications.
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 4
+  id: m01-04
+  system: greenhouse
+  account: job_search
+  sender: Initech <no-reply@greenhouse.io>
+  subject: Interview invitation - Backend Engineer at Initech
+  date: Fri, 13 Nov 2026 11:00:00 +0530
+  message_id: <m01-04@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We would like to invite you to a technical interview for the Backend Engineer position.
+
+    When: Thursday, 19 November 2026 at 3:00 PM IST
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-19T15:00:00+05:30'
+- step: 5
+  id: m01-05
+  system: greenhouse
+  account: job_search
+  sender: Initech <no-reply@greenhouse.io>
+  subject: Interview rescheduled
+  date: Mon, 16 Nov 2026 12:00:00 +0530
+  message_id: <m01-05@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your technical interview for Backend Engineer has been rescheduled to Friday, 20 November 2026 at 4:00 PM IST. Sorry for the inconvenience.
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-20T16:00:00+05:30'
+- step: 6
+  id: m01-06
+  system: greenhouse
+  account: job_search
+  sender: Initech <no-reply@greenhouse.io>
+  subject: Update on your application to Initech
+  date: Tue, 24 Nov 2026 10:00:00 +0530
+  message_id: <m01-06@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Thank you for interviewing with us. Unfortunately, we will not be moving forward with your application.
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: rejected
+- step: 7
+  id: m01-07
+  system: greenhouse
+  account: linkedin
+  sender: Initech <no-reply@greenhouse.io>
+  subject: Update on your application to Initech
+  date: Tue, 24 Nov 2026 10:00:00 +0530
+  message_id: <m01-06@mail.greenhouse.io>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Thank you for interviewing with us. Unfortunately, we will not be moving forward with your application.
+
+    Best regards,
+    Initech Talent Team
+  expected:
+    kind: job
+    event: rejected
+final:
+  jobs: 1
+  outcome: rejected
+  outcome_on: '2026-11-24'
+  rounds:
+  - number: 1
+    kind: technical
+    state: failed
+    at: '2026-11-20T16:00:00+05:30'

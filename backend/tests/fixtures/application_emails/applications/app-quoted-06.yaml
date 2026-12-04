@@ -1,0 +1,25 @@
+id: app-quoted-06
+group: application
+system: company
+sender: Vandelay Systems <hiring@vandelay-systems.example.invalid>
+subject: 'Re: DevOps Engineer at Vandelay Systems'
+date: Fri, 20 Nov 2026 18:12:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  We have received your application for DevOps Engineer at Vandelay Systems.
+
+  On Fri, 20 Nov 2026 at 10:00, Vandelay Systems <hiring@vandelay-systems.example.invalid> wrote:
+  > Your offer of a callback has not been confirmed. Unfortunately the first form failed.
+  > Regards, Vandelay Systems
+quoted: true
+expected:
+  kind: job
+  event: applied
+  company: Vandelay Systems
+  role: DevOps Engineer
+  job:
+    company: Vandelay Systems
+    title: DevOps Engineer
+message_id: <app-quoted-06@mail.vandelay-systems.example.invalid>

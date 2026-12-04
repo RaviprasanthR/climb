@@ -1,0 +1,25 @@
+id: app-rejected-17
+group: application
+system: keka
+sender: Initech Careers <noreply@keka.com>
+subject: Update on your application to Initech
+date: Mon, 23 Nov 2026 14:12:00 +0530
+format: html
+body: |-
+  Thank you for your interest in the iOS Engineer role.
+
+  Unfortunately, we will not be moving forward with your application at this time.
+
+  Thanks,
+  The Initech Hiring Team
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: rejected
+  company: Initech
+  role: iOS Engineer
+  job:
+    company: Initech
+    title: iOS Engineer (Remote)
+message_id: <app-rejected-17@mail.keka.com>

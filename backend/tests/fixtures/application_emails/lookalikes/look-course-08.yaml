@@ -1,0 +1,16 @@
+id: look-course-08
+group: lookalike
+system: lookalike
+sender: SkillBridge <learn@skillbridge.example.invalid>
+subject: Unfortunately the course is full
+date: Thu, 19 Nov 2026 08:00:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Unfortunately the workshop you applied for is full. Join the waiting list.
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-08@mail.skillbridge.example.invalid>

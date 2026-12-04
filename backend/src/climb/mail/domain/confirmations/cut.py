@@ -22,17 +22,25 @@ _PRIVATE_START: Final = re.compile(
 # a bare label ("Email", "Phone:"), or a label with a personal value: an address, a number, a file.
 # A job title such as "Email Marketing Manager" is not one.
 _PRIVATE_FIELD: Final = re.compile(
-    r"^(?:full name|name|e-?mail|phone|mobile|resume|cv|cover letter)\s*"
+    r"^(?:full name|name|e-?mail|phone|mobile|resume|cv|cover letter"
+    # 007 FR-008: more of what an application copy repeats
+    r"|salary expectations?|expected (?:salary|ctc)|current (?:ctc|salary)|notice period"
+    r"|date of birth|dob|(?:home |current |permanent |mailing |your )address"
+    r"|linkedin (?:profile|url))\s*"
     r"(?::.*|\S+@\S+|[+\d][\d\s()-]{5,}|\S+\.(?:pdf|docx?|txt|rtf))?$",
     re.IGNORECASE,
 )
+# a heading with nothing after it ("Address", "LinkedIn profile") opens the person's block, but
+# a bare "LinkedIn" is the brand, and "Address: Initech HQ" in an interview invitation is the
+# company's own: both stay
+_BARE_HEADING: Final = re.compile(r"^(?:address|linkedin profile)\s*:?$", re.IGNORECASE)
 
 
 def cut(lines: Sequence[str]) -> list[str]:
     kept: list[str] = []
     for line in lines[:MAX_LINES]:
         clean = line.strip()
-        if _PRIVATE_START.match(clean) or _PRIVATE_FIELD.match(clean):
+        if _PRIVATE_START.match(clean) or _PRIVATE_FIELD.match(clean) or _BARE_HEADING.match(clean):
             break
         kept.append(line)
     return kept

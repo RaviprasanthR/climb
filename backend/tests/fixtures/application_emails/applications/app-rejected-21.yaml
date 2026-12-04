@@ -1,0 +1,24 @@
+id: app-rejected-21
+group: application
+system: workday
+sender: Umbrella Health Talent <donotreply@myworkday.com>
+subject: 'Application status: not selected'
+date: Fri, 13 Nov 2026 10:00:00 +0530
+format: text
+body: |-
+  Hello Jane Doe,
+
+  Your application for Engineering Manager was unsuccessful on this occasion.
+
+  We will keep your details on file for future roles.
+
+  © 2026 Umbrella Health. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Umbrella Health
+  role: Engineering Manager
+  job:
+    company: Umbrella Health
+    title: Engineering Manager
+message_id: <app-rejected-21@mail.myworkday.com>

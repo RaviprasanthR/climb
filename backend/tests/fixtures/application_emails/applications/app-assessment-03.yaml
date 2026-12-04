@@ -1,0 +1,25 @@
+id: app-assessment-03
+group: application
+system: lever
+sender: Initech Recruiting <no-reply@hire.lever.co>
+subject: Take-home assignment for iOS Engineer
+date: Thu, 19 Nov 2026 11:12:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Please find your take-home assignment for the iOS Engineer position.
+
+  Submit it within 4 days.
+
+  Thank you,
+  Initech
+expected:
+  kind: job
+  event: assessment
+  company: Initech
+  role: iOS Engineer
+  job:
+    company: Initech
+    title: iOS Engineer - Platform
+message_id: <app-assessment-03@mail.hire.lever.co>

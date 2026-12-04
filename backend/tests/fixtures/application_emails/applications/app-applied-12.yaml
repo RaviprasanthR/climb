@@ -1,0 +1,25 @@
+id: app-applied-12
+group: application
+system: bamboohr
+sender: Gringotts Fintech <no-reply@bamboohr.com>
+subject: You applied to Backend Engineer at Gringotts Fintech
+date: Mon, 30 Nov 2026 13:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Your application was sent to Gringotts Fintech.
+
+  Applied on 30 November.
+
+  Thanks,
+  The Gringotts Fintech Hiring Team
+expected:
+  kind: job
+  event: applied
+  company: Gringotts Fintech
+  role: Backend Engineer
+  job:
+    company: Gringotts Fintech
+    title: Backend Engineer (Remote)
+message_id: <app-applied-12@mail.bamboohr.com>

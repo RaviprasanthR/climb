@@ -23,6 +23,7 @@ MAX_LINE_CHARS: Final = 1000
 MAX_LINKS: Final = 500
 MAX_HIDDEN: Final = 50
 MAX_CLASS_CHARS: Final = 40
+MAX_HEADER_CHARS: Final = 300
 MAX_DEPTH: Final = 100  # alert emails nest tables a dozen deep; more is hostile or broken
 MAX_TAGS: Final = 100_000
 HREF_MAX: Final = 2000
@@ -86,7 +87,12 @@ class Flat:
     lines: list[Line] = field(default_factory=list)
     links: list[Link] = field(default_factory=list)
     hidden: list[str] = field(default_factory=list)
-    linkedin_class: str | None = None  # the X-LinkedIn-Class header, the only header exposed (R1)
+    linkedin_class: str | None = None  # the X-LinkedIn-Class header (005 R1)
+    # 007 R9: the headers that name one email, so the same email is applied once across accounts;
+    # never the body and never any other header
+    message_id: str | None = None
+    subject: str | None = None
+    date: str | None = None
 
 
 def clean(text: str) -> str:
@@ -270,6 +276,10 @@ def _content(part: EmailMessage) -> str:
         return payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else ""
 
 
+def _header(message: EmailMessage, name: str) -> str | None:
+    return clean(str(message.get(name) or ""))[:MAX_HEADER_CHARS] or None
+
+
 def flatten_message(raw: bytes) -> Flat:
     """The lines and links of one email. ``UnreadableMessageError`` when it is over 2 MB."""
     if len(raw) > MAX_RAW_BYTES:
@@ -282,10 +292,17 @@ def flatten_message(raw: bytes) -> Flat:
     ) as error:  # the parser is lenient, but a hostile message must not crash a check
         raise UnreadableMessageError("The email could not be parsed.") from error
     linkedin_class = clean(str(message.get("X-LinkedIn-Class") or ""))[:MAX_CLASS_CHARS] or None
+    message_id = _header(message, "Message-ID")
+    subject = _header(message, "Subject")
+    date = _header(message, "Date")
     if body is None or not isinstance(body, EmailMessage):
-        return Flat("none", linkedin_class=linkedin_class)
+        return Flat(
+            "none", linkedin_class=linkedin_class, message_id=message_id, subject=subject, date=date
+        )
     content = _content(body)
     flat = (
         _flatten_html(content) if body.get_content_type() == "text/html" else _flatten_text(content)
     )
-    return replace(flat, linkedin_class=linkedin_class)
+    return replace(
+        flat, linkedin_class=linkedin_class, message_id=message_id, subject=subject, date=date
+    )

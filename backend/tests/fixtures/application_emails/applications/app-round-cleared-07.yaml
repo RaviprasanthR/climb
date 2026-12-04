@@ -1,0 +1,28 @@
+id: app-round-cleared-07
+group: application
+system: workday
+sender: Wonka Digital Talent <donotreply@myworkday.com>
+subject: Next steps after your final interview
+date: Fri, 20 Nov 2026 16:47:00 +0100
+format: text
+body: |-
+  The team enjoyed meeting you and we would like to take you to the next round.
+
+  Please join us Monday, 30 November 2026 at 2:00 PM.
+
+  Sincerely,
+  Wonka Digital Recruiting
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: round_cleared
+  company: Wonka Digital
+  role: null
+  interview_at: '2026-11-30T14:00:00+01:00'
+  round_kind: other
+  round_number: null
+  job:
+    company: Wonka Digital
+    title: Customer Success Manager II
+message_id: <app-round-cleared-07@mail.myworkday.com>

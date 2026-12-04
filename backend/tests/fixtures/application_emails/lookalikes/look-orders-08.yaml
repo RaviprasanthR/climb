@@ -1,0 +1,16 @@
+id: look-orders-08
+group: lookalike
+system: lookalike
+sender: Bright Electronics <care@bright-electronics.example.invalid>
+subject: Your subscription application
+date: Mon, 16 Nov 2026 08:30:00 +0800
+format: text
+body: |-
+  Thanks for applying for the premium plan. Your trial starts now.
+
+  This is an automated message.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-08@mail.bright-electronics.example.invalid>

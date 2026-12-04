@@ -1,0 +1,27 @@
+id: app-rejected-19
+group: application
+system: jazzhr
+sender: Oscorp Biotech <no-reply@jazzhr.com>
+subject: Regarding your application for Data Analyst
+date: Mon, 23 Nov 2026 08:30:00 +0530
+format: html
+body: |-
+  Hello Jane Doe,
+
+  We regret to inform you that you have not been selected for this position.
+
+  We wish you every success.
+
+  Sincerely,
+  Oscorp Biotech Recruiting
+
+  © 2026 Oscorp Biotech. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Oscorp Biotech
+  role: Data Analyst
+  job:
+    company: Oscorp Biotech
+    title: Data Analyst II
+message_id: <app-rejected-19@mail.jazzhr.com>

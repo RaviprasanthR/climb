@@ -1,0 +1,25 @@
+id: app-quoted-05
+group: application
+system: company
+sender: Hiring Team at Acme Robotics <people@acme-robotics.example.invalid>
+subject: 'Re: Backend Engineer at Acme Robotics'
+date: Mon, 30 Nov 2026 11:00:00 +0000
+format: text
+body: |-
+  Hi Jane,
+
+  Please complete the assessment for Backend Engineer: https://assess.acme-robotics.example.invalid/t/000005
+
+  On Mon, 30 Nov 2026 at 10:00, Acme Robotics <people@acme-robotics.example.invalid> wrote:
+  > Unfortunately the first link was broken. Thank you for your interview availability.
+  > Regards, Acme Robotics
+quoted: true
+expected:
+  kind: job
+  event: assessment
+  company: Acme Robotics
+  role: Backend Engineer
+  job:
+    company: Acme Robotics
+    title: Backend Engineer
+message_id: <app-quoted-05@mail.acme-robotics.example.invalid>
