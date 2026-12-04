@@ -42,6 +42,18 @@ _INVITES: Final = re.compile(
 )
 
 
+def confirms(text: str) -> bool:
+    """ "You applied" / "we received your application" wording (007 uses it for the ``applied``
+    event, so the 004 wording is kept in one place)."""
+    return _CONFIRMED.search(text) is not None
+
+
+def invites(text: str) -> bool:
+    """Invitation or job-alert wording ("jobs for you", "apply now", "similar jobs"): used by the
+    007 relevance gate to keep alerts from being read as application events (FR-003)."""
+    return _INVITES.search(text) is not None
+
+
 def _confirmed_first(subject: str, lines: Sequence[str]) -> bool:
     """The subject confirms and invites nothing, and no line before the confirming one invites."""
     if not _CONFIRMED.search(subject) or _INVITES.search(subject):

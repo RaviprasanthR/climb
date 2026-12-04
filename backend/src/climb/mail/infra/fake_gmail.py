@@ -3,7 +3,10 @@
 The e2e stack and the workflow tests use it. The folder holds ``profile.json`` (``{"address":
 …}``) and ``messages/<id>.eml``. It understands only the query the real reader sends, senders and
 a time (``from:(a OR b) after:<epoch>``), and refuses anything else, so a test fails if the code
-ever asks for more than that (FR-009). It sends nothing and changes nothing.
+ever asks for more than that (FR-009). It also understands the 007 updates query, ``{from:(…)
+"phrase" …} -from:me -in:chats after:<epoch>``: a message matches when it is from a listed sender
+or has a phrase in its subject or body, and mail from the mailbox's own address is left out. It
+sends nothing and changes nothing.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ from pathlib import Path
 
 from climb.mail.application.ports import MessagePage, RawMessage
 from climb.mail.domain.senders import address_from_header
+from climb.mail.domain.updates.query import PHRASES, is_updates_query
 
 _FROM = re.compile(r"from:\(([^)]*)\)")
 _AFTER = re.compile(r"after:(\d+)")
@@ -37,6 +41,29 @@ def parse_query(query: str) -> tuple[list[str], int]:
     if not senders or not all(senders):
         raise ValueError("The query names no sender.")
     return senders, int(after_match.group(1))
+
+
+_UPDATES_SENDERS = re.compile(r"^\{(?:from:\(([^)]*)\) )?")
+_UPDATES_PHRASES = re.compile(r'"([^"]+)"')
+
+
+def parse_updates_query(query: str) -> tuple[list[str], list[str], int]:
+    """The senders, the phrases and the cutoff of an updates query, or ``ValueError``."""
+    if not is_updates_query(query):
+        raise ValueError("The query is not the updates query this app builds.")
+    group = _UPDATES_SENDERS.match(query)
+    senders = [s for s in (group.group(1) if group and group.group(1) else "").split(" OR ") if s]
+    phrases = [p for p in _UPDATES_PHRASES.findall(query) if p in PHRASES]
+    after = _AFTER.search(query)
+    assert after is not None
+    return senders, phrases, int(after.group(1))
+
+
+def _text_of(raw: bytes) -> str:
+    message = BytesParser(policy=policy.default).parsebytes(raw)
+    body = message.get_body(("plain", "html"))
+    content = body.get_content() if body is not None else ""
+    return f"{message['Subject'] or ''}\n{content}".lower()
 
 
 def _matches(sender: str, terms: list[str]) -> bool:
@@ -71,9 +98,20 @@ class FakeGmail:
     async def list_ids(
         self, query: str, *, page_token: str | None = None, max_results: int = 100
     ) -> MessagePage:
-        senders, after = parse_query(query)
         paths = await asyncio.to_thread(lambda: sorted((self._folder / "messages").glob("*.eml")))
-        found = [m for m in (self._read(p.stem) for p in paths) if _matches(m.sender, senders)]
+        everything = [self._read(p.stem) for p in paths]
+        if query.startswith("{"):  # 007: known senders or hiring phrases, never the mailbox's own
+            senders, phrases, after = parse_updates_query(query)
+            own = (await self.profile()).lower()
+            found = [
+                m
+                for m in everything
+                if m.sender != own
+                and (_matches(m.sender, senders) or any(p in _text_of(m.raw) for p in phrases))
+            ]
+        else:
+            senders, after = parse_query(query)
+            found = [m for m in everything if _matches(m.sender, senders)]
         found = [m for m in found if m.received_at.timestamp() > after]
         found.sort(key=lambda m: (m.received_at, m.id), reverse=True)
         start = int(page_token or 0)

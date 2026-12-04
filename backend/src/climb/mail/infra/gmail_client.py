@@ -32,6 +32,7 @@ from climb.mail.application.ports import (
 )
 from climb.mail.domain.mime import MAX_RAW_BYTES, UnreadableMessageError
 from climb.mail.domain.senders import address_from_header, is_sender_query
+from climb.mail.domain.updates.query import is_updates_query
 from climb.mail.infra.retry import with_retries
 from climb.platform.security.outbound_allowlist import allowed_base_url
 
@@ -148,10 +149,11 @@ class GmailClient:
     async def list_ids(
         self, query: str, *, page_token: str | None = None, max_results: int = 100
     ) -> MessagePage:
-        """Message ids matching the sender query, newest first. The query must be exactly what
-        ``build_query`` makes; anything else is refused before a request is made (FR-009)."""
-        if not is_sender_query(query):
-            raise ValueError("The query is not a sender query.")
+        """Message ids matching the query, newest first. The query must be exactly what
+        ``build_query`` (a sender search) or ``build_updates_query`` (007: known senders or hiring
+        phrases) makes; anything else is refused before a request is made (FR-009)."""
+        if not (is_sender_query(query) or is_updates_query(query)):
+            raise ValueError("The query is not one this app builds.")
         params = {"q": query, "maxResults": str(max(1, min(max_results, MAX_LIST_PAGE)))}
         if page_token:
             params["pageToken"] = page_token
