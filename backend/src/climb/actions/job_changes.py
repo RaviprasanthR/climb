@@ -20,6 +20,7 @@ from climb.actions.spec import ActionContext, ActionError, ActionSpec, Applied, 
 from climb.actions.text import bounded
 from climb.drafts.infra.models import OutreachDraftRow, TailoredResumeRow
 from climb.search.application.job_rules import restore_skipped
+from climb.search.application.outcomes import clear_outcome, set_outcome
 from climb.search.application.paste import PasteError, PasteInput, paste_job
 from climb.search.application.pipeline import (
     PipelineDateError,
@@ -210,6 +211,78 @@ async def unmark_applied_action(ctx: ActionContext, args: JobArgs) -> Applied | 
 
 async def unmark_inquired_action(ctx: ActionContext, args: JobArgs) -> Applied | ActionError:
     return await _unmark(ctx, args, "inquired")
+
+
+# ---- the outcome of an application (007) ---------------------------------------------------
+
+
+class SetOutcomeArgs(BaseModel):
+    job: str = Field(description="The job's ref, like job:<id>")
+    outcome: Literal["rejected", "offer", "closed"] = Field(description="How it ended")
+    outcome_on: date | None = Field(None, description="The day, if not today (not in the future)")
+
+
+async def _outcome(ctx: ActionContext, job_id: UUID) -> Mapping[str, Any] | None:
+    outcome, day = await JobsRepo(ctx.session).outcome_of(job_id)
+    return {"outcome": outcome, "outcome_on": _iso(day)}
+
+
+async def set_outcome_action(ctx: ActionContext, args: SetOutcomeArgs) -> Applied | ActionError:
+    row = await _load(ctx, args.job)
+    if row is None:
+        return NOT_FOUND
+    before = await _outcome(ctx, row.id)
+    try:
+        await set_outcome(
+            JobsRepo(ctx.session),
+            row.id,
+            args.outcome,
+            today=ctx.now.date(),
+            outcome_on=args.outcome_on,
+        )
+    except (PipelineRuleError, PipelineDateError) as error:
+        return ActionError(getattr(error, "reason", "bad_date"), str(error))
+    after = await _outcome(ctx, row.id)
+    assert before is not None
+    assert after is not None
+    return Applied(
+        "job",
+        row.id,
+        dict(before),
+        dict(after),
+        f"Marked {_name(row)} as {args.outcome} on {after['outcome_on']}.",
+        [str(Ref("job", row.id))],
+    )
+
+
+async def clear_outcome_action(ctx: ActionContext, args: JobArgs) -> Applied | ActionError:
+    row = await _load(ctx, args.job)
+    if row is None:
+        return NOT_FOUND
+    before = await _outcome(ctx, row.id)
+    try:
+        await clear_outcome(JobsRepo(ctx.session), row.id)
+    except PipelineRuleError as error:
+        return ActionError(error.reason, str(error))
+    after = await _outcome(ctx, row.id)
+    assert before is not None
+    assert after is not None
+    return Applied(
+        "job",
+        row.id,
+        dict(before),
+        dict(after),
+        f"Cleared the outcome of {_name(row)}.",
+        [str(Ref("job", row.id))],
+    )
+
+
+async def put_outcome_back(ctx: ActionContext, change: ChangeView) -> None:
+    await JobsRepo(ctx.session).set_outcome(
+        change.target_id,
+        change.before.get("outcome"),
+        _date(change.before.get("outcome_on")),
+    )
 
 
 # ---- restore a hidden job ------------------------------------------------------------------
@@ -404,6 +477,29 @@ CHANGES: tuple[ActionSpec, ...] = (
         current=current_status,
         invalidate=INVALIDATE,
         mirrors=("DELETE /jobs/{job_id}/inquired",),
+    ),
+    ActionSpec(
+        name="set_outcome",
+        description="Record how one application ended: rejected, offer or closed (today, or "
+        "the day given). The job stays in the pipeline.",
+        args=SetOutcomeArgs,
+        kind="small",
+        handler=set_outcome_action,
+        undo=put_outcome_back,
+        current=_outcome,
+        invalidate=INVALIDATE,
+        mirrors=("PUT /jobs/{job_id}/outcome",),
+    ),
+    ActionSpec(
+        name="clear_outcome",
+        description="Take back the outcome (rejected, offer or closed) of one application.",
+        args=JobArgs,
+        kind="small",
+        handler=clear_outcome_action,
+        undo=put_outcome_back,
+        current=_outcome,
+        invalidate=INVALIDATE,
+        mirrors=("DELETE /jobs/{job_id}/outcome",),
     ),
     ActionSpec(
         name="restore_job",

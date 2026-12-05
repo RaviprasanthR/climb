@@ -448,6 +448,35 @@ describe('PipelinePage', () => {
     expect(screen.queryByRole('region', { name: /^Edit / })).not.toBeInTheDocument()
   })
 
+  it('test_007_Q1_an_outcome_shows_ahead_of_the_rounds_in_the_status_column', async () => {
+    renderPage([
+      {
+        ...applied('a', 'Rejected one', '2026-11-05'),
+        outcome: 'rejected',
+        outcome_on: '2026-11-07',
+        interview: { state: 'rejected', round: null },
+      },
+      { ...applied('b', 'Offered one', '2026-11-04'), outcome: 'offer', outcome_on: '2026-11-07' },
+      {
+        ...applied('c', 'Open one', '2026-11-03'),
+        outcome: null,
+        interview: { state: 'scheduled', round: 2 },
+      },
+    ])
+
+    const table = await screen.findByRole('table', { name: 'Pipeline jobs' })
+
+    expect(within(table).getByText('Rejected')).toBeVisible()
+    expect(within(table).getByText('Offer')).toBeVisible()
+    expect(within(table).getByText('Round 2 scheduled')).toBeVisible()
+  })
+
+  it('test_007_Q1_ended_applications_are_noted_beside_the_total', async () => {
+    renderPage(undefined, { ...SUMMARY, total: 12, rejected: 2, offer: 1, closed: 0 })
+
+    expect(await screen.findByText('1 failed, 3 ended')).toBeVisible()
+  })
+
   it('shows_the_short_role_with_the_full_title_on_hover', async () => {
     renderPage()
     const link = await screen.findByRole('link', { name: 'Newest' })

@@ -62,7 +62,7 @@ async def test_FR001_an_application_email_from_an_unknown_sender_is_read_as_an_u
     assert (row.kind, row.event, row.change, row.read_by, row.platform) == (
         "update",
         "rejected",
-        "none",
+        "created",  # a rejection for a job never seen is recorded as one (Q5)
         "rules",
         "other",
     )

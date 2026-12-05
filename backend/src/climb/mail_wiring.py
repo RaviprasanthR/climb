@@ -75,6 +75,12 @@ from climb.search.application.applications import (
     undo_application,
 )
 from climb.search.application.search import SearchAlreadyRunningError
+from climb.search.application.updates import (
+    JobUpdate,
+    UpdateChangedSinceError,
+    apply_update,
+    undo_update,
+)
 from climb.search.domain.rules_serialization import rules_from_dict
 from climb.search.domain.tech_names import TechTable
 from climb.search.infra.applications_store import SqlApplicationStore
@@ -82,6 +88,7 @@ from climb.search.infra.models import AlertSightingRow, JobRow, RelevanceDecisio
 from climb.search.infra.repos import RuleSetsRepo, SearchRunsRepo
 from climb.search.infra.search_store import WORKFLOW as SEARCH_WORKFLOW
 from climb.search.infra.search_store import AlertSearchStore
+from climb.search.infra.updates_store import SqlUpdatesStore
 
 _log = logging.getLogger(__name__)
 
@@ -383,8 +390,7 @@ async def _record_application_email(
             if email.confirmation is not None:
                 return await record_confirmation(session, email, mail_check_id, now)
             if email.update is not None:
-                await record_update(session, email, mail_check_id, now)
-                return 0
+                return await record_update(session, email, mail_check_id, now)
             await record_unsure(session, email, mail_check_id, now)
             return 0
     except IntegrityError as error:
@@ -478,9 +484,11 @@ async def record_unsure(
 
 async def record_update(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
-) -> None:
-    """An application email read by its wording (007). Until the tracker (US2) it changes no job:
-    a reading of an update is stored with ``change='none'``; one that is not sure waits."""
+) -> int:
+    """An application email read by its wording (007): its reading is stored, and an update the
+    tracker can place changes its job at once, with ``before`` and ``after`` for Undo. One that is
+    not sure, or that matches no job or two, waits for the person with its reason. Returns 1 when
+    a job changed."""
     update = email.update
     assert update is not None
     known = await session.scalar(
@@ -489,30 +497,56 @@ async def record_update(
         )
     )
     if known is not None:
-        return
-    waiting = update.kind != "update"
-    session.add(
-        ApplicationReadingRow(
-            mail_check_id=mail_check_id,
-            provider_message_id=email.message_id,
-            sender=email.sender,
-            received_at=email.received_at,
-            platform=email.site or "other",
-            read_by=update.read_by,
-            kind="unsure" if waiting else "update",
+        return 0
+    row = ApplicationReadingRow(
+        mail_check_id=mail_check_id,
+        provider_message_id=email.message_id,
+        sender=email.sender,
+        received_at=email.received_at,
+        platform=email.site or "other",
+        read_by=update.read_by,
+        kind="update" if update.kind == "update" else "unsure",
+        event=update.event,
+        company=update.company,
+        title=update.role,
+        round_number=update.round_number,
+        interview_at=update.interview_at,
+        subject=email.subject or None,
+        account=email.account,
+        change="waiting",
+        reason=email.reason or "not_sure",
+        undo_until=now + timedelta(days=UNDO_DAYS),
+    )
+    session.add(row)
+    await session.flush()  # the reading's id marks the rounds it adds
+    if update.kind != "update" or update.event is None:
+        return 0
+    outcome = await apply_update(
+        SqlUpdatesStore(session),
+        JobUpdate(
             event=update.event,
             company=update.company,
-            title=update.role,
+            role=update.role,
+            sent_on=email.received_at.date(),
             round_number=update.round_number,
             interview_at=update.interview_at,
-            subject=email.subject or None,
-            account=email.account,
-            change="waiting" if waiting else "none",
-            reason=email.reason if waiting else None,
-            undo_until=now,
-        )
+            applied_via=VIA_OF_PLATFORM.get(email.site or "", "other_site"),
+        ),
+        now,
+        reading_id=row.id,
     )
+    row.change = outcome.change
+    row.reason = outcome.reason
+    row.job_id = outcome.job_id
+    row.before = outcome.before
+    row.after = outcome.after
+    row.candidates = [{"id": str(i), "title": t} for i, t in outcome.candidates]
+    if outcome.change == "left_for_person":  # the same shape 004's "this is the job" reads
+        row.before = {"candidates": row.candidates}
+    if update.event == "applied":  # 004's Undo of an applied job reads these two
+        row.applied_on = email.received_at.date()
     await session.flush()
+    return 1 if outcome.change in ("created", "moved", "round_added", "outcome_set") else 0
 
 
 def _application_input(row: ApplicationReadingRow) -> ApplicationInput:
@@ -540,11 +574,27 @@ class SqlApplications:
                 return None if row.change == "created" else row.job_id
             if now > row.undo_until:
                 raise UndoExpiredError(str(reading_id))
-            outcome = ApplicationOutcome(row.change, row.job_id, dict(row.before))  # type: ignore[arg-type]
             try:
-                await undo_application(
-                    SqlApplicationStore(session), outcome, _application_input(row)
-                )
+                if row.kind == "update" and row.event not in (None, "applied"):  # 007
+                    if row.job_id is not None and row.change in (
+                        "created",
+                        "round_added",
+                        "outcome_set",
+                    ):
+                        await undo_update(
+                            SqlUpdatesStore(session),
+                            row.change,
+                            row.job_id,
+                            dict(row.before),
+                            dict(row.after),
+                        )
+                else:
+                    outcome = ApplicationOutcome(row.change, row.job_id, dict(row.before))  # type: ignore[arg-type]
+                    await undo_application(
+                        SqlApplicationStore(session), outcome, _application_input(row)
+                    )
+            except UpdateChangedSinceError as error:
+                raise ReadingChangedSinceError(str(reading_id), error.field) from error
             except ChangedSinceError as error:
                 raise ReadingChangedSinceError(str(reading_id)) from error
             row.undone_at = now

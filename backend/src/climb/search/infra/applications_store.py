@@ -58,6 +58,8 @@ def _known(row: JobRow) -> KnownJob:
         inquired_via=row.inquired_via,
         pay_text=row.pay_text,
         listed=row.listed,
+        outcome=row.outcome,
+        outcome_on=row.outcome_on,
     )
 
 

@@ -82,7 +82,18 @@ class RoundOut(BaseModel):
 
 class InterviewStatusOut(BaseModel):
     # a job outside the pipeline (read-only on its page) has no round, so its own state shows
-    state: Literal["explore", "skipped", "applied", "inquired", "scheduled", "cleared", "failed"]
+    state: Literal[
+        "explore",
+        "skipped",
+        "applied",
+        "inquired",
+        "scheduled",
+        "cleared",
+        "failed",
+        "rejected",
+        "offer",
+        "closed",
+    ]
     round: int | None
 
 

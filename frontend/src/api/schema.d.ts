@@ -1159,6 +1159,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/jobs/{job_id}/outcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Outcome */
+        put: operations["put_outcome_api_v1_jobs__job_id__outcome_put"];
+        post?: never;
+        /** Delete Outcome */
+        delete: operations["delete_outcome_api_v1_jobs__job_id__outcome_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{job_id}/outreach": {
         parameters: {
             query?: never;
@@ -1277,6 +1295,26 @@ export interface paths {
         };
         /** Download Pdf */
         get: operations["download_pdf_api_v1_jobs__job_id__tailored_resume_pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs/{job_id}/updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Job Updates
+         * @description What email said about this job: the job's "Updates from email" history.
+         */
+        get: operations["job_updates_api_v1_jobs__job_id__updates_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2236,6 +2274,8 @@ export interface components {
         };
         /** ApplicationOut */
         ApplicationOut: {
+            /** Account */
+            account?: string | null;
             /** Applied On */
             applied_on: string | null;
             /** Candidates */
@@ -2244,20 +2284,38 @@ export interface components {
             change: string;
             /** Company */
             company: string | null;
+            /** Event */
+            event?: string | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /** Interview At */
+            interview_at?: string | null;
             /** Job Id */
             job_id: string | null;
+            /** Outcome */
+            outcome?: string | null;
             /** Platform */
             platform: string;
+            /** Read By */
+            read_by?: string | null;
+            /** Reason */
+            reason?: string | null;
             /**
              * Received At
              * Format: date-time
              */
             received_at: string;
+            /** Round Number */
+            round_number?: number | null;
+            /** Sender */
+            sender?: string | null;
+            /** Subject */
+            subject?: string | null;
+            /** Subject Shape */
+            subject_shape?: string | null;
             /** Title */
             title: string | null;
             /**
@@ -3034,7 +3092,7 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "explore" | "skipped" | "applied" | "inquired" | "scheduled" | "cleared" | "failed";
+            state: "explore" | "skipped" | "applied" | "inquired" | "scheduled" | "cleared" | "failed" | "rejected" | "offer" | "closed";
         };
         /**
          * InterviewSummaryOut
@@ -3042,7 +3100,7 @@ export interface components {
          */
         InterviewSummaryOut: {
             /** Round */
-            round: number;
+            round?: number | null;
             /** State */
             state: string;
         };
@@ -3090,6 +3148,10 @@ export interface components {
              * @default false
              */
             may_have_closed: boolean;
+            /** Outcome */
+            outcome?: ("rejected" | "offer" | "closed") | null;
+            /** Outcome On */
+            outcome_on?: string | null;
             /** Posted At */
             posted_at: string | null;
             /** Restored */
@@ -3169,6 +3231,10 @@ export interface components {
              * @default false
              */
             may_have_closed: boolean;
+            /** Outcome */
+            outcome?: ("rejected" | "offer" | "closed") | null;
+            /** Outcome On */
+            outcome_on?: string | null;
             /** Pay Text */
             pay_text?: string | null;
             /** Posted At */
@@ -3459,8 +3525,10 @@ export interface components {
         };
         /** Notice */
         Notice: {
-            /** Count */
-            count: number;
+            /** Changed */
+            changed: number;
+            /** Waiting */
+            waiting: number;
         };
         /** NoticeOut */
         NoticeOut: {
@@ -3485,6 +3553,16 @@ export interface components {
              * @enum {unknown}
              */
             step: 1 | 2 | 3 | 4 | "done";
+        };
+        /** OutcomeIn */
+        OutcomeIn: {
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "rejected" | "offer" | "closed";
+            /** Outcome On */
+            outcome_on?: string | null;
         };
         /**
          * OutreachIn
@@ -3582,6 +3660,10 @@ export interface components {
             may_have_closed: boolean;
             /** Merged Into */
             merged_into: string | null;
+            /** Outcome */
+            outcome?: ("rejected" | "offer" | "closed") | null;
+            /** Outcome On */
+            outcome_on?: string | null;
             /** Pay Text */
             pay_text?: string | null;
             /** Posted At */
@@ -3660,10 +3742,25 @@ export interface components {
             applied: number;
             /** Cleared */
             cleared: number;
+            /**
+             * Closed
+             * @default 0
+             */
+            closed: number;
             /** Failed */
             failed: number;
             /** Inquired */
             inquired: number;
+            /**
+             * Offer
+             * @default 0
+             */
+            offer: number;
+            /**
+             * Rejected
+             * @default 0
+             */
+            rejected: number;
             /** Scheduled */
             scheduled: number;
             /** Total */
@@ -7471,6 +7568,72 @@ export interface operations {
             };
         };
     };
+    put_outcome_api_v1_jobs__job_id__outcome_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutcomeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_outcome_api_v1_jobs__job_id__outcome_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     job_outreach_api_v1_jobs__job_id__outreach_get: {
         parameters: {
             query?: never;
@@ -7811,6 +7974,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    job_updates_api_v1_jobs__job_id__updates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicationList"];
                 };
             };
             /** @description Validation Error */

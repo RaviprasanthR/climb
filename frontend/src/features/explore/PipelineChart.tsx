@@ -17,6 +17,12 @@ export function PipelineChart() {
     { key: 'scheduled', icon: CalendarClock, title: 'Interview scheduled', value: s.scheduled },
     { key: 'cleared', icon: BadgeCheck, title: 'Round cleared', value: s.cleared },
   ] as const
+  // applications that ended (007) are in the total but not in a stage
+  const ended = (s.rejected ?? 0) + (s.offer ?? 0) + (s.closed ?? 0)
+  const notes =
+    [s.failed > 0 ? `${s.failed} failed` : '', ended > 0 ? `${ended} ended` : '']
+      .filter(Boolean)
+      .join(', ') || undefined
   const largest = steps.reduce((best, step) => (step.value > best.value ? step : best))
   return (
     <>
@@ -28,7 +34,7 @@ export function PipelineChart() {
           ...step,
           stage: step.key,
           value: String(step.value),
-          note: step.key === 'cleared' && s.failed > 0 ? `${s.failed} failed` : undefined,
+          note: step.key === 'cleared' ? notes : undefined,
         }))}
       />
       <Donut

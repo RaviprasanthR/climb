@@ -96,8 +96,13 @@ def can_add_round(states: Iterable[str]) -> bool:
     return "failed" not in states
 
 
-def status_summary(job_state: str, rounds: Iterable[RoundSummary]) -> tuple[str, int | None]:
-    """The status column (FR-007): a failed round wins, else the latest, else the job state."""
+def status_summary(
+    job_state: str, rounds: Iterable[RoundSummary], outcome: str | None = None
+) -> tuple[str, int | None]:
+    """The status column (FR-007, 007 Q1): the outcome (rejected, offer, closed) first, then a
+    failed round, then the latest round, then the job state."""
+    if outcome is not None:
+        return outcome, None
     ordered = sorted(rounds, key=lambda r: r.number)
     failed = [r.number for r in ordered if r.state == "failed"]
     if failed:

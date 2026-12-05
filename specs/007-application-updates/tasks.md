@@ -103,9 +103,9 @@ description: "Task list for 007-application-updates"
 
 **Goal**: an understood email that matches one job changes it at once; every change is on Home with Undo. **Independent test**: quickstart scenarios 3 and 4 (until T035, press the Explore button, which runs the `all` scope).
 
-- [ ] T016 [P] [US2] Add the outcome to the status. `search/domain/interviews.py` `status_summary(job_state, rounds, outcome)` shows the outcome first, then a failed round, then the latest round, then the state. Pipeline rows and the job detail expose `outcome` and `outcome_on`, and `npm run gen:api` is run. Tests: `tests/unit/search/test_interviews_status.py` and `tests/api/search/test_job_outcome_fields.py` (Q1).
-- [ ] T017 [P] [US2] Let the person set the outcome by hand: `PUT /jobs/{job_id}/outcome {outcome, outcome_on?}` and `DELETE /jobs/{job_id}/outcome` in the jobs router, plus the Mikasa actions `set_outcome` and `clear_outcome` in `actions/job_changes.py`, mirroring those endpoints with change records (contracts/actions.md). Run `npm run gen:api`. Tests: `tests/api/search/test_job_outcome_api.py` and `tests/unit/actions/test_outcome_actions.py`.
-- [ ] T018 [US2] Write the tracker `search/application/updates.py` `apply_update(store, update, now) -> UpdateOutcome` (R7).
+- [X] T016 [P] [US2] Add the outcome to the status. `search/domain/interviews.py` `status_summary(job_state, rounds, outcome)` shows the outcome first, then a failed round, then the latest round, then the state. Pipeline rows and the job detail expose `outcome` and `outcome_on`, and `npm run gen:api` is run. Tests: `tests/unit/search/test_interviews_status.py` and `tests/api/search/test_job_outcome_fields.py` (Q1).
+- [X] T017 [P] [US2] Let the person set the outcome by hand: `PUT /jobs/{job_id}/outcome {outcome, outcome_on?}` and `DELETE /jobs/{job_id}/outcome` in the jobs router, plus the Mikasa actions `set_outcome` and `clear_outcome` in `actions/job_changes.py`, mirroring those endpoints with change records (contracts/actions.md). Run `npm run gen:api`. Tests: `tests/api/search/test_job_outcome_api.py` and `tests/unit/actions/test_outcome_actions.py`.
+- [X] T018 [US2] Write the tracker `search/application/updates.py` `apply_update(store, update, now) -> UpdateOutcome` (R7).
   - `applied` goes through `record_application`.
   - Matching (FR-010): link or platform id, then company plus a similar title, then company alone when exactly one open pipeline job is there and no role is named.
   - Changes: `under_review` and `assessment` give `recorded`; `interview` gives `round_added` (kind from the wording, else `other`; `scheduled_at` from `interview_at`; `from_reading_id`); `round_cleared` clears the open round and adds the next; `rejected` sets the outcome and fails the open round; `offer` sets the outcome and clears the open round; `closed` sets the outcome.
@@ -113,15 +113,15 @@ description: "Task list for 007-application-updates"
   - A `rejected` event with no match creates a job with the outcome rejected (Q5).
 
   Write the store port and the SQL adapter in `search/infra/updates_store.py`. Tests: `tests/integration/search/test_updates.py` (FR-009, FR-011, US2-AS1..4).
-- [ ] T019 [US2] Wire the tracker into the check: `mail_wiring.py` gives the check an updates port; `check.py` sends each `job` reading to it, and the reading is stored with `event`, `change`, `before`, `after`, `message_key` and `account` (`subject_shape` is filled from T030 on). Tests: `tests/workflow/mail/test_check_applies_updates.py` (FR-009, SC-009).
-- [ ] T020 [US2] Extend Undo for update readings in `search/application/updates.py` `undo_update` and `mail/api/applications.py`.
+- [X] T019 [US2] Wire the tracker into the check: `mail_wiring.py` gives the check an updates port; `check.py` sends each `job` reading to it, and the reading is stored with `event`, `change`, `before`, `after`, `message_key` and `account` (`subject_shape` is filled from T030 on). Tests: `tests/workflow/mail/test_check_applies_updates.py` (FR-009, SC-009).
+- [X] T020 [US2] Extend Undo for update readings in `search/application/updates.py` `undo_update` and `mail/api/applications.py`.
   - It is allowed while the job equals `after` for the touched fields.
   - It restores the outcome, deletes an added round only while it has no questions or feedback, and restores a changed round.
   - Otherwise it answers `409 changed_since` with `field`.
   - An undone reading is never re-applied by a later check.
 
   Tests: `tests/integration/search/test_updates_undo.py` over every event, and `tests/api/mail/test_applications_api.py` (FR-013, SC-007, US2-AS5/6).
-- [ ] T021 [US2] Update the readings API in `mail/api/applications.py`.
+- [X] T021 [US2] Update the readings API in `mail/api/applications.py`.
   - `GET /mail/applications` items gain `event`, `change`, `reason`, `candidates`, `round_number`, `interview_at`, `outcome`, `sender`, `subject`, `subject_shape`, `read_by` and `account`.
   - `GET /mail/applications/notice` answers `{changed, waiting}`.
   - Add `GET /jobs/{job_id}/updates`.
@@ -129,7 +129,7 @@ description: "Task list for 007-application-updates"
   - Run `npm run gen:api`.
 
   Tests: `tests/api/mail/test_applications_api.py` and `tests/api/search/test_job_updates_api.py` (FR-013).
-- [ ] T022 [US2] Frontend:
+- [X] T022 [US2] Frontend:
   - The Home updates notice in `features/home/ApplicationsNotice.tsx` lists each change in a plain line ("Initech, Backend Engineer: rejected"), each with Undo.
   - The pipeline status column (`features/explore/PipelinePage.tsx`) shows Rejected, Offer or Closed.
   - The job page (`features/jobs/JobDetailPage.tsx`) gets an outcome control and an "Updates from email" history.

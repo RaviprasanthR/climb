@@ -33,6 +33,7 @@ from climb.search.api.models import (
 )
 from climb.search.application.interviews import InterviewInputError
 from climb.search.application.job_rules import check_recheckable, restore_skipped
+from climb.search.application.outcomes import clear_outcome, set_outcome
 from climb.search.application.paste import PasteError, PasteInput, paste_job
 from climb.search.application.pipeline import (
     JobNotFoundError,
@@ -102,6 +103,11 @@ class AppliedIn(BaseModel):
     # Absent: the job keeps the resume it has. Present: the job's resume is set to this stored
     # file, or cleared for null (feature 002f, FR-001, FR-003).
     resume_file_id: UUID | None = None
+
+
+class OutcomeIn(BaseModel):
+    outcome: Literal["rejected", "offer", "closed"]
+    outcome_on: date | None = None
 
 
 class InquiredIn(BaseModel):
@@ -406,6 +412,41 @@ def create_search_jobs_router(deps: SearchJobsApiDeps) -> APIRouter:
                 raise _rule(PipelineRuleError("not_applied", "This job is not marked as applied."))
             await clear_for_job(JobsRepo(session), InterviewsRepo(session), job_id)  # FR-008
             await undo_applied(JobsRepo(session), job_id)
+            await session.commit()
+            return await detail(session, await load(session, job_id))
+
+    @router.put("/{job_id}/outcome", response_model=JobDetailOut)
+    async def put_outcome(job_id: UUID, body: OutcomeIn) -> Any:
+        today = deps.clock.now().date()
+        async with deps.sessions() as session:
+            await load(session, job_id)
+            try:
+                await set_outcome(
+                    JobsRepo(session),
+                    job_id,
+                    body.outcome,
+                    today=today,
+                    outcome_on=body.outcome_on,
+                )
+            except PipelineDateError as error:
+                return problem(
+                    422, str(error), errors=[{"field": "outcome_on", "message": str(error)}]
+                )
+            except PipelineRuleError as error:
+                raise _rule(error) from error
+            except JobNotFoundError as error:
+                raise _not_found() from error
+            await session.commit()
+            return await detail(session, await load(session, job_id))
+
+    @router.delete("/{job_id}/outcome", response_model=JobDetailOut)
+    async def delete_outcome(job_id: UUID) -> JobDetailOut:
+        async with deps.sessions() as session:
+            await load(session, job_id)
+            try:
+                await clear_outcome(JobsRepo(session), job_id)
+            except PipelineRuleError as error:
+                raise _rule(error) from error
             await session.commit()
             return await detail(session, await load(session, job_id))
 

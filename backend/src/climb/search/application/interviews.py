@@ -41,6 +41,7 @@ class JobNotFoundError(LookupError):
 class StoredJob(Protocol):
     id: UUID
     state: str
+    outcome: str | None
 
 
 class JobsLookup(Protocol):
@@ -175,7 +176,9 @@ async def read_interview(
         )
         for item in stored.rounds
     ]
-    state, number = status_summary(job.state, [RoundSummary(r.number, r.state) for r in rounds])
+    state, number = status_summary(
+        job.state, [RoundSummary(r.number, r.state) for r in rounds], job.outcome
+    )
     in_pipeline = job.state in PIPELINE_STATES
 
     contact = (

@@ -247,7 +247,7 @@ READS: tuple[ActionSpec, ...] = (
     ActionSpec(
         name="get_pipeline_summary",
         description="How many pipeline jobs are in each status (inquired, applied, interview "
-        "scheduled, cleared, failed).",
+        "scheduled, cleared, failed, rejected, offer, closed).",
         args=NoArgs,
         kind="read",
         handler=get_pipeline_summary,

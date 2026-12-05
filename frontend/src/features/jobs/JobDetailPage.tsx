@@ -4,6 +4,8 @@ import { StageChip } from '@/components/StageChip'
 import { OutreachHistory } from '@/features/drafts/OutreachHistory'
 import { formatDate, newWorkMode, useJob } from '@/features/explore/api'
 import { ConnectionsSection } from './ConnectionsSection'
+import { OutcomeControl } from './OutcomeControl'
+import { UpdatesFromEmail } from './UpdatesFromEmail'
 import { JobDetails } from './JobDetails'
 import { LeaveGuard } from './interview/LeaveGuard'
 import { useUnsavedRegistry } from './interview/unsaved'
@@ -42,6 +44,8 @@ export function JobDetailPage() {
         </p>
         {stage && <StageChip stage={stage} />}
       </header>
+      <OutcomeControl job={data} />
+      <UpdatesFromEmail jobId={id} />
       <OutreachHistory jobId={id} />
       <ConnectionsSection jobId={id} />
       <JobDetails id={id} registry={registry} />

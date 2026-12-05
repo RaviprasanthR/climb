@@ -39,6 +39,9 @@ class PipelineSummaryOut(BaseModel):
     scheduled: int
     cleared: int
     failed: int
+    rejected: int = 0
+    offer: int = 0
+    closed: int = 0
 
 
 def create_pipeline_router(deps: PipelineApiDeps) -> APIRouter:

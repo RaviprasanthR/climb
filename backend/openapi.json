@@ -222,6 +222,17 @@
       },
       "ApplicationOut": {
         "properties": {
+          "account": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account"
+          },
           "applied_on": {
             "anyOf": [
               {
@@ -256,10 +267,33 @@
             ],
             "title": "Company"
           },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "interview_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interview At"
           },
           "job_id": {
             "anyOf": [
@@ -273,14 +307,91 @@
             ],
             "title": "Job Id"
           },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
           "platform": {
             "title": "Platform",
             "type": "string"
+          },
+          "read_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read By"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
           },
           "received_at": {
             "format": "date-time",
             "title": "Received At",
             "type": "string"
+          },
+          "round_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round Number"
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sender"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "subject_shape": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Shape"
           },
           "title": {
             "anyOf": [
@@ -2693,7 +2804,10 @@
               "inquired",
               "scheduled",
               "cleared",
-              "failed"
+              "failed",
+              "rejected",
+              "offer",
+              "closed"
             ],
             "title": "State",
             "type": "string"
@@ -2710,8 +2824,15 @@
         "description": "The latest round of a pipeline job, for the Status column (feature 002e).",
         "properties": {
           "round": {
-            "title": "Round",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round"
           },
           "state": {
             "title": "State",
@@ -2719,8 +2840,7 @@
           }
         },
         "required": [
-          "state",
-          "round"
+          "state"
         ],
         "title": "InterviewSummaryOut",
         "type": "object"
@@ -2859,6 +2979,34 @@
             "default": false,
             "title": "May Have Closed",
             "type": "boolean"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rejected",
+                  "offer",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
           },
           "posted_at": {
             "anyOf": [
@@ -3139,6 +3287,34 @@
             "default": false,
             "title": "May Have Closed",
             "type": "boolean"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rejected",
+                  "offer",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
           },
           "pay_text": {
             "anyOf": [
@@ -3904,13 +4080,18 @@
       },
       "Notice": {
         "properties": {
-          "count": {
-            "title": "Count",
+          "changed": {
+            "title": "Changed",
+            "type": "integer"
+          },
+          "waiting": {
+            "title": "Waiting",
             "type": "integer"
           }
         },
         "required": [
-          "count"
+          "changed",
+          "waiting"
         ],
         "title": "Notice",
         "type": "object"
@@ -4011,6 +4192,36 @@
           "active_run_id"
         ],
         "title": "OnboardingOut",
+        "type": "object"
+      },
+      "OutcomeIn": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "rejected",
+              "offer",
+              "closed"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "OutcomeIn",
         "type": "object"
       },
       "OutreachIn": {
@@ -4326,6 +4537,34 @@
             ],
             "title": "Merged Into"
           },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rejected",
+                  "offer",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
+          },
           "pay_text": {
             "anyOf": [
               {
@@ -4629,12 +4868,27 @@
             "title": "Cleared",
             "type": "integer"
           },
+          "closed": {
+            "default": 0,
+            "title": "Closed",
+            "type": "integer"
+          },
           "failed": {
             "title": "Failed",
             "type": "integer"
           },
           "inquired": {
             "title": "Inquired",
+            "type": "integer"
+          },
+          "offer": {
+            "default": 0,
+            "title": "Offer",
+            "type": "integer"
+          },
+          "rejected": {
+            "default": 0,
+            "title": "Rejected",
             "type": "integer"
           },
           "scheduled": {
@@ -12177,6 +12431,100 @@
         ]
       }
     },
+    "/api/v1/jobs/{job_id}/outcome": {
+      "delete": {
+        "operationId": "delete_outcome_api_v1_jobs__job_id__outcome_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Outcome",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "put": {
+        "operationId": "put_outcome_api_v1_jobs__job_id__outcome_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutcomeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Outcome",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
     "/api/v1/jobs/{job_id}/outreach": {
       "get": {
         "operationId": "job_outreach_api_v1_jobs__job_id__outreach_get",
@@ -12662,6 +13010,50 @@
         "summary": "Download Pdf",
         "tags": [
           "tailored-resumes"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}/updates": {
+      "get": {
+        "description": "What email said about this job: the job's \"Updates from email\" history.",
+        "operationId": "job_updates_api_v1_jobs__job_id__updates_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Updates",
+        "tags": [
+          "mail"
         ]
       }
     },

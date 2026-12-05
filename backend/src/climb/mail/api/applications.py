@@ -45,10 +45,21 @@ class ApplicationOut(BaseModel):
     applied_on: date | None
     change: str
     job_id: UUID | None
-    candidates: list[CandidateOut]  # for left_for_person: the jobs it could be
+    candidates: list[CandidateOut]  # for a waiting email: the jobs it could be
     undo_until: datetime
     undone: bool
     received_at: datetime
+    # 007: what the email said, why it waits, and where it came from
+    event: str | None = None
+    reason: str | None = None
+    round_number: int | None = None
+    interview_at: datetime | None = None
+    outcome: str | None = None  # the outcome this email set on the job
+    sender: str | None = None
+    subject: str | None = None
+    subject_shape: str | None = None
+    read_by: str | None = None
+    account: str | None = None
 
     @classmethod
     def of(cls, row: ApplicationReadingRow) -> ApplicationOut:
@@ -60,10 +71,22 @@ class ApplicationOut(BaseModel):
             applied_on=row.applied_on,
             change=row.change,
             job_id=row.job_id,
-            candidates=[CandidateOut(**c) for c in row.before.get("candidates", [])],
+            candidates=[
+                CandidateOut(**c) for c in (row.candidates or row.before.get("candidates", []))
+            ],
             undo_until=row.undo_until,
             undone=row.undone_at is not None,
             received_at=row.received_at,
+            event=row.event,
+            reason=row.reason,
+            round_number=row.round_number,
+            interview_at=row.interview_at,
+            outcome=row.after.get("outcome") if row.change == "outcome_set" else None,
+            sender=row.sender,
+            subject=row.subject,
+            subject_shape=row.subject_shape,
+            read_by=row.read_by,
+            account=row.account,
         )
 
 
@@ -72,7 +95,8 @@ class ApplicationList(BaseModel):
 
 
 class Notice(BaseModel):
-    count: int
+    changed: int  # jobs email changed that the person has not looked at yet
+    waiting: int  # emails that need the person to choose a job
 
 
 class UndoOut(BaseModel):
@@ -108,6 +132,7 @@ def _problem(error: Exception) -> ProblemError:
             409,
             "The job was changed after this was read, so Undo would lose that change.",
             reason="changed_since",
+            field=error.field,
         )
     return ProblemError(409, "This application is already settled.", reason="already_resolved")
 
@@ -124,7 +149,8 @@ def create_applications_router(deps: ApplicationsApiDeps) -> APIRouter:
     @router.get("/notice")
     async def notice() -> Notice:
         async with deps.sessions() as session:
-            return Notice(count=await ApplicationReadingsRepo(session).unseen_changes())
+            repo = ApplicationReadingsRepo(session)
+            return Notice(changed=await repo.unseen_changes(), waiting=await repo.waiting())
 
     @router.post("/seen", status_code=204)
     async def seen() -> Response:
@@ -150,5 +176,18 @@ def create_applications_router(deps: ApplicationsApiDeps) -> APIRouter:
         except (ReadingNotFoundError, AlreadyResolvedError, NotACandidateError) as error:
             raise _problem(error) from error
         return Resolved(job_id=job_id)
+
+    return router
+
+
+def create_job_updates_router(deps: ApplicationsApiDeps) -> APIRouter:
+    router = APIRouter(prefix="/jobs", tags=["mail"])
+
+    @router.get("/{job_id}/updates")
+    async def job_updates(job_id: UUID) -> ApplicationList:
+        """What email said about this job: the job's "Updates from email" history."""
+        async with deps.sessions() as session:
+            rows = await ApplicationReadingsRepo(session).for_job(job_id)
+            return ApplicationList(items=[ApplicationOut.of(r) for r in rows])
 
     return router

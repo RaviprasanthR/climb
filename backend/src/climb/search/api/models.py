@@ -44,7 +44,7 @@ class InterviewSummaryOut(BaseModel):
     """The latest round of a pipeline job, for the Status column (feature 002e)."""
 
     state: str
-    round: int
+    round: int | None = None  # None when the status is an outcome (rejected, offer, closed)
 
 
 class ResumeChoiceOut(BaseModel):
@@ -84,6 +84,8 @@ class JobCardOut(BaseModel):
     listed: bool
     applied_on: date | None
     inquired_on: date | None
+    outcome: Literal["rejected", "offer", "closed"] | None = None  # 007: how the application ended
+    outcome_on: date | None = None
     applied_via: str | None = None  # how the person applied (004 FR-017)
     inquired_via: str | None = None
     source_tag: str = "search"  # one colour-coded tag per row (004 FR-017a)
@@ -151,6 +153,8 @@ async def job_cards(session: AsyncSession, rows: Sequence[JobRow]) -> list[JobCa
             listed=row.listed,
             applied_on=row.applied_on,
             inquired_on=row.inquired_on,
+            outcome=row.outcome,
+            outcome_on=row.outcome_on,
             applied_via=row.applied_via,
             inquired_via=row.inquired_via,
             source_tag=source_tag(

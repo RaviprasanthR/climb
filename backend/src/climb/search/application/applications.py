@@ -53,6 +53,8 @@ class KnownJob:
     inquired_via: str | None
     pay_text: str | None = None
     listed: bool = True
+    outcome: str | None = None  # 007: how the application ended
+    outcome_on: date | None = None
 
     def snapshot(self) -> dict[str, Any]:
         return {

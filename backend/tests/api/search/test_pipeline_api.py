@@ -285,6 +285,9 @@ async def test_pipeline_summary_counts_each_job_once_by_its_status(env: Env) -> 
         "scheduled": 1,
         "cleared": 1,
         "failed": 1,
+        "rejected": 0,
+        "offer": 0,
+        "closed": 0,
     }
 
 

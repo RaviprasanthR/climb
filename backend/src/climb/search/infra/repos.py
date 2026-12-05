@@ -423,7 +423,27 @@ class JobsRepo:
                 inquired_on=inquired_on,
                 applied_via=via if applied_on is not None else None,
                 inquired_via=via if inquired_on is not None else None,
+                # an outcome belongs to a job in the pipeline: leaving it drops the outcome
+                **(
+                    {}
+                    if state in (JobState.applied, JobState.inquired)
+                    else {"outcome": None, "outcome_on": None}
+                ),
             )
+        )
+        await self._session.flush()
+
+    async def outcome_of(self, job_id: UUID) -> tuple[str | None, date | None]:
+        row = (
+            await self._session.execute(
+                select(JobRow.outcome, JobRow.outcome_on).where(JobRow.id == job_id)
+            )
+        ).one_or_none()
+        return (None, None) if row is None else (row[0], row[1])
+
+    async def set_outcome(self, job_id: UUID, outcome: str | None, on: date | None) -> None:
+        await self._session.execute(
+            update(JobRow).where(JobRow.id == job_id).values(outcome=outcome, outcome_on=on)
         )
         await self._session.flush()
 

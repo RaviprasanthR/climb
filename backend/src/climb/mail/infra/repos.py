@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Any, cast
 from uuid import UUID
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -348,7 +348,13 @@ class ApplicationReadingsRepo:
     async def list_recent(
         self, *, unseen_only: bool, limit: int = 100
     ) -> list[ApplicationReadingRow]:
-        query = select(ApplicationReadingRow).where(ApplicationReadingRow.kind == "confirmation")
+        """Confirmations and updates read from email, and the emails waiting for the person."""
+        query = select(ApplicationReadingRow).where(
+            or_(
+                ApplicationReadingRow.kind.in_(("confirmation", "update")),
+                ApplicationReadingRow.change == "waiting",
+            )
+        )
         if unseen_only:
             query = query.where(ApplicationReadingRow.seen_at.is_(None))
         rows = await self._session.scalars(
@@ -356,13 +362,39 @@ class ApplicationReadingsRepo:
         )
         return list(rows)
 
+    async def for_job(self, job_id: UUID, *, limit: int = 100) -> list[ApplicationReadingRow]:
+        """What email said about one job, newest first (the job's "Updates from email")."""
+        rows = await self._session.scalars(
+            select(ApplicationReadingRow)
+            .where(ApplicationReadingRow.job_id == job_id)
+            .order_by(ApplicationReadingRow.received_at.desc(), ApplicationReadingRow.id.desc())
+            .limit(limit)
+        )
+        return list(rows)
+
     async def unseen_changes(self) -> int:
+        """Changes the person has not looked at yet: a job created, moved, given a round or an
+        outcome, or a step recorded on it."""
         count = await self._session.scalar(
             select(func.count())
             .select_from(ApplicationReadingRow)
             .where(
                 ApplicationReadingRow.seen_at.is_(None),
-                ApplicationReadingRow.change.in_(("created", "moved", "left_for_person")),
+                ApplicationReadingRow.change.in_(
+                    ("created", "moved", "round_added", "round_updated", "outcome_set", "recorded")
+                ),
+                ApplicationReadingRow.undone_at.is_(None),
+            )
+        )
+        return int(count or 0)
+
+    async def waiting(self) -> int:
+        """Emails that need the person: no job, two jobs, not sure (until linked or dismissed)."""
+        count = await self._session.scalar(
+            select(func.count())
+            .select_from(ApplicationReadingRow)
+            .where(
+                ApplicationReadingRow.change.in_(("waiting", "left_for_person")),
                 ApplicationReadingRow.undone_at.is_(None),
             )
         )

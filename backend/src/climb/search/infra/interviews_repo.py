@@ -344,35 +344,50 @@ class InterviewsRepo:
         await self.delete_for_job(loser_id)
         await self._prune(keep_id)
 
-    async def summaries(self, job_ids: list[UUID]) -> dict[UUID, tuple[str, int]]:
-        """``{job_id: (state, round)}`` for the jobs that have rounds, in one statement; the
-        rule is the domain's ``status_summary`` (a failed round wins)."""
+    async def summaries(self, job_ids: list[UUID]) -> dict[UUID, tuple[str, int | None]]:
+        """``{job_id: (state, round)}`` for the jobs that have an outcome or rounds, in two
+        statements; the rule is the domain's ``status_summary`` (an outcome wins, then a failed
+        round). A job with an outcome has no round number."""
         if not job_ids:
             return {}
         result = await self._session.execute(
-            select(
-                InterviewRoundRow.job_id, InterviewRoundRow.number, InterviewRoundRow.state
-            ).where(InterviewRoundRow.job_id.in_(job_ids))
+            select(JobRow.id, JobRow.outcome, InterviewRoundRow.number, InterviewRoundRow.state)
+            .outerjoin(InterviewRoundRow, InterviewRoundRow.job_id == JobRow.id)
+            .where(JobRow.id.in_(job_ids))
         )
         grouped: dict[UUID, list[RoundSummary]] = {}
-        for job_id, number, state in result.all():
-            grouped.setdefault(job_id, []).append(RoundSummary(number, state))
-        summary: dict[UUID, tuple[str, int]] = {}
-        for grouped_job, rounds in grouped.items():
-            latest_state, latest_number = status_summary("", rounds)
-            if latest_number is not None:
-                summary[grouped_job] = (latest_state, latest_number)
+        outcomes: dict[UUID, str] = {}
+        for job_id, outcome, number, state in result.all():
+            if outcome is not None:
+                outcomes[job_id] = outcome
+            if number is not None:
+                grouped.setdefault(job_id, []).append(RoundSummary(number, state))
+        summary: dict[UUID, tuple[str, int | None]] = {}
+        for job_id in {*grouped, *outcomes}:
+            status, latest = status_summary("", grouped.get(job_id, []), outcomes.get(job_id))
+            if latest is not None or job_id in outcomes:
+                summary[job_id] = (status, latest)
         return summary
 
     async def status_counts(self) -> dict[str, int]:
-        """How many pipeline jobs have each status, every job counted once: a job's latest round
-        (a failed round wins), else whether it was applied to or inquired about (FR-007)."""
+        """How many pipeline jobs have each status, every job counted once: the outcome, else the
+        job's latest round (a failed round wins), else whether it was applied to or inquired
+        about (FR-007)."""
         jobs = await self._session.execute(
             select(JobRow.id, JobRow.state).where(JobRow.state.in_(("applied", "inquired")))
         )
         states = dict(jobs.tuples().all())
         rounds = await self.summaries(list(states))
-        counts = {"inquired": 0, "applied": 0, "scheduled": 0, "cleared": 0, "failed": 0}
+        counts = {
+            "inquired": 0,
+            "applied": 0,
+            "scheduled": 0,
+            "cleared": 0,
+            "failed": 0,
+            "rejected": 0,
+            "offer": 0,
+            "closed": 0,
+        }
         for job_id, job_state in states.items():
             status = rounds[job_id][0] if job_id in rounds else job_state
             counts[status] = counts.get(status, 0) + 1

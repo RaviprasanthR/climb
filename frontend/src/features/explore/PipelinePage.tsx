@@ -21,7 +21,7 @@ import { ConnectionNotices } from '@/features/home/ConnectionNotices'
 import { ReviewNotice } from '@/features/home/ReviewNotice'
 import { InterviewPanel } from '@/features/jobs/interview/InterviewPanel'
 import { LeaveGuard } from '@/features/jobs/interview/LeaveGuard'
-import { roundStatus } from '@/features/jobs/interview/roundStatus'
+import { outcomeStatus, roundStatus } from '@/features/jobs/interview/roundStatus'
 import { StageChip } from '@/components/StageChip'
 import { useUnsavedRegistry, type UnsavedRegistry } from '@/features/jobs/interview/unsaved'
 import { EditJobDialog } from '@/features/jobs/EditJobDialog'
@@ -143,12 +143,14 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
   const toggle = () => setOpen((was) => !was)
   const panelId = useId()
   const [editing, setEditing] = useState(false)
-  // the latest round when there is one (a failed round wins), else Applied or Inquired (FR-007)
-  const status = job.interview
-    ? roundStatus(job.interview.state as 'scheduled' | 'cleared' | 'failed', job.interview.round)
-    : job.state === 'inquired'
-      ? { label: 'Inquired', stage: 'inquired' as const }
-      : { label: 'Applied', stage: 'applied' as const }
+  // the outcome first, then the latest round (a failed round wins), else Applied or Inquired
+  const status = job.outcome
+    ? outcomeStatus(job.outcome)
+    : job.interview?.round
+      ? roundStatus(job.interview.state as 'scheduled' | 'cleared' | 'failed', job.interview.round)
+      : job.state === 'inquired'
+        ? { label: 'Inquired', stage: 'inquired' as const }
+        : { label: 'Applied', stage: 'applied' as const }
   return (
     <Fragment>
       <tr

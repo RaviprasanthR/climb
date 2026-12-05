@@ -38,7 +38,11 @@ from climb.drafts_wiring import (
     clear_drafts_for_job,
     tech_terms,
 )
-from climb.mail.api.applications import ApplicationsApiDeps, create_applications_router
+from climb.mail.api.applications import (
+    ApplicationsApiDeps,
+    create_applications_router,
+    create_job_updates_router,
+)
 from climb.mail.api.checks import MailChecksApiDeps, create_checks_router
 from climb.mail.api.connection import MailApiDeps, create_connection_router
 from climb.mail.api.senders import MailSendersApiDeps, create_senders_router
@@ -297,6 +301,9 @@ def build_app(settings: Settings | None = None) -> FastAPI:
         ),
         create_senders_router(MailSendersApiDeps(sessions=deps.sessions)),
         create_applications_router(
+            ApplicationsApiDeps(deps.sessions, SqlApplications(deps.sessions), clock)
+        ),
+        create_job_updates_router(
             ApplicationsApiDeps(deps.sessions, SqlApplications(deps.sessions), clock)
         ),
         create_duplicates_router(SearchDuplicatesApiDeps(sessions=deps.sessions, clock=clock)),

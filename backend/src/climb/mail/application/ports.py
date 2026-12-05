@@ -281,7 +281,12 @@ class UndoExpiredError(Exception):
 
 
 class ReadingChangedSinceError(Exception):
-    """The job changed after the confirmation was read; Undo would lose the person's change."""
+    """The job changed after the confirmation was read; Undo would lose the person's change.
+    ``field`` (007) says what changed: ``outcome``, ``round`` or ``state``."""
+
+    def __init__(self, reading_id: str, field: str = "state") -> None:
+        super().__init__(reading_id)
+        self.field = field
 
 
 class AlreadyResolvedError(Exception):
