@@ -103,6 +103,10 @@ describe('SearchPanel: job-alert mail', () => {
     await waitFor(() =>
       expect(calls.some((c) => c.method === 'POST' && c.path === '/mail/checks')).toBe(true),
     )
+    // the Explore button reads job alerts only (007 US6)
+    expect(calls.find((c) => c.method === 'POST' && c.path === '/mail/checks')?.body).toEqual({
+      scope: 'alerts',
+    })
   })
 
   it('US2 there is no check button when Gmail is not connected', async () => {

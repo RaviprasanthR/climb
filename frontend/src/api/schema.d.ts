@@ -1459,6 +1459,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/checks/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Latest */
+        get: operations["latest_api_v1_mail_checks_latest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mail/connect": {
         parameters: {
             query?: never;
@@ -3402,6 +3419,36 @@ export interface components {
             /** Score */
             score: number;
         };
+        /**
+         * LatestCheckOut
+         * @description The result line under a check button (007).
+         */
+        LatestCheckOut: {
+            /** Dropped */
+            dropped: number;
+            /** Ended */
+            ended: string | null;
+            /** Listed */
+            listed: number;
+            /** Read */
+            read: number;
+            /** Scope */
+            scope: string;
+            /**
+             * Search Run Id
+             * Format: uuid
+             */
+            search_run_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Updates Applied */
+            updates_applied: number;
+            /** Updates Waiting */
+            updates_waiting: number;
+        };
         /** LinkJobOut */
         LinkJobOut: {
             /** Company */
@@ -4724,6 +4771,12 @@ export interface components {
              * @default false
              */
             reread_last_day: boolean;
+            /**
+             * Scope
+             * @default alerts
+             * @enum {string}
+             */
+            scope: "alerts" | "updates";
         };
         /** StartIn */
         StartIn: {
@@ -8341,6 +8394,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StartedCheckOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    latest_api_v1_mail_checks_latest_get: {
+        parameters: {
+            query: {
+                scope: "alerts" | "updates";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LatestCheckOut"] | null;
                 };
             };
             /** @description Validation Error */

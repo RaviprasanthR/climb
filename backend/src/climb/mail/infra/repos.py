@@ -253,9 +253,11 @@ class MailChecksRepo:
         self._session = session
 
     async def create(
-        self, search_run_id: UUID, trigger: str, window_start: datetime
+        self, search_run_id: UUID, trigger: str, window_start: datetime, scope: str = "all"
     ) -> MailCheckRow:
-        row = MailCheckRow(search_run_id=search_run_id, trigger=trigger, window_start=window_start)
+        row = MailCheckRow(
+            search_run_id=search_run_id, trigger=trigger, window_start=window_start, scope=scope
+        )
         self._session.add(row)
         await self._session.flush()
         return row
@@ -263,6 +265,15 @@ class MailChecksRepo:
     async def latest(self) -> MailCheckRow | None:
         return await self._session.scalar(
             select(MailCheckRow).order_by(MailCheckRow.created_at.desc()).limit(1)
+        )
+
+    async def latest_of(self, scope: str) -> MailCheckRow | None:
+        """The latest check that read this kind of mail: its own scope, or a scheduled ``all``."""
+        return await self._session.scalar(
+            select(MailCheckRow)
+            .where(MailCheckRow.scope.in_((scope, "all")))
+            .order_by(MailCheckRow.created_at.desc())
+            .limit(1)
         )
 
     async def get_for_run(self, search_run_id: UUID) -> MailCheckRow | None:

@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 import { apiFetch } from '@/api/client'
 import type { components } from '@/api/schema'
 import { Button } from '@/components/ui/button'
-import { formatDate, useStartMailCheck } from '../explore/api'
+import { formatDate } from '../explore/api'
 import { type GmailStep, type StepId, type StepState, gmailSteps } from './gmailSteps'
 import { ConnectButton, CONNECTION_KEY, Disconnect, GMAIL_GUIDE, messageOf } from './gmailActions'
 import { Corrections } from './Corrections'
@@ -295,44 +295,21 @@ function StepMarker({ number, state }: { number: number; state: StepState }) {
   )
 }
 
-/** The check step. Once a check has run it can also read the last day again (FR-013e), so jobs
- *  stored earlier get the company and place a better reading finds. */
-function FirstCheck({ checkedBefore = false }: { checkedBefore?: boolean }) {
-  const start = useStartMailCheck()
-  const busy = start.isPending || start.isSuccess
+/** The check step has no button: checks are started where their results are shown, job alerts
+ *  from Explore and application emails from Jobs (007 US6). */
+function WhereToCheck() {
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" disabled={busy} onClick={() => start.mutate(false)}>
-          Check job-alert mail
-        </Button>
-        {checkedBefore && (
-          <Button type="button" variant="outline" disabled={busy} onClick={() => start.mutate(true)}>
-            Read the last day again
-          </Button>
-        )}
-      </div>
-      {checkedBefore && (
-        <p className="text-sm text-muted-small">
-          Read again reads the last 24 hours of alert mail again and fixes the company and place of
-          jobs it found before. With an AI key set, the AI reads each alert email&apos;s text.
-        </p>
-      )}
-      {start.isSuccess && (
-        <p role="status" className="text-sm text-success">
-          Checking your mail. The jobs it finds appear in{' '}
-          <Link to="/" className="text-link underline">
-            Explore
-          </Link>
-          .
-        </p>
-      )}
-      {start.isError && (
-        <p role="alert" className="text-sm text-danger">
-          {messageOf(start.error)}
-        </p>
-      )}
-    </div>
+    <p className="text-sm text-muted-small">
+      Check job-alert mail from{' '}
+      <Link to="/explore" className="text-link underline">
+        Explore
+      </Link>
+      , and application emails with Check for updates on{' '}
+      <Link to="/" className="text-link underline">
+        Jobs
+      </Link>
+      .
+    </p>
   )
 }
 
@@ -411,7 +388,7 @@ export function GmailSection() {
       case 'senders':
         return <MailSenders heading={false} />
       case 'check':
-        return conn.state === 'connected' ? <FirstCheck /> : null
+        return conn.state === 'connected' ? <WhereToCheck /> : null
     }
   }
 
@@ -440,7 +417,6 @@ export function GmailSection() {
           {open === 'senders' ? 'Hide senders' : 'Show senders'}
         </Button>
       )
-    if (step.id === 'check' && step.state === 'done') return <FirstCheck checkedBefore />
     return null
   }
 

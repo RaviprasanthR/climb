@@ -73,7 +73,7 @@ async def env(sessions: async_sessionmaker[AsyncSession], tmp_path: Path) -> Asy
         Settings(),
         frontend_dist=tmp_path / "none",
         routers=[
-            create_checks_router(MailChecksApiDeps(runs=runs, clock=clock)),
+            create_checks_router(MailChecksApiDeps(runs=runs, clock=clock, sessions=sessions)),
             create_search_runs_router(
                 SearchRunsApiDeps(
                     sessions=sessions,
@@ -180,6 +180,51 @@ async def test_check_while_search_running_409(env: Env) -> None:
 
     assert (response.status_code, response.json()["reason"]) == (409, "search_running")
     assert env.queue.enqueued == []
+
+
+async def test_US6_the_updates_scope_needs_no_rules_and_runs_beside_a_search(env: Env) -> None:
+    await connected(env)
+    async with env.sessions() as session:
+        await make_run(session, mode="rules_only")  # a search is running
+        await session.commit()
+
+    response = await env.client.post("/api/v1/mail/checks", json={"scope": "updates"})
+
+    assert response.status_code == 202
+    run = (await env.client.get(f"/api/v1/search/runs/{response.json()['search_run_id']}")).json()
+    assert run["mode"] == "mail_updates"
+    assert run["mail"]["trigger"] == "home"
+
+
+async def test_US6_a_second_press_answers_check_running_with_the_run(env: Env) -> None:
+    await connected(env)
+    first = await env.client.post("/api/v1/mail/checks", json={"scope": "updates"})
+
+    second = await env.client.post("/api/v1/mail/checks", json={"scope": "updates"})
+
+    assert (second.status_code, second.json()["reason"]) == (409, "check_running")
+    assert second.json()["search_run_id"] == first.json()["search_run_id"]
+
+
+async def test_US6_the_scope_must_be_alerts_or_updates(env: Env) -> None:
+    await connected(env)
+
+    response = await env.client.post("/api/v1/mail/checks", json={"scope": "all"})
+
+    assert response.status_code == 422
+
+
+async def test_US6_latest_is_found_by_scope(env: Env) -> None:
+    await connected(env)
+    await approved_rules(env)
+    assert (await env.client.get("/api/v1/mail/checks/latest?scope=updates")).json() is None
+    started = (await env.client.post("/api/v1/mail/checks", json={"scope": "updates"})).json()
+
+    latest = (await env.client.get("/api/v1/mail/checks/latest?scope=updates")).json()
+
+    assert latest["search_run_id"] == started["search_run_id"]
+    assert (latest["scope"], latest["ended"]) == ("updates", None)
+    assert (await env.client.get("/api/v1/mail/checks/latest?scope=alerts")).json() is None
 
 
 async def test_runs_include_mail_member_for_mail_runs_only(env: Env) -> None:
@@ -439,7 +484,7 @@ async def test_FR013e_read_again_while_a_check_runs_forgets_nothing(env: Env) ->
     response = await env.client.post("/api/v1/mail/checks", json={"reread_last_day": True})
 
     assert response.status_code == 409
-    assert response.json()["reason"] == "search_running"
+    assert response.json()["reason"] == "check_running"  # the check that runs is answered
     assert await provider_ids(env) == {"recent"}
 
 

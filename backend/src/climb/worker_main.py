@@ -19,7 +19,12 @@ from climb.drafts.workflow.outreach import OUTREACH_WORKFLOW, outreach_workflow
 from climb.drafts.workflow.tailor import TAILOR_WORKFLOW, tailor_workflow
 from climb.drafts_wiring import SqlJobs, SqlProfileFacts, tech_terms
 from climb.mail.workflow.ai_read import MailAiDeps
-from climb.mail.workflow.check import MAIL_CHECK_WORKFLOW, CheckDeps, mail_check_workflow
+from climb.mail.workflow.check import (
+    MAIL_CHECK_WORKFLOW,
+    MAIL_UPDATES_WORKFLOW,
+    CheckDeps,
+    mail_check_workflow,
+)
 from climb.mail.workflow.schedule import ScheduleDeps, daily_tick
 from climb.mail_wiring import build_check_deps, chain_mail_after_search
 from climb.platform.clock import SystemClock
@@ -64,6 +69,7 @@ def workflow_registry(
     }
     if mail is not None:
         registry[MAIL_CHECK_WORKFLOW] = mail_check_workflow(mail)
+        registry[MAIL_UPDATES_WORKFLOW] = mail_check_workflow(mail)
     if drafts is not None:
         registry[OUTREACH_WORKFLOW] = outreach_workflow(drafts)
         registry[TAILOR_WORKFLOW] = tailor_workflow(drafts)

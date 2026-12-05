@@ -125,8 +125,8 @@ class Env:
             names.append(name)
         return names
 
-    async def check(self, trigger: str = "button") -> UUID:
-        started = await self.runs.start(trigger=trigger, now=self.clock.now())
+    async def check(self, trigger: str = "button", scope: str = "all") -> UUID:
+        started = await self.runs.start(trigger=trigger, now=self.clock.now(), scope=scope)
         await self.run_started(started.search_run_id)
         return started.search_run_id
 

@@ -27,6 +27,7 @@ import { StageChip } from '@/components/StageChip'
 import { useUnsavedRegistry, type UnsavedRegistry } from '@/features/jobs/interview/unsaved'
 import { EditJobDialog } from '@/features/jobs/EditJobDialog'
 import { resumeName } from '@/features/jobs/resume/resumeApi'
+import { CheckForUpdates } from './CheckForUpdates'
 import { ConnectionsTab } from './ConnectionsTab'
 import { HomeTabs } from './HomeTabs'
 import { formatDay, usePipelineJobs, useJob, type JobCard } from './api'
@@ -303,7 +304,10 @@ export function PipelinePage() {
 
   return (
     <section className="ht-fit-page space-y-4">
-      <h1 className="text-2xl font-semibold">Jobs</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Jobs</h1>
+        <CheckForUpdates />
+      </div>
       <ReviewNotice />
       <ApplicationsNotice />
       <WaitingUpdates />

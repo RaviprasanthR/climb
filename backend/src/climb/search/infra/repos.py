@@ -231,7 +231,7 @@ class SearchRunsRepo:
         self,
         *,
         workflow_run_id: UUID,
-        rule_set_id: UUID,
+        rule_set_id: UUID | None,
         mode: str,
         company_order: list[UUID],
         started_at: datetime | None = None,
@@ -283,13 +283,31 @@ class SearchRunsRepo:
         result = await self._session.execute(
             select(SearchRunRow)
             .join(WorkflowRunRow, WorkflowRunRow.id == SearchRunRow.workflow_run_id)
-            .where(WorkflowRunRow.status.in_(ACTIVE_RUN_STATUSES))
+            .where(
+                WorkflowRunRow.status.in_(ACTIVE_RUN_STATUSES),
+                SearchRunRow.mode != "mail_updates",  # an updates check runs beside a search (007)
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def active_updates(self) -> SearchRunRow | None:
+        """The updates check that is queued, running or paused, if any (007)."""
+        result = await self._session.execute(
+            select(SearchRunRow)
+            .join(WorkflowRunRow, WorkflowRunRow.id == SearchRunRow.workflow_run_id)
+            .where(
+                WorkflowRunRow.status.in_(ACTIVE_RUN_STATUSES),
+                SearchRunRow.mode == "mail_updates",
+            )
         )
         return result.scalar_one_or_none()
 
     async def latest(self) -> SearchRunRow | None:
+        """The latest search or alerts check; an updates check has its own place (007)."""
         result = await self._session.execute(
-            select(SearchRunRow).order_by(SearchRunRow.created_at.desc(), SearchRunRow.id.desc())
+            select(SearchRunRow)
+            .where(SearchRunRow.mode != "mail_updates")
+            .order_by(SearchRunRow.created_at.desc(), SearchRunRow.id.desc())
         )
         return result.scalars().first()
 

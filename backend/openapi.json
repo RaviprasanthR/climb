@@ -3614,6 +3614,69 @@
         "title": "KeywordMatchOut",
         "type": "object"
       },
+      "LatestCheckOut": {
+        "description": "The result line under a check button (007).",
+        "properties": {
+          "dropped": {
+            "title": "Dropped",
+            "type": "integer"
+          },
+          "ended": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "read": {
+            "title": "Read",
+            "type": "integer"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "search_run_id": {
+            "format": "uuid",
+            "title": "Search Run Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "updates_applied": {
+            "title": "Updates Applied",
+            "type": "integer"
+          },
+          "updates_waiting": {
+            "title": "Updates Waiting",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "search_run_id",
+          "scope",
+          "started_at",
+          "ended",
+          "listed",
+          "read",
+          "dropped",
+          "updates_applied",
+          "updates_waiting"
+        ],
+        "title": "LatestCheckOut",
+        "type": "object"
+      },
       "LinkJobOut": {
         "properties": {
           "company": {
@@ -7690,6 +7753,15 @@
             "default": false,
             "title": "Reread Last Day",
             "type": "boolean"
+          },
+          "scope": {
+            "default": "alerts",
+            "enum": [
+              "alerts",
+              "updates"
+            ],
+            "title": "Scope",
+            "type": "string"
           }
         },
         "title": "StartCheckBody",
@@ -13461,6 +13533,60 @@
           }
         },
         "summary": "Start Check",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/checks/latest": {
+      "get": {
+        "operationId": "latest_api_v1_mail_checks_latest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "scope",
+            "required": true,
+            "schema": {
+              "enum": [
+                "alerts",
+                "updates"
+              ],
+              "title": "Scope",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/LatestCheckOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Latest Api V1 Mail Checks Latest Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest",
         "tags": [
           "mail"
         ]

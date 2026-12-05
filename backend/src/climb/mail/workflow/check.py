@@ -132,6 +132,7 @@ class _Totals:
     seen: set[str] = field(default_factory=set)  # ids already looked at in this check
     accounts: list[dict[str, Any]] = field(default_factory=list)  # {role, ended} per account read
     corrections: dict[tuple[str, str], str] = field(default_factory=dict)  # 007 R10
+    scope: str = "all"  # 007 FR-022: all, alerts or updates
 
 
 @dataclass(frozen=True)
@@ -446,7 +447,16 @@ async def _read_one(
     _take(totals, email)
 
 
+def _other_kind(email_id: str, sender: str, sent: datetime) -> ReadEmail:
+    """An email of the kind this check does not read (007 FR-023): it gets no already-read record,
+    so the check that does read it still finds it. It counts as skipped."""
+    return ReadEmail(email_id, sender, sent, "other_kind", None, [], [])
+
+
 def _take(totals: _Totals, email: ReadEmail) -> None:
+    if email.outcome == "other_kind":
+        totals.skipped += 1
+        return
     totals.emails.append(email)
     totals.dropped += email.reader == "dropped"
     if email.outcome in ("read", "no_jobs"):
@@ -536,6 +546,8 @@ async def _read_update(
     if update.kind == "not_job" and update.read_by == "rules":
         return ReadEmail(raw.id, raw.sender, raw.received_at, "no_jobs", "dropped", [], [])
     if update.kind == "alert":
+        if totals.scope == "updates":  # a job alert is for the alerts check
+            return _other_kind(raw.id, raw.sender, raw.received_at)
         if not ask_ai:  # the alert path has already had its turn at this email
             return ReadEmail(raw.id, raw.sender, raw.received_at, "no_jobs", None, [], [])
         email, alert_flat = await asyncio.to_thread(
@@ -590,7 +602,11 @@ async def _or_update(
     except Exception as error:
         _log.warning("One email could not be read (%s).", _where(error))
         return email
-    return claimed if claimed.update is not None and claimed.update.kind == "update" else email
+    if claimed.update is None or claimed.update.kind != "update":
+        return email
+    if totals.scope == "alerts":
+        return _other_kind(raw.id, raw.sender, raw.received_at)
+    return claimed
 
 
 async def _read_update_one(
@@ -648,7 +664,7 @@ async def run_check(deps: CheckDeps, state: CheckState) -> CheckState:
         return {}
     search_run_id, check_id = started.search_run_id, started.mail_check_id
     now = deps.clock.now()
-    totals = _Totals(run_id=workflow_run_id)
+    totals = _Totals(run_id=workflow_run_id, scope=started.scope)
     ended, outcome, message = "finished", "finished", None
 
     try:
@@ -663,7 +679,8 @@ async def run_check(deps: CheckDeps, state: CheckState) -> CheckState:
             totals.corrections = await MailCorrectionsRepo(session).answers()
             links = ConnectionRepo(session)
             job_row, linkedin_row = await links.get(), await links.get("linkedin")
-            await links.mark_check_started(now)
+            if started.scope != "updates":  # the daily check counts from the last alerts check
+                await links.mark_check_started(now)
             await session.commit()
         if job_row is None and linkedin_row is None:
             raise CheckAbandonedError  # Disconnect or Delete all came first
@@ -770,19 +787,25 @@ async def _read_account(
     this account (FR-024); Disconnect or Delete all (CheckAbandonedError) stops the whole check."""
     totals.sites = account.sites
     try:
-        query = build_query(
-            sorted(account.site_of), now, domains_of(account.sites), not_before=account.not_before
-        )
-        ids = await _list_ids(account.reader, query, totals)
-        totals.seen.update(ids)
-        totals.listed += len(ids)
-        async with deps.sessions() as session:
-            done = await ReadMessagesRepo(session).already_read(ids)
-        totals.skipped += len(done)
-        wanted = [i for i in ids if i not in done]
-        read_alert_mail = partial(_read_one, deps, account, totals, now=now)
-        if await _read_batches(deps, totals, wanted, read_alert_mail, search_run_id, check_id):
-            return "stopped"
+        if totals.scope != "updates":
+            query = build_query(
+                sorted(account.site_of),
+                now,
+                domains_of(account.sites),
+                not_before=account.not_before,
+            )
+            ids = await _list_ids(account.reader, query, totals)
+            totals.seen.update(ids)
+            totals.listed += len(ids)
+            async with deps.sessions() as session:
+                done = await ReadMessagesRepo(session).already_read(ids)
+            totals.skipped += len(done)
+            wanted = [i for i in ids if i not in done]
+            read_alert_mail = partial(_read_one, deps, account, totals, now=now)
+            if await _read_batches(deps, totals, wanted, read_alert_mail, search_run_id, check_id):
+                return "stopped"
+        if totals.scope == "alerts":
+            return "finished"
 
         # 007: every other email about an application, whoever sent it
         known = sorted(a for a in account.site_of if a in totals.confirmation_senders)
@@ -814,6 +837,9 @@ async def _read_account(
         # same failure) and the next one can start
         _log.error("A mail check failed (%s).", _where(error))
         return "failed"
+
+
+MAIL_UPDATES_WORKFLOW: Final = "mail_updates"  # the same workflow, for a check of updates alone
 
 
 def mail_check_workflow(deps: CheckDeps) -> WorkflowDef:

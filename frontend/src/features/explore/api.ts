@@ -166,16 +166,14 @@ export function useMailConnection() {
   })
 }
 
-export function useStartMailCheck() {
+/** Starts a mail check of one kind (007 FR-022): `alerts` is the Explore button, `updates` the
+ * Jobs page's "Check for updates". */
+export function useStartMailCheck(scope: 'alerts' | 'updates' = 'alerts') {
   const refresh = useRefreshing()
   const client = useQueryClient()
   return useMutation({
-    // `reread`: forget which emails of the last 24 hours were read, so they are read again (FR-013e)
-    mutationFn: (reread?: boolean) =>
-      apiFetch<{ search_run_id: string }>('/mail/checks', {
-        method: 'POST',
-        ...(reread ? { json: { reread_last_day: true } } : {}),
-      }),
+    mutationFn: () =>
+      apiFetch<{ search_run_id: string }>('/mail/checks', { method: 'POST', json: { scope } }),
     onSuccess: async () => {
       await refresh()
       await client.invalidateQueries({ queryKey: ['mail'] }) // "last check started" in Settings

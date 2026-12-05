@@ -183,7 +183,7 @@ def create_search_runs_router(deps: SearchRunsApiDeps) -> APIRouter:
     router = APIRouter(prefix="/search", tags=["search"])
 
     async def mail_of(session: AsyncSession, row: SearchRunRow) -> MailRunOut | None:
-        if row.mode != "mail_alerts" or deps.mail_details is None:
+        if row.mode not in ("mail_alerts", "mail_updates") or deps.mail_details is None:
             return None
         return await deps.mail_details(session, row.id)
 

@@ -298,6 +298,7 @@ def build_app(settings: Settings | None = None) -> FastAPI:
             MailChecksApiDeps(
                 runs=SqlCheckRuns(deps.sessions, lambda run_id: deps.queue.enqueue(run_id)),
                 clock=clock,
+                sessions=deps.sessions,
             )
         ),
         create_senders_router(MailSendersApiDeps(sessions=deps.sessions)),

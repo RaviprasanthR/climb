@@ -34,7 +34,7 @@ from climb.actions.spec import (
     Applied,
 )
 from climb.actions.text import bounded
-from climb.mail.application.ports import CheckNotReadyError
+from climb.mail.application.ports import CheckNotReadyError, CheckRunningError
 from climb.mail.domain.senders import SenderError
 from climb.mail.infra.models import MailSenderRow
 from climb.mail.infra.repos import BuiltInSenderError, SenderExistsError, SendersRepo
@@ -306,10 +306,19 @@ MAIL_REFUSALS = {
 
 class MailCheckArgs(BaseModel):
     reread_last_day: bool = Field(False, description="Read the last day's alert emails again")
+    updates: bool = False  # application mail instead of job alerts
+
+
+def _scope(args: MailCheckArgs) -> str:
+    return "updates" if args.updates else "alerts"
+
+
+def _mail_label(scope: str) -> str:
+    return "your application emails" if scope == "updates" else "your job-alert mail"
 
 
 async def _mail_target(ctx: ActionContext, args: MailCheckArgs) -> Targets:
-    return {"mail": {"label": "your job-alert mail", "reread": args.reread_last_day}}
+    return {"mail": {"label": _mail_label(_scope(args)), "reread": args.reread_last_day}}
 
 
 async def start_mail_check(ctx: ActionContext, args: MailCheckArgs) -> Applied | ActionError:
@@ -317,14 +326,16 @@ async def start_mail_check(ctx: ActionContext, args: MailCheckArgs) -> Applied |
     if start is None:
         return ActionError("unavailable", "The mail can't be checked from here.")
     try:
-        search_run_id = await start(ctx.now, args.reread_last_day)
+        search_run_id = await start(ctx.now, args.reread_last_day, _scope(args))
+    except CheckRunningError:
+        return ActionError("check_running", "That check is already running.")
     except CheckNotReadyError as error:
         return ActionError(
             error.reason, MAIL_REFUSALS.get(error.reason, "The mail can't be checked now.")
         )
     ref = str(Ref("search_run", search_run_id))
     return Applied(
-        "search_run", search_run_id, {}, {}, "Started checking your job-alert mail.", [ref]
+        "search_run", search_run_id, {}, {}, f"Started checking {_mail_label(_scope(args))}.", [ref]
     )
 
 

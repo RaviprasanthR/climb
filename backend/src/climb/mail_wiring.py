@@ -24,6 +24,7 @@ from climb.mail.application.ports import (
     CannotCreateError,
     CheckAbandonedError,
     CheckNotReadyError,
+    CheckRunningError,
     Corrected,
     GoogleAuth,
     MailboxProfile,
@@ -79,7 +80,7 @@ from climb.search.application.applications import (
     resolve_application,
     undo_application,
 )
-from climb.search.application.search import SearchAlreadyRunningError
+from climb.search.application.search import SearchAlreadyRunningError, StartedSearch
 from climb.search.application.updates import (
     RANK,
     JobUpdate,
@@ -225,17 +226,17 @@ def make_stop_check(
 
     async def stop_running_check() -> None:
         async with sessions() as session:
-            run = await SearchRunsRepo(session).active()
-            if run is None or run.mode != "mail_alerts":
-                return
-            run_id = run.id
-            await SearchRunsRepo(session).request_stop(run_id)
+            repo = SearchRunsRepo(session)
+            runs = [r for r in (await repo.active(), await repo.active_updates()) if r]
+            ids = [r.id for r in runs if r.mode in ("mail_alerts", "mail_updates")]
+            for run_id in ids:
+                await repo.request_stop(run_id)
             await session.commit()
         for _ in range(int(wait_seconds / 0.25)):
             async with sessions() as session:
-                run = await SearchRunsRepo(session).get(run_id)
-                if run is None or run.outcome is not None:
-                    return
+                open_runs = [await SearchRunsRepo(session).get(i) for i in ids]
+            if all(r is None or r.outcome is not None for r in open_runs):
+                return
             await asyncio.sleep(0.25)
 
     return stop_running_check
@@ -304,7 +305,7 @@ class SqlAlertSink:
                 raise CheckAbandonedError
             # an updates check (007) has no rule set and adds nothing to Explore
             rule_set = await RuleSetsRepo(session).get(run.rule_set_id) if run.rule_set_id else None
-            if rule_set is None:
+            if rule_set is None and run.mode != "mail_updates":
                 raise CheckAbandonedError
             reads = ReadMessagesRepo(session)
             postings: list[AlertPosting] = []
@@ -351,7 +352,7 @@ class SqlAlertSink:
                 search_run_id=search_run_id,
                 batch_no=batch_no,
                 postings=postings,
-                rules=rules_from_dict(rule_set.rules),
+                rules=rules_from_dict(rule_set.rules if rule_set else {}),
                 synonyms=self._synonyms,
                 tech_names=self._tech_names,
                 now=now,
@@ -787,7 +788,9 @@ class SqlCheckRuns:
         self._sessions = sessions
         self._enqueue = enqueue
 
-    async def start(self, *, trigger: str, now: datetime, reread: bool = False) -> StartedCheck:
+    async def start(
+        self, *, trigger: str, now: datetime, reread: bool = False, scope: str = "all"
+    ) -> StartedCheck:
         async with self._sessions() as session:
             links = ConnectionRepo(session)
             found = [c for c in (await links.get(), await links.get("linkedin")) if c]
@@ -795,16 +798,10 @@ class SqlCheckRuns:
                 raise CheckNotReadyError("not_connected")
             if not any(c.state == "connected" for c in found):  # one working account is enough
                 raise CheckNotReadyError("needs_reconnect")
-            approved = await RuleSetsRepo(session).approved()
-            if approved is None:
-                raise CheckNotReadyError("no_rules")
-            store = AlertSearchStore(session)
-            if await store.active_search_exists():
-                raise CheckNotReadyError("search_running")
-            try:
-                started = await store.create_run(approved.id, "mail_alerts", now)
-            except SearchAlreadyRunningError as error:
-                raise CheckNotReadyError("search_running") from error
+            if scope == "updates":
+                started = await self._create_updates_run(session, now)
+            else:
+                started = await self._create_alerts_run(session, now)
             window = window_start(now)
             if reread:
                 # only once this check holds the one-at-a-time lock (the run above): a check that is
@@ -817,7 +814,9 @@ class SqlCheckRuns:
                     delete(AlertSightingRow).where(AlertSightingRow.read_message_id.in_(forgotten))
                 )
                 await ReadMessagesRepo(session).forget_since(window)
-            check = await MailChecksRepo(session).create(started.search_run_id, trigger, window)
+            check = await MailChecksRepo(session).create(
+                started.search_run_id, trigger, window, scope
+            )
             await session.commit()
         try:
             await self._enqueue(started.run_id)
@@ -825,7 +824,45 @@ class SqlCheckRuns:
             # nothing will ever run it: end it now, or it would block every later search and check
             await self._abandon(started.run_id, started.search_run_id, check.id, now)
             raise
-        return StartedCheck(started.search_run_id, check.id, window)
+        return StartedCheck(started.search_run_id, check.id, window, scope)
+
+    async def _create_alerts_run(self, session: AsyncSession, now: datetime) -> StartedSearch:
+        approved = await RuleSetsRepo(session).approved()
+        if approved is None:
+            raise CheckNotReadyError("no_rules")
+        store = AlertSearchStore(session)
+        active = await SearchRunsRepo(session).active()
+        if active is not None:
+            if active.mode == "mail_alerts":  # a second press: show the check that runs
+                raise CheckRunningError(active.id)
+            raise CheckNotReadyError("search_running")
+        try:
+            return await store.create_run(approved.id, "mail_alerts", now)
+        except SearchAlreadyRunningError as error:
+            raise CheckNotReadyError("search_running") from error
+
+    async def _create_updates_run(self, session: AsyncSession, now: datetime) -> StartedSearch:
+        """No rules and no search lock: it adds nothing to Explore, so it runs beside a search
+        (007 FR-022). Only another updates check blocks it."""
+        runs = SearchRunsRepo(session)
+        if (active := await runs.active_updates()) is not None:
+            raise CheckRunningError(active.id)
+        try:
+            async with session.begin_nested():  # the database allows one active updates check
+                workflow = await RunsRepo(session).create("mail_updates")
+        except IntegrityError as error:
+            active = await runs.active_updates()
+            if active is None:
+                raise
+            raise CheckRunningError(active.id) from error
+        run = await runs.create(
+            workflow_run_id=workflow.id,
+            rule_set_id=None,
+            mode="mail_updates",
+            company_order=[],
+            started_at=now,
+        )
+        return StartedSearch(run.id, workflow.id)
 
     async def _abandon(
         self, run_id: UUID, search_run_id: UUID, check_id: UUID, now: datetime
@@ -846,7 +883,7 @@ class SqlCheckRuns:
             check = await MailChecksRepo(session).get_for_run(run.id)
             if check is None:
                 return None
-            return StartedCheck(run.id, check.id, check.window_start)
+            return StartedCheck(run.id, check.id, check.window_start, check.scope)
 
     async def stop_requested(self, search_run_id: UUID) -> bool:
         async with self._sessions() as session:

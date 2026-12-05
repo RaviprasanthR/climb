@@ -192,7 +192,7 @@ description: "Task list for 007-application-updates"
 
 **Goal**: "Check for updates" on the pipeline page reads application emails only and runs beside a search; the Explore button reads alerts only; Settings has no check button. **Independent test**: quickstart scenario 8.
 
-- [ ] T033 [US6] Add the scopes and the updates lock.
+- [X] T033 [US6] Add the scopes and the updates lock.
   - `mail/application/ports.py` `CheckRuns.start(scope=...)`.
   - `mail_wiring.py` `SqlCheckRuns.start`:
     - `alerts` keeps today's rules (approved rules, the one-search lock).
@@ -202,14 +202,14 @@ description: "Task list for 007-application-updates"
   - `check.py`: in a single-scope check, an email of the other kind gets no already-read record.
 
   Tests: `tests/integration/mail/test_check_scopes.py` covers an updates check during a search and during an alerts check, a second press, the other kind left unread, and the schedule reading both (FR-022, FR-023, US6-AS1..4).
-- [ ] T034 [US6] Extend the API and Mikasa.
+- [X] T034 [US6] Extend the API and Mikasa.
   - `POST /mail/checks {scope}` in `mail/api/checks.py`: no scope means `alerts`; `409 check_running`; `trigger='home'` for updates.
   - `GET /mail/checks/latest?scope=`.
   - `start_mail_check` gains `scope` in `actions/risky_jobs.py`, with the new labels and answers.
   - Run `npm run gen:api`.
 
   Tests: `tests/api/mail/test_checks_api.py` and `tests/unit/actions/test_start_mail_check_scope.py` (contracts).
-- [ ] T035 [US6] Frontend:
+- [X] T035 [US6] Frontend:
   - A "Check for updates" button with progress on `features/explore/PipelinePage.tsx`.
   - The Explore check in `features/explore/SearchPanel.tsx` sends `scope: 'alerts'`.
   - The check button and its reread option are removed from `features/settings/GmailSection.tsx`, and their tests are updated.

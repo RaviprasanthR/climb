@@ -45,7 +45,7 @@ class ActionServices:
     # (session, mode, now) -> the new search's id; raises the search use case's errors
     start_search: Callable[[AsyncSession, str, datetime], Awaitable[UUID]] | None = None
     # (now, read the last day again) -> the new check's search id; raises CheckNotReadyError
-    start_mail_check: Callable[[datetime, bool], Awaitable[UUID]] | None = None
+    start_mail_check: Callable[[datetime, bool, str], Awaitable[UUID]] | None = None
     # the careers-page reader the Companies page uses to confirm or reject a board
     careers: Any = None
     # session -> the RulesService the Search rules page uses (its synonyms and work areas)

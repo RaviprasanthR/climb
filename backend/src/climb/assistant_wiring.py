@@ -801,9 +801,11 @@ def action_services(
         )
         return started.search_run_id
 
-    async def check_mail(now: datetime, reread: bool) -> UUID:
+    async def check_mail(now: datetime, reread: bool, scope: str) -> UUID:
         runs = SqlCheckRuns(sessions, lambda run_id: queue.enqueue(run_id))
-        started = await runs.start(trigger="button", now=now, reread=reread)
+        started = await runs.start(
+            trigger="home" if scope == "updates" else "button", now=now, reread=reread, scope=scope
+        )
         return started.search_run_id
 
     drafts = DraftsApiDeps(

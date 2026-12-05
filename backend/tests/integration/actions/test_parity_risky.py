@@ -103,7 +103,7 @@ async def fake_start_search(session: AsyncSession, mode: str, now: datetime) -> 
     return uuid4()
 
 
-async def mail_not_connected(now: datetime, reread: bool) -> UUID:
+async def mail_not_connected(now: datetime, reread: bool, scope: str) -> UUID:
     raise CheckNotReadyError("not_connected")
 
 

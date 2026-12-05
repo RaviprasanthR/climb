@@ -134,6 +134,15 @@ class StartedCheck:
     search_run_id: UUID
     mail_check_id: UUID
     window_start: datetime
+    scope: str = "all"  # all | alerts | updates (007 FR-022)
+
+
+class CheckRunningError(Exception):
+    """A check of the same scope is already queued or running (007): the page shows that one."""
+
+    def __init__(self, search_run_id: UUID) -> None:
+        super().__init__(str(search_run_id))
+        self.search_run_id = search_run_id
 
 
 class CheckNotReadyError(Exception):
@@ -148,10 +157,14 @@ class CheckNotReadyError(Exception):
 class CheckRuns(Protocol):
     """A mail check is a search run (research R8); this is how the mail module reaches it."""
 
-    async def start(self, *, trigger: str, now: datetime, reread: bool = False) -> StartedCheck:
+    async def start(
+        self, *, trigger: str, now: datetime, reread: bool = False, scope: str = "all"
+    ) -> StartedCheck:
         """Create the run and its check record and queue it. ``CheckNotReadyError`` when not
         connected, access ended, another search runs, or the rules are not approved. ``reread``
-        forgets which emails of the check's window were read, in the same transaction (FR-013e)."""
+        forgets which emails of the check's window were read, in the same transaction (FR-013e).
+        ``scope`` (007): ``updates`` reads application emails only, needs no rules and runs beside
+        a search; ``CheckRunningError`` when a check of that scope already runs."""
         ...
 
     async def locate(self, workflow_run_id: UUID) -> StartedCheck | None:

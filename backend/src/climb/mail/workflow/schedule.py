@@ -18,7 +18,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from climb.mail.application.ports import CheckNotReadyError, CheckRuns
+from climb.mail.application.ports import CheckNotReadyError, CheckRunningError, CheckRuns
 from climb.mail.infra.repos import ConnectionRepo, MailChecksRepo
 from climb.platform.clock import ClockPort
 
@@ -55,7 +55,7 @@ async def _last_check(deps: ScheduleDeps) -> tuple[bool, datetime | None, str | 
         if not working:
             return False, None, None
         connection = working[0]
-        latest = await MailChecksRepo(session).latest()
+        latest = await MailChecksRepo(session).latest_of("alerts")  # not an updates-only check
     return True, connection.last_check_started_at, latest.ended if latest else None
 
 
@@ -64,6 +64,9 @@ async def _start(deps: ScheduleDeps, trigger: str) -> UUID | None:
         started = await deps.runs.start(trigger=trigger, now=deps.clock.now())
     except CheckNotReadyError as error:
         _log.info("Mail check not started (%s): %s", trigger, error.reason)
+        return None
+    except CheckRunningError:
+        _log.info("Mail check not started (%s): one is already running", trigger)
         return None
     return started.search_run_id
 
