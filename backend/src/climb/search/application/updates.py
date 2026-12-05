@@ -25,6 +25,8 @@ from climb.search.application.applications import (
     ChangedSinceError,
     KnownJob,
     _similar,
+    fill_title,
+    has_placeholder_title,
     record_application,
     title_of,
 )
@@ -48,10 +50,22 @@ UpdateChange = Literal[
     "left_for_person",
     "recorded",
     "round_added",
+    "round_updated",
     "outcome_set",
     "waiting",
 ]
 OUTCOME_OF: Final = {"rejected": "rejected", "offer": "offer", "closed": "closed"}
+# FR-012: how far along an application an email says it is; an email never moves a job back
+RANK: Final = {
+    "applied": 0,
+    "under_review": 1,
+    "assessment": 2,
+    "interview": 3,
+    "round_cleared": 3,
+    "rejected": 4,
+    "offer": 4,
+    "closed": 4,
+}
 PIPELINE: Final = ("applied", "inquired")
 ROUND_KIND: Final = "other"
 
@@ -109,6 +123,8 @@ class UpdatesStore(ApplicationStore, Protocol):
 
     async def set_round_state(self, round_id: UUID, state: str) -> None: ...
 
+    async def set_round_time(self, round_id: UUID, scheduled_at: datetime | None) -> None: ...
+
     async def set_outcome(self, job_id: UUID, outcome: str | None, on: date | None) -> None: ...
 
     async def get_round(self, round_id: UUID) -> RoundInfo | None: ...
@@ -118,6 +134,10 @@ class UpdatesStore(ApplicationStore, Protocol):
         ...
 
     async def delete_round(self, round_id: UUID) -> None: ...
+
+    async def recorded_rank(self, job_id: UUID) -> int:
+        """The highest step earlier emails recorded on the job (not undone), 0 when none."""
+        ...
 
 
 def _waiting(reason: str, candidates: tuple[tuple[UUID, str], ...] = ()) -> UpdateOutcome:
@@ -134,7 +154,12 @@ async def find_job(store: UpdatesStore, update: JobUpdate) -> UpdateOutcome | Kn
         return _waiting("no_company")
     mine = [job for job in await store.jobs_of_company(update.company) if job.state in PIPELINE]
     if update.role:
-        strong = [job for job in mine if _similar(update.role, job.title) >= SAME_POSTING_TITLE_MIN]
+        strong = [
+            job
+            for job in mine
+            if has_placeholder_title(job)
+            or _similar(update.role, job.title) >= SAME_POSTING_TITLE_MIN
+        ]
     else:
         strong = [job for job in mine if job.outcome is None]
     if len(strong) == 1:
@@ -167,17 +192,49 @@ async def apply_update(
         if update.event == "rejected" and found.reason == "no_job" and update.company:
             return await _rejected_new_job(store, update, now)
         return found
-    job = found
+    return await apply_to_job(store, found, update, reading_id)
+
+
+async def apply_to_job(
+    store: UpdatesStore,
+    job: KnownJob,
+    update: JobUpdate,
+    reading_id: UUID | None = None,
+    *,
+    forced: bool = False,
+) -> UpdateOutcome:
+    """The change one email means for a job already chosen. ``forced`` is the person's own choice
+    of this job for an email that waited, so the order and the outcome do not hold it back."""
     before = _job_fields(job)
     rounds = await store.rounds_of(job.id)
+    await fill_title(store, job, update.role)
+    if not forced:
+        if job.outcome is not None:
+            if OUTCOME_OF.get(update.event) == job.outcome:
+                return UpdateOutcome("recorded", job.id)
+            return _waiting("closed_job", ((job.id, job.title),))
+        have = 3 if rounds else await store.recorded_rank(job.id)
+        if RANK[update.event] < have:
+            return UpdateOutcome("recorded", job.id, reason="earlier_step")
     touched: list[RoundInfo] = []
     added: list[RoundInfo] = []
     outcome: str | None = None
     change: UpdateChange = "recorded"
 
     if update.event == "interview":
-        added.append(await store.add_round(job.id, update.interview_at, reading_id))
-        change = "round_added"
+        open_round = _open(rounds)
+        newer = update.round_number is not None and update.round_number > max(
+            (r.number for r in rounds), default=0
+        )
+        if open_round is None or newer:
+            added.append(await store.add_round(job.id, update.interview_at, reading_id))
+            change = "round_added"
+        elif update.interview_at not in (None, open_round.scheduled_at):
+            # the same interview with a new time (FR-016); a reminder or a calendar mail with the
+            # time we have, or with none, changes nothing
+            await store.set_round_time(open_round.id, update.interview_at)
+            touched.append(open_round)
+            change = "round_updated"
     elif update.event == "round_cleared":
         if (open_round := _open(rounds)) is not None:
             await store.set_round_state(open_round.id, "cleared")
@@ -251,6 +308,38 @@ async def _rejected_new_job(store: UpdatesStore, update: JobUpdate, now: datetim
     )
 
 
+class CannotCreateError(Exception):
+    """The email cannot make a job: only an application or a rejection with a company can (Q5)."""
+
+
+async def resolve_update(
+    store: UpdatesStore,
+    update: JobUpdate,
+    job_id: UUID | None,
+    now: datetime,
+    reading_id: UUID | None,
+) -> UpdateOutcome:
+    """The person's answer for an email that waited: the job it is about, or ``None`` to add it as
+    a new job. Their choice is not held back by the order of steps or by an outcome (FR-015)."""
+    if job_id is not None:
+        job = await store.get(job_id)
+        if job is None:
+            raise LookupError(str(job_id))
+        return await apply_to_job(store, job, update, reading_id, forced=True)
+    if update.company is None or update.event not in ("applied", "rejected"):
+        raise CannotCreateError(update.event)
+    if update.event == "rejected":
+        return await _rejected_new_job(store, update, now)
+    data = ApplicationInput(
+        company=update.company,
+        title=update.role,
+        place=None,
+        applied_on=update.sent_on,
+        applied_via=update.applied_via,
+    )
+    return UpdateOutcome("created", await store.create_applied(data, title_of(data), now))
+
+
 class UpdateChangedSinceError(ChangedSinceError):
     """The job or a round changed after the email was applied; ``field`` says which."""
 
@@ -289,6 +378,11 @@ async def undo_update(
         found = await store.get_round(UUID(round_id))
         if found is None or found.state != expected["state"]:
             raise UpdateChangedSinceError("round")
+        if (
+            change == "round_updated"
+            and found.snapshot()["scheduled_at"] != expected["scheduled_at"]
+        ):
+            raise UpdateChangedSinceError("round")
     added = [UUID(i) for i in after.get("added_rounds", [])]
     for round_id in added:
         found = await store.get_round(round_id)
@@ -300,6 +394,9 @@ async def undo_update(
         await store.delete_round(round_id)
     for was in before.get("rounds", []):
         await store.set_round_state(UUID(was["id"]), was["state"])
+        if change == "round_updated":
+            at = was["scheduled_at"]
+            await store.set_round_time(UUID(was["id"]), datetime.fromisoformat(at) if at else None)
     if change == "outcome_set":
         on = before.get("outcome_on")
         await store.set_outcome(

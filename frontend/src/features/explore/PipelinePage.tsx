@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ApplicationsNotice } from '@/features/home/ApplicationsNotice'
+import { WaitingUpdates } from '@/features/home/WaitingUpdates'
 import { ConnectionNotices } from '@/features/home/ConnectionNotices'
 import { ReviewNotice } from '@/features/home/ReviewNotice'
 import { InterviewPanel } from '@/features/jobs/interview/InterviewPanel'
@@ -305,6 +306,7 @@ export function PipelinePage() {
       <h1 className="text-2xl font-semibold">Jobs</h1>
       <ReviewNotice />
       <ApplicationsNotice />
+      <WaitingUpdates />
       <ConnectionNotices />
       <LeaveGuard when={registry.any} />
       <HomeTabs />

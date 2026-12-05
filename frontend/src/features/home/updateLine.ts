@@ -35,7 +35,11 @@ export function readingWhat(r: Reading): string {
     case 'round_added':
       if (r.event === 'round_cleared') return 'round cleared, next round added'
       return r.interview_at ? `interview on ${when(r.interview_at)}` : 'interview'
+    case 'round_updated':
+      return r.interview_at ? `interview moved to ${when(r.interview_at)}` : 'interview updated'
     case 'recorded':
+      if (r.reason === 'earlier_step') return 'an earlier step, nothing changed'
+      if (r.event === 'interview') return 'interview reminder'
       return r.event === 'assessment' ? 'assessment' : 'under review'
     default:
       return r.change
@@ -46,7 +50,7 @@ export function readingWhat(r: Reading): string {
  * nothing. */
 export function canUndoReading(r: Reading, now: Date = new Date()): boolean {
   return (
-    ['created', 'moved', 'round_added', 'outcome_set'].includes(r.change) &&
+    ['created', 'moved', 'round_added', 'round_updated', 'outcome_set'].includes(r.change) &&
     !r.undone &&
     new Date(r.undo_until) > now
   )

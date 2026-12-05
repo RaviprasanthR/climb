@@ -32,6 +32,9 @@ EXCLUDED: Final[Mapping[str, Excluded]] = {
     "POST /mail/applications/{reading_id}/resolve": Excluded(
         "/", "Which job an application was is chosen from the notice on Home."
     ),
+    "POST /mail/applications/{reading_id}/dismiss": Excluded(
+        "/", "An email that waits for a job is put away from the list on Home."
+    ),
     "POST /mail/applications/seen": Excluded("/", "The notice on Home is opened there."),
     "POST /outreach/{record_id}/undo": Excluded("/", "A recorded message is undone on its job."),
     "GET /outreach/to-ask": Excluded("/", "The app asks about sent drafts itself."),

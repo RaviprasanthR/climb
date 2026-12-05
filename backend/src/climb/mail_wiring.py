@@ -20,6 +20,7 @@ from climb.mail.application.consents import PendingConsents
 from climb.mail.application.ports import (
     AcceptanceSink,
     AlreadyResolvedError,
+    CannotCreateError,
     CheckAbandonedError,
     CheckNotReadyError,
     GoogleAuth,
@@ -76,10 +77,16 @@ from climb.search.application.applications import (
 )
 from climb.search.application.search import SearchAlreadyRunningError
 from climb.search.application.updates import (
+    RANK,
     JobUpdate,
     UpdateChangedSinceError,
+    UpdateOutcome,
     apply_update,
+    resolve_update,
     undo_update,
+)
+from climb.search.application.updates import (
+    CannotCreateError as CannotCreateUpdateError,
 )
 from climb.search.domain.rules_serialization import rules_from_dict
 from climb.search.domain.tech_names import TechTable
@@ -401,6 +408,29 @@ async def _record_application_email(
 UNDO_DAYS = 7  # a change a mail check made can be undone for a week (004 FR-016)
 
 
+class MailUpdatesStore(SqlUpdatesStore):
+    """The updates store with the step earlier emails recorded, which lives in the mail tables."""
+
+    async def recorded_rank(self, job_id: UUID) -> int:
+        events = await self._session.scalars(
+            select(ApplicationReadingRow.event).where(
+                ApplicationReadingRow.job_id == job_id,
+                ApplicationReadingRow.kind == "update",
+                ApplicationReadingRow.undone_at.is_(None),
+                ApplicationReadingRow.event.is_not(None),
+            )
+        )
+        return max((RANK[e] for e in events if e in RANK), default=0)
+
+
+async def _already_applied(session: AsyncSession, email: ReadEmail) -> bool:
+    """The same email read before, by its Gmail id or by its key from the other account (FR-014)."""
+    same = ApplicationReadingRow.provider_message_id == email.message_id
+    if email.message_key:
+        same = or_(same, ApplicationReadingRow.message_key == email.message_key)
+    return await session.scalar(select(ApplicationReadingRow.id).where(same).limit(1)) is not None
+
+
 async def record_confirmation(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
 ) -> int:
@@ -408,12 +438,7 @@ async def record_confirmation(
     a job was created or moved to applied. A confirmation read before changes nothing."""
     job = email.confirmation
     assert job is not None
-    known = await session.scalar(
-        select(ApplicationReadingRow.id).where(
-            ApplicationReadingRow.provider_message_id == email.message_id
-        )
-    )
-    if known is not None:
+    if await _already_applied(session, email):
         return 0
     data = ApplicationInput(
         company=job.company,
@@ -436,6 +461,7 @@ async def record_confirmation(
         ApplicationReadingRow(
             mail_check_id=mail_check_id,
             provider_message_id=email.message_id,
+            message_key=email.message_key,
             sender=email.sender,
             received_at=email.received_at,
             platform=job.platform,
@@ -459,17 +485,13 @@ async def record_unsure(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
 ) -> None:
     """An email that may be an application: listed for the person, no job marked (FR-008)."""
-    known = await session.scalar(
-        select(ApplicationReadingRow.id).where(
-            ApplicationReadingRow.provider_message_id == email.message_id
-        )
-    )
-    if known is not None:
+    if await _already_applied(session, email):
         return
     session.add(
         ApplicationReadingRow(
             mail_check_id=mail_check_id,
             provider_message_id=email.message_id,
+            message_key=email.message_key,
             sender=email.sender,
             received_at=email.received_at,
             platform=email.sender.rsplit("@", 1)[-1][:40] or "other",
@@ -482,6 +504,18 @@ async def record_unsure(
     await session.flush()
 
 
+def _settle(row: ApplicationReadingRow, outcome: UpdateOutcome) -> None:
+    """Keep what the tracker did (or why it waits) on the reading, for Undo and for the list."""
+    row.change = outcome.change
+    row.reason = outcome.reason
+    row.job_id = outcome.job_id
+    row.before = outcome.before
+    row.after = outcome.after
+    row.candidates = [{"id": str(i), "title": t} for i, t in outcome.candidates]
+    if outcome.change == "left_for_person":  # the same shape 004's "this is the job" reads
+        row.before = {"candidates": row.candidates}
+
+
 async def record_update(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
 ) -> int:
@@ -491,16 +525,12 @@ async def record_update(
     a job changed."""
     update = email.update
     assert update is not None
-    known = await session.scalar(
-        select(ApplicationReadingRow.id).where(
-            ApplicationReadingRow.provider_message_id == email.message_id
-        )
-    )
-    if known is not None:
+    if await _already_applied(session, email):
         return 0
     row = ApplicationReadingRow(
         mail_check_id=mail_check_id,
         provider_message_id=email.message_id,
+        message_key=email.message_key,
         sender=email.sender,
         received_at=email.received_at,
         platform=email.site or "other",
@@ -522,7 +552,7 @@ async def record_update(
     if update.kind != "update" or update.event is None:
         return 0
     outcome = await apply_update(
-        SqlUpdatesStore(session),
+        MailUpdatesStore(session),
         JobUpdate(
             event=update.event,
             company=update.company,
@@ -535,14 +565,7 @@ async def record_update(
         now,
         reading_id=row.id,
     )
-    row.change = outcome.change
-    row.reason = outcome.reason
-    row.job_id = outcome.job_id
-    row.before = outcome.before
-    row.after = outcome.after
-    row.candidates = [{"id": str(i), "title": t} for i, t in outcome.candidates]
-    if outcome.change == "left_for_person":  # the same shape 004's "this is the job" reads
-        row.before = {"candidates": row.candidates}
+    _settle(row, outcome)
     if update.event == "applied":  # 004's Undo of an applied job reads these two
         row.applied_on = email.received_at.date()
     await session.flush()
@@ -579,6 +602,7 @@ class SqlApplications:
                     if row.job_id is not None and row.change in (
                         "created",
                         "round_added",
+                        "round_updated",
                         "outcome_set",
                     ):
                         await undo_update(
@@ -607,6 +631,8 @@ class SqlApplications:
             row = await session.get(ApplicationReadingRow, reading_id, with_for_update=True)
             if row is None:
                 raise ReadingNotFoundError(str(reading_id))
+            if row.kind == "update" and row.change == "waiting":  # 007
+                return await self._resolve_update(session, row, job_id, now)
             if row.change != "left_for_person":
                 raise AlreadyResolvedError(str(reading_id))
             offered = {c["id"] for c in (row.before or {}).get("candidates", [])}
@@ -622,6 +648,51 @@ class SqlApplications:
             row.undo_until = now + timedelta(days=UNDO_DAYS)
             await session.commit()
             return outcome.job_id
+
+    async def _resolve_update(
+        self, session: AsyncSession, row: ApplicationReadingRow, job_id: UUID | None, now: datetime
+    ) -> UUID:
+        """The person's choice for an update that waited (FR-015): the job it is about, or a new
+        one. Two jobs and a closed job offer their candidates; any other reason takes any job."""
+        if row.event is None:
+            raise CannotCreateError(str(row.id))  # nothing to apply: it can only be dismissed
+        offered = {c["id"] for c in row.candidates or []}
+        if (
+            job_id is not None
+            and row.reason in ("two_jobs", "closed_job")
+            and str(job_id) not in offered
+        ):
+            raise NotACandidateError(str(job_id))
+        update = JobUpdate(
+            event=row.event,  # type: ignore[arg-type]
+            company=row.company,
+            role=row.title,
+            sent_on=row.received_at.date(),
+            round_number=row.round_number,
+            interview_at=row.interview_at,
+            applied_via=VIA_OF_PLATFORM.get(row.platform, "other_site"),
+        )
+        try:
+            outcome = await resolve_update(MailUpdatesStore(session), update, job_id, now, row.id)
+        except CannotCreateUpdateError as error:
+            raise CannotCreateError(str(row.id)) from error
+        except LookupError as error:
+            raise ReadingNotFoundError(str(job_id)) from error
+        assert outcome.job_id is not None
+        _settle(row, outcome)
+        row.undo_until = now + timedelta(days=UNDO_DAYS)
+        await session.commit()
+        return outcome.job_id
+
+    async def dismiss(self, reading_id: UUID, now: datetime) -> None:
+        async with self._sessions() as session:
+            row = await session.get(ApplicationReadingRow, reading_id, with_for_update=True)
+            if row is None:
+                raise ReadingNotFoundError(str(reading_id))
+            if row.change not in ("waiting", "left_for_person"):
+                raise AlreadyResolvedError(str(reading_id))
+            row.change = "dismissed"
+            await session.commit()
 
 
 CHECK_NOT_QUEUED = "The mail check could not be started. Please try again."

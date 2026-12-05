@@ -13135,6 +13135,42 @@
         ]
       }
     },
+    "/api/v1/mail/applications/{reading_id}/dismiss": {
+      "post": {
+        "operationId": "dismiss_api_v1_mail_applications__reading_id__dismiss_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reading_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Reading Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dismiss",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
     "/api/v1/mail/applications/{reading_id}/resolve": {
       "post": {
         "operationId": "resolve_api_v1_mail_applications__reading_id__resolve_post",

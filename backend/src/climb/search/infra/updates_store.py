@@ -42,6 +42,9 @@ class SqlUpdatesStore(SqlApplicationStore):
     async def set_round_state(self, round_id: UUID, state: str) -> None:
         await InterviewsRepo(self._session).update_round(round_id, {"state": state})
 
+    async def set_round_time(self, round_id: UUID, scheduled_at: datetime | None) -> None:
+        await InterviewsRepo(self._session).update_round(round_id, {"scheduled_at": scheduled_at})
+
     async def set_outcome(self, job_id: UUID, outcome: str | None, on: date | None) -> None:
         await JobsRepo(self._session).set_outcome(job_id, outcome, on)
 
@@ -60,3 +63,6 @@ class SqlUpdatesStore(SqlApplicationStore):
 
     async def delete_round(self, round_id: UUID) -> None:
         await InterviewsRepo(self._session).delete_round(round_id)
+
+    async def recorded_rank(self, job_id: UUID) -> int:
+        return 0  # the readings are the mail module's; mail_wiring's store overrides this

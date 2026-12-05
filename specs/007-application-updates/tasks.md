@@ -144,32 +144,32 @@ description: "Task list for 007-application-updates"
 
 **Goal**: one job per application, each email applied once, never backwards; anything uncertain waits. **Independent test**: quickstart scenarios 5 and 6.
 
-- [ ] T023 [US3] Apply each email once, in `check.py` and `mail/infra/repos.py`. A reading whose `message_key` already exists, for example from the other account or a later check, changes nothing and counts as already read. Tests: `tests/workflow/mail/test_same_email_twice.py`, covering the same email in both fake accounts and in a later check (FR-014).
-- [ ] T024 [US3] Add the stage rank in `search/application/updates.py`.
+- [X] T023 [US3] Apply each email once, in `check.py` and `mail/infra/repos.py`. A reading whose `message_key` already exists, for example from the other account or a later check, changes nothing and counts as already read. Tests: `tests/workflow/mail/test_same_email_twice.py`, covering the same email in both fake accounts and in a later check (FR-014).
+- [X] T024 [US3] Add the stage rank in `search/application/updates.py`.
   - The ranks are applied 0, under_review 1, assessment 2, interview and round_cleared 3, outcome 4.
   - A lower-rank event gives `recorded`, with the reason `earlier_step` shown in the job history (it does not wait, FR-012).
   - Any event on a job with an outcome waits with `closed_job`, except the same outcome again, which gives `recorded`.
 
   Tests: `tests/integration/search/test_updates_rank.py` (FR-012, SC-004, US3-AS5/6).
-- [ ] T025 [US3] Make one round per interview, in `search/application/updates.py`.
+- [X] T025 [US3] Make one round per interview, in `search/application/updates.py`.
   - An `interview` event with an open scheduled round updates it in place (`round_updated`: the new time, and the kind when it was `other`).
   - It adds a round only when there is no open round, or when the email names a higher round number.
   - A reminder or a calendar confirmation with the same time gives `recorded`.
 
   Tests: `tests/integration/search/test_updates_rounds.py` (FR-016, US3-AS4, EC no date then date).
-- [ ] T026 [US3] Add the waiting reasons and the person's choice.
+- [X] T026 [US3] Add the waiting reasons and the person's choice.
   - The tracker answers `waiting` with `two_jobs` (with `candidates`), `no_job` (events that cannot create a job, Q5), `no_company` or `not_sure`.
   - `POST /mail/applications/{id}/resolve {job_ref | add_as_new}` applies the event to the chosen job. `add_as_new` is allowed only for applied and rejected; otherwise it answers `422 cannot_create`.
   - `POST /mail/applications/{id}/dismiss` makes the reading `dismissed`.
   - Add catalogue exclusions and run `npm run gen:api`.
 
   Tests: `tests/integration/search/test_updates_waiting.py` and `tests/api/mail/test_applications_resolve_api.py` (FR-010, FR-015, US3-AS8, EC recruiter cold message).
-- [ ] T027 [US3] Write the multi-email order test `tests/workflow/mail/test_multi_email_applications.py`. Every multi-email application of the corpus is read in 5 shuffled orders over two checks and both accounts. It asserts:
+- [X] T027 [US3] Write the multi-email order test `tests/workflow/mail/test_multi_email_applications.py`. Every multi-email application of the corpus is read in 5 shuffled orders over two checks and both accounts. It asserts:
   - no duplicate job and no duplicate round (SC-003);
   - no backward move and no reopened job (SC-004);
   - the LinkedIn and hiring-system confirmations land on one job (FR-017);
   - across every corpus email with a seeded job, at least 99% change the right job with the right event (SC-002).
-- [ ] T028 [US3] Frontend: the waiting list on Home in `features/home/`. Each waiting email shows its sender, subject shape, date and reason, with "This is the job" (a job picker, or the listed candidates), "Add as new" (applied and rejected only) and Dismiss. Tests: `features/home/WaitingUpdates.test.tsx` (US3-AS8, US5-AS1).
+- [X] T028 [US3] Frontend: the waiting list on Home in `features/home/`. Each waiting email shows its sender, subject shape, date and reason, with "This is the job" (a job picker, or the listed candidates), "Add as new" (applied and rejected only) and Dismiss. Tests: `features/home/WaitingUpdates.test.tsx` (US3-AS8, US5-AS1).
 
 **Checkpoint**: rebuild; Ravi reviews duplicates and the waiting list (US3). Setup to Phase 5 is the MVP and is mergeable alone.
 

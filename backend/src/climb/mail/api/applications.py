@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from climb.mail.application.ports import (
     AlreadyResolvedError,
     ApplicationsPort,
+    CannotCreateError,
     NotACandidateError,
     ReadingChangedSinceError,
     ReadingNotFoundError,
@@ -119,6 +120,12 @@ def _problem(error: Exception) -> ProblemError:
         return ProblemError(
             422, "Choose one of the jobs this email could match.", reason="not_a_candidate"
         )
+    if isinstance(error, CannotCreateError):
+        return ProblemError(
+            422,
+            "Only an application or a rejection can be added as a new job.",
+            reason="cannot_create",
+        )
     if isinstance(error, ReadingNotFoundError):
         return ProblemError(404, "That application is not on the list.", reason="not_found")
     if isinstance(error, UndoExpiredError):
@@ -173,9 +180,22 @@ def create_applications_router(deps: ApplicationsApiDeps) -> APIRouter:
             raise ProblemError(422, "Choose a job or add it as new.", reason="job_or_add_as_new")
         try:
             job_id = await deps.applications.resolve(reading_id, body.job_id, deps.clock.now())
-        except (ReadingNotFoundError, AlreadyResolvedError, NotACandidateError) as error:
+        except (
+            ReadingNotFoundError,
+            AlreadyResolvedError,
+            NotACandidateError,
+            CannotCreateError,
+        ) as error:
             raise _problem(error) from error
         return Resolved(job_id=job_id)
+
+    @router.post("/{reading_id}/dismiss", status_code=204)
+    async def dismiss(reading_id: UUID) -> Response:
+        try:
+            await deps.applications.dismiss(reading_id, deps.clock.now())
+        except (ReadingNotFoundError, AlreadyResolvedError) as error:
+            raise _problem(error) from error
+        return Response(status_code=204)
 
     return router
 

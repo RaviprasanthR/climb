@@ -49,6 +49,7 @@ from climb.mail.domain.confirmations.email import confirmation_in
 from climb.mail.domain.mime import Flat, UnreadableMessageError, flatten_message
 from climb.mail.domain.readers import READERS, read_alert
 from climb.mail.domain.senders import build_query, domains_of, site_for_address
+from climb.mail.domain.updates.key import message_key
 from climb.mail.domain.updates.query import build_updates_query
 from climb.mail.domain.updates.read import ReadUpdate, read_update
 from climb.mail.domain.updates.subject import clean_subject
@@ -213,7 +214,8 @@ def read_email_flat(
     if confirmation is not None:  # an application, read with no AI (004 FR-004)
         reader = f"confirmation:{confirmation.platform}"
         email = ReadEmail(message_id, sender, received_at, "read", reader, [], signals)
-        return replace(email, confirmation=confirmation), None
+        key = message_key(flat.message_id, sender, flat.date, flat.subject)
+        return replace(email, confirmation=confirmation, message_key=key), None
     if confirmation_sender and _kind != "alert":
         # a confirmation sender's email no fixed reader knows: the AI says what it is (FR-007)
         return ReadEmail(message_id, sender, received_at, "needs_ai", PENDING, [], signals), flat
@@ -471,6 +473,7 @@ def _update_email(
         reason=(reason or "not_sure") if waiting else None,
         site=site,
         account=account.role,
+        message_key=message_key(flat.message_id, raw.sender, flat.date, flat.subject),
     )
 
 

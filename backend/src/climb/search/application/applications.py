@@ -89,6 +89,8 @@ class ApplicationStore(Protocol):
 
     async def set_pay_text(self, job_id: UUID, pay_text: str) -> None: ...
 
+    async def set_title(self, job_id: UUID, title: str) -> None: ...
+
     async def create_applied(self, data: ApplicationInput, title: str, now: datetime) -> UUID: ...
 
     async def add_candidate(self, job_id: UUID, other: UUID, similarity: float) -> None: ...
@@ -106,9 +108,24 @@ class ChangedSinceError(Exception):
     """The job changed after the confirmation was read; Undo would lose the person's change."""
 
 
+def _placeholder(company: str) -> str:
+    return f"Role at {company} (from a confirmation)"
+
+
 def title_of(data: ApplicationInput) -> str:
-    title = (data.title or "").strip() or f"Role at {data.company} (from a confirmation)"
+    title = (data.title or "").strip() or _placeholder(data.company)
     return title[:TITLE_MAX]
+
+
+def has_placeholder_title(job: KnownJob) -> bool:
+    """A job made from an email that named no role: any role at its company can be this job
+    (007 SC-003), and the first real role replaces the placeholder."""
+    return job.title == _placeholder(job.company_name)[:TITLE_MAX]
+
+
+async def fill_title(store: ApplicationStore, job: KnownJob, role: str | None) -> None:
+    if role and role.strip() and has_placeholder_title(job):
+        await store.set_title(job.id, role.strip()[:TITLE_MAX])
 
 
 def _similar(title: str, other: str) -> float:
@@ -123,6 +140,7 @@ async def _apply_to(
     store: ApplicationStore, job: KnownJob, data: ApplicationInput
 ) -> ApplicationOutcome:
     pay = data.pay_text if not job.pay_text else None
+    await fill_title(store, job, data.title)
     if job.state == "applied":  # the earlier date and channel are kept (FR-014)
         if pay:
             await store.set_pay_text(job.id, pay)
@@ -143,7 +161,8 @@ async def record_application(
     scored = [
         (score, job)
         for job in await store.jobs_of_company(data.company)
-        if job.state not in ("deleted", "staged") and (score := _similar(title, job.title))
+        if job.state not in ("deleted", "staged")
+        and (score := 100.0 if has_placeholder_title(job) else _similar(title, job.title))
     ]
     strong = [job for score, job in scored if score >= SAME_POSTING_TITLE_MIN]
     if len(strong) == 1:

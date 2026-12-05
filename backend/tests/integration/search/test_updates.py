@@ -257,3 +257,18 @@ async def test_FR009_an_applied_email_goes_through_the_existing_application_rule
         assert (result.change, result.job_id) == ("moved", job_id)
         row = await job(session, job_id)
         assert (row.state, row.applied_on) == ("applied", SENT)
+
+
+async def test_SC003_a_job_made_from_a_rejection_with_no_role_takes_the_role_that_follows(
+    sessions: async_sessionmaker[AsyncSession],
+) -> None:
+    async with sessions() as session:
+        first = await run(session, email("rejected", role=None))
+        applied = await run(session, email("applied"))
+        interview = await run(session, email("interview", interview_at=INTERVIEW_AT))
+
+        assert first.change == "created"
+        assert (applied.change, applied.job_id) == ("matched", first.job_id)
+        assert (interview.reason, interview.candidates[0][0]) == ("closed_job", first.job_id)
+        assert first.job_id is not None
+        assert (await job(session, first.job_id)).title == "Backend Engineer"

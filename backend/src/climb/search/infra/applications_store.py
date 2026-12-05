@@ -116,6 +116,10 @@ class SqlApplicationStore:
         )
         await self._session.flush()
 
+    async def set_title(self, job_id: UUID, title: str) -> None:
+        await self._session.execute(update(JobRow).where(JobRow.id == job_id).values(title=title))
+        await self._session.flush()
+
     async def create_applied(self, data: ApplicationInput, title: str, now: datetime) -> UUID:
         company_id = await self._session.scalar(
             select(CompanyRow.id)

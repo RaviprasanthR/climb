@@ -175,4 +175,44 @@ describe('ApplicationsNotice', () => {
     expect(within(step as HTMLElement).queryByRole('button', { name: 'Undo' })).toBeNull()
     expect(screen.queryByText(/Umbrella/)).toBeNull()
   })
+
+  it('test_007_FR016_a_moved_interview_can_be_undone_and_an_earlier_step_says_nothing_changed', async () => {
+    stub(1, false, [
+      {
+        id: 'r6',
+        platform: 'other',
+        company: 'Initech',
+        title: 'Backend Engineer',
+        change: 'round_updated',
+        event: 'interview',
+        interview_at: '2026-12-03T10:00:00Z',
+        job_id: 'j6',
+        candidates: [],
+        undo_until: FUTURE,
+        undone: false,
+      },
+      {
+        id: 'r5',
+        platform: 'other',
+        company: 'Hooli',
+        title: 'QA Engineer',
+        change: 'recorded',
+        event: 'under_review',
+        reason: 'earlier_step',
+        job_id: 'j5',
+        candidates: [],
+        undo_until: FUTURE,
+        undone: false,
+      },
+    ])
+    renderIt()
+
+    await userEvent.click(await screen.findByRole('button', { name: '1 update from email' }))
+
+    const moved = (await screen.findByText(/Initech, Backend Engineer: interview moved to/)).closest('li')
+    expect(within(moved as HTMLElement).getByRole('button', { name: 'Undo' })).toBeVisible()
+    const early = screen.getByText('Hooli, QA Engineer: an earlier step, nothing changed').closest('li')
+    expect(within(early as HTMLElement).queryByRole('button', { name: 'Undo' })).toBeNull()
+  })
 })
+

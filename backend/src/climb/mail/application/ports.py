@@ -109,6 +109,8 @@ class ReadEmail:
     reason: str | None = None
     site: str | None = None
     account: str | None = None
+    # 007 R9: one key for one email across accounts, so it is applied once (FR-014)
+    message_key: str | None = None
 
 
 class AlertBatchSink(Protocol):
@@ -293,6 +295,11 @@ class AlreadyResolvedError(Exception):
     """The reading is not waiting for the person to choose a job."""
 
 
+class CannotCreateError(Exception):
+    """ "Add as new" was asked for an email that cannot make a job (only applied and rejected can),
+    or an email with no event to apply."""
+
+
 class NotACandidateError(Exception):
     """The job chosen is not one of the jobs the confirmation could match."""
 
@@ -321,3 +328,7 @@ class ApplicationsPort(Protocol):
     async def undo(self, reading_id: UUID, now: datetime) -> UUID | None: ...
 
     async def resolve(self, reading_id: UUID, job_id: UUID | None, now: datetime) -> UUID: ...
+
+    async def dismiss(self, reading_id: UUID, now: datetime) -> None:
+        """Put away an email that waits; nothing changes (FR-015)."""
+        ...
