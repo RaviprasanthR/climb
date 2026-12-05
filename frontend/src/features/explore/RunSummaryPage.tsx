@@ -1,3 +1,4 @@
+import { ApplicationCounts } from './ApplicationCounts'
 import { useState } from 'react'
 import type { components } from '@/api/schema'
 import { Link, useParams } from 'react-router'
@@ -116,6 +117,17 @@ function MailNote({ mail, jobsFound }: { mail: MailPart; jobsFound: number }) {
   )
 }
 
+/** What a check did with application emails (007 US5): none when it read none. */
+function ApplicationEmails({ mail }: { mail: MailPart }) {
+  const { dropped, updates_applied: applied, updates_waiting: waiting } = mail
+  if (dropped + applied + waiting === 0) return null
+  return (
+    <p role="status" aria-label="Application emails" className="text-sm">
+      <ApplicationCounts counts={{ read: mail.emails_read, applied, waiting, dropped }} />
+    </p>
+  )
+}
+
 export function RunSummaryPage() {
   const { id = '' } = useParams()
   const run = useRun(id)
@@ -127,7 +139,9 @@ export function RunSummaryPage() {
   const leftOutByAi = Math.max(0, data.judged_by_ai - data.kept)
   const leftOut = data.skipped_by_rules + leftOutByAi
   const toCheck = data.companies.filter((company) => NEEDS_A_LOOK.has(company.result))
-  const mail = data.mode === 'mail_alerts' ? data.mail : null
+  const isMail = data.mode === 'mail_alerts' || data.mode === 'mail_updates'
+  const mail = isMail ? data.mail : null
+  const alertsRead = data.mode === 'mail_alerts'
   const took = minutesBetween(data.started_at, data.finished_at)
   const outcome = data.outcome ? (OUTCOME_LABELS[data.outcome] ?? data.outcome) : 'Running'
 
@@ -162,7 +176,7 @@ export function RunSummaryPage() {
         </div>
       </header>
 
-      {mail ? (
+      {mail && alertsRead ? (
         <ChartRow>
           <MailFlow
             counts={{
@@ -178,7 +192,7 @@ export function RunSummaryPage() {
           />
           <OutcomeDonut added={data.added} merged={data.merged} leftOut={data.skipped_by_rules} />
         </ChartRow>
-      ) : (
+      ) : mail ? null : (
         <ChartRow>
           <SearchFlow
             counts={{
@@ -197,7 +211,8 @@ export function RunSummaryPage() {
         </ChartRow>
       )}
 
-      {mail && <MailNote mail={mail} jobsFound={data.jobs_found} />}
+      {mail && alertsRead && <MailNote mail={mail} jobsFound={data.jobs_found} />}
+      {mail && <ApplicationEmails mail={mail} />}
       {mail?.more_remaining && (
         <p className="text-sm text-warning">
           There was more mail than one check reads, so the rest waits for the next check.

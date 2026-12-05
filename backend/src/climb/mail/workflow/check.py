@@ -58,6 +58,7 @@ from climb.mail.domain.updates.shape import subject_shape
 from climb.mail.domain.updates.subject import clean_subject
 from climb.mail.domain.updates.when import read_when
 from climb.mail.infra.repos import (
+    ApplicationReadingsRepo,
     ConnectionRepo,
     MailChecksRepo,
     MailCorrectionsRepo,
@@ -636,6 +637,7 @@ async def _finish(
     message: str | None,
 ) -> None:
     async with deps.sessions() as session:
+        applied, waiting = await ApplicationReadingsRepo(session).counts_for_check(check_id)
         await MailChecksRepo(session).finish(
             check_id,
             listed=totals.listed,
@@ -645,6 +647,8 @@ async def _finish(
             more_remaining=totals.more_remaining,
             acceptances=totals.acceptances,
             dropped=totals.dropped,
+            updates_applied=applied,
+            updates_waiting=waiting,
             ended=ended,
             accounts=totals.accounts,
         )

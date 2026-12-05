@@ -106,6 +106,11 @@ class MailRunOut(BaseModel):
     unreadable: list[MailUnreadableOut]
     already_in_pipeline: list[MailPipelineOut] = []
     accounts: list[MailAccountOut] = []  # one entry per account read; empty for older checks
+    # 007 FR-020: what the check did with application emails
+    scope: str = "all"
+    dropped: int = 0  # not about an application
+    updates_applied: int = 0  # jobs the emails changed
+    updates_waiting: int = 0  # emails waiting for the person
 
 
 class SearchRunSummary(BaseModel):

@@ -966,4 +966,8 @@ async def mail_run_details(session: AsyncSession, search_run_id: UUID) -> MailRu
             MailPipelineOut(job_id=r.id, title=r.title, company=r.company_name) for r in pipeline
         ],
         accounts=[MailAccountOut(role=a["role"], ended=a["ended"]) for a in check.accounts],
+        scope=check.scope,
+        dropped=check.dropped,
+        updates_applied=check.updates_applied,
+        updates_waiting=check.updates_waiting,
     )

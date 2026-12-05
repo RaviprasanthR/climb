@@ -80,9 +80,9 @@ function skippedJob(id: string, title: string, reason: string) {
   }
 }
 
-function renderPage() {
+function renderPage(run: unknown = RUN) {
   const calls = stubApi((call) => {
-    if (call.path === '/search/runs/s1') return RUN
+    if (call.path === '/search/runs/s1') return run
     if (call.path.startsWith('/search/runs/s1/skipped'))
       return {
         items: [skippedJob('j1', 'Sales Lead', 'Title is not about your roles')],
@@ -201,5 +201,63 @@ describe('RunSummaryPage', () => {
     await waitFor(() =>
       expect(calls.some((c) => c.method === 'POST' && c.path === '/jobs/j1/restore')).toBe(true),
     )
+  })
+})
+
+const MAIL_RUN = {
+  ...RUN,
+  mode: 'mail_updates',
+  jobs_found: 0,
+  skipped_by_rules: 0,
+  judged_by_ai: 0,
+  kept: 0,
+  added: 0,
+  merged: 0,
+  companies: [],
+  mail: {
+    trigger: 'home',
+    window_start: '2026-11-05T09:00:00Z',
+    emails_listed: 12,
+    emails_skipped: 0,
+    emails_read: 12,
+    emails_unreadable: 0,
+    more_remaining: false,
+    ended: 'finished',
+    unreadable: [],
+    already_in_pipeline: [],
+    accounts: [],
+    scope: 'updates',
+    dropped: 8,
+    updates_applied: 3,
+    updates_waiting: 1,
+  },
+}
+
+describe('RunSummaryPage: an application email check (007 US5)', () => {
+  it('US5-AS1 says what was found, applied, waiting and not about applications', async () => {
+    renderPage(MAIL_RUN)
+
+    const line = await screen.findByRole('status', { name: 'Application emails' })
+    expect(line.textContent).toMatch(/12 emails: 3 updated jobs, 1 waits for you, 8 not about your applications/)
+    expect(within(line).getByRole('link', { name: '1 waits for you' })).toHaveAttribute(
+      'href',
+      '/#waiting-updates',
+    )
+  })
+
+  it('a job-alert check shows the same counts when it read application emails too', async () => {
+    renderPage({ ...MAIL_RUN, mode: 'mail_alerts', mail: { ...MAIL_RUN.mail, scope: 'all' } })
+
+    expect(await screen.findByRole('status', { name: 'Application emails' })).toBeVisible()
+  })
+
+  it('shows no counts line when no application email was read', async () => {
+    renderPage({
+      ...MAIL_RUN,
+      mail: { ...MAIL_RUN.mail, dropped: 0, updates_applied: 0, updates_waiting: 0 },
+    })
+
+    await screen.findByRole('heading', { name: 'Mail check summary' })
+    expect(screen.queryByRole('status', { name: 'Application emails' })).toBeNull()
   })
 })

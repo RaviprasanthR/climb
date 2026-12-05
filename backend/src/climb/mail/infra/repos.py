@@ -329,6 +329,8 @@ class MailChecksRepo:
         ended: str,
         acceptances: int = 0,
         dropped: int = 0,
+        updates_applied: int = 0,
+        updates_waiting: int = 0,
         accounts: list[dict[str, Any]] | None = None,
     ) -> None:
         await self._session.execute(
@@ -342,6 +344,8 @@ class MailChecksRepo:
                 more_remaining=more_remaining,
                 acceptances=acceptances,
                 dropped=dropped,
+                updates_applied=updates_applied,
+                updates_waiting=updates_waiting,
                 ended=ended,
                 **({} if accounts is None else {"accounts": accounts}),
             )
@@ -411,6 +415,21 @@ class ApplicationReadingsRepo:
             )
         )
         return int(count or 0)
+
+    async def counts_for_check(self, mail_check_id: UUID) -> tuple[int, int]:
+        """Jobs one check's emails changed, and its emails still waiting (007 FR-020)."""
+        changed = ("created", "moved", "round_added", "round_updated", "outcome_set")
+        rows = await self._session.execute(
+            select(ApplicationReadingRow.change, func.count())
+            .where(
+                ApplicationReadingRow.mail_check_id == mail_check_id,
+                ApplicationReadingRow.change.in_((*changed, "waiting", "left_for_person")),
+            )
+            .group_by(ApplicationReadingRow.change)
+        )
+        by_change = dict(rows.tuples().all())
+        applied = sum(by_change.get(c, 0) for c in changed)
+        return applied, by_change.get("waiting", 0) + by_change.get("left_for_person", 0)
 
     async def mark_all_seen(self, now: datetime) -> None:
         await self._session.execute(

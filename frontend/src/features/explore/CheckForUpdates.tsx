@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { ApiError, apiFetch } from '@/api/client'
 import type { components } from '@/api/schema'
 import { Button } from '@/components/ui/button'
+import { ApplicationCounts } from './ApplicationCounts'
 import { useMailConnection, useStartMailCheck } from './api'
 
 type Latest = components['schemas']['LatestCheckOut']
@@ -13,16 +14,6 @@ const FAILED: Record<string, string> = {
   access_ended: 'The last check did not finish: Gmail access has ended.',
   gmail_unavailable: 'The last check did not finish: Gmail did not answer.',
   failed: 'The last check did not finish.',
-}
-
-function plural(n: number, one: string, many: string): string {
-  return `${n} ${n === 1 ? one : many}`
-}
-
-function resultLine(check: Latest): string {
-  if (check.ended !== 'finished') return FAILED[check.ended ?? ''] ?? ''
-  if (check.read === 0 && check.updates_waiting === 0) return 'No new application emails.'
-  return `${plural(check.read, 'email', 'emails')} read, ${plural(check.updates_applied, 'job', 'jobs')} updated, ${check.updates_waiting} waiting for you.`
 }
 
 /** "Check for updates" on the Jobs page (007 US6): reads application emails only, beside a
@@ -67,11 +58,26 @@ export function CheckForUpdates() {
         Check for updates
       </Button>
       <p role="status" aria-live="polite" className="text-sm empty:hidden">
-        {running
-          ? 'Checking your application emails…'
-          : check
-            ? resultLine(check)
-            : ''}
+        {running ? (
+          'Checking your application emails…'
+        ) : check?.ended === 'finished' ? (
+          check.read === 0 && check.updates_waiting === 0 ? (
+            'No new application emails.'
+          ) : (
+            <ApplicationCounts
+              counts={{
+                read: check.read,
+                applied: check.updates_applied,
+                waiting: check.updates_waiting,
+                dropped: check.dropped,
+              }}
+            />
+          )
+        ) : check ? (
+          (FAILED[check.ended ?? ''] ?? '')
+        ) : (
+          ''
+        )}
       </p>
       {refused && (
         <p role="alert" className="text-sm text-danger">

@@ -225,8 +225,8 @@ description: "Task list for 007-application-updates"
 
 **Goal**: a check's summary shows found, applied, waiting and dropped counts, and links each waiting email. **Independent test**: US5-AS1.
 
-- [ ] T036 [US5] Count the outcomes. `check.py` `_finish` and `MailChecksRepo.finish` store `dropped`, `updates_applied` and `updates_waiting`, and the search history summary for a mail check returns them. Tests: `tests/workflow/mail/test_check_counts.py` (FR-020).
-- [ ] T037 [US5] Frontend: the result line under "Check for updates" ("12 emails: 3 updated jobs, 1 waits for you, 8 not about your applications"), with the waiting count linking to the waiting list, and the same counts in the search history summary of a mail check. Tests: `features/explore/PipelinePage.test.tsx` and the search history summary test (US5-AS1).
+- [X] T036 [US5] Count the outcomes. `check.py` `_finish` and `MailChecksRepo.finish` store `dropped`, `updates_applied` and `updates_waiting`, and the search history summary for a mail check returns them. Tests: `tests/workflow/mail/test_check_counts.py` (FR-020).
+- [X] T037 [US5] Frontend: the result line under "Check for updates" ("12 emails: 3 updated jobs, 1 waits for you, 8 not about your applications"), with the waiting count linking to the waiting list, and the same counts in the search history summary of a mail check. Tests: `features/explore/PipelinePage.test.tsx` and the search history summary test (US5-AS1).
 
 **Checkpoint**: rebuild; Ravi reviews the summary (US5).
 

@@ -66,7 +66,7 @@ describe('CheckForUpdates (007 US6)', () => {
   it('says what the last check did in plain words', async () => {
     renderIt({ latest: DONE })
     expect((await screen.findByRole('status')).textContent).toMatch(
-      /4 emails read, 3 jobs updated, 1 waiting for you/,
+      /4 emails: 3 updated jobs, 1 waits for you, 1 not about your applications/,
     )
   })
 

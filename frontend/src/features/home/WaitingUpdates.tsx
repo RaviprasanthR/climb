@@ -125,7 +125,7 @@ export function WaitingUpdates() {
   const items = (list.data?.items ?? []).filter((r) => r.change === 'waiting')
   if (waiting === 0 || items.length === 0) return null
   return (
-    <section aria-label="Emails waiting for you" className="rounded-lg bg-surface px-4 py-3 text-sm">
+    <section id="waiting-updates" aria-label="Emails waiting for you" className="rounded-lg bg-surface px-4 py-3 text-sm">
       <h2 className="font-semibold">
         {items.length === 1 ? '1 email is waiting for you' : `${items.length} emails are waiting for you`}
       </h2>
