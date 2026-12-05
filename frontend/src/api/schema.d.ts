@@ -3541,6 +3541,11 @@ export interface components {
              * @default []
              */
             already_in_pipeline: components["schemas"]["MailPipelineOut"][];
+            /**
+             * Dropped
+             * @default 0
+             */
+            dropped: number;
             /** Emails Listed */
             emails_listed: number;
             /** Emails Read */
@@ -3553,10 +3558,25 @@ export interface components {
             ended: string | null;
             /** More Remaining */
             more_remaining: boolean;
+            /**
+             * Scope
+             * @default all
+             */
+            scope: string;
             /** Trigger */
             trigger: string;
             /** Unreadable */
             unreadable: components["schemas"]["MailUnreadableOut"][];
+            /**
+             * Updates Applied
+             * @default 0
+             */
+            updates_applied: number;
+            /**
+             * Updates Waiting
+             * @default 0
+             */
+            updates_waiting: number;
             /**
              * Window Start
              * Format: date-time

@@ -3889,6 +3889,11 @@
             "title": "Already In Pipeline",
             "type": "array"
           },
+          "dropped": {
+            "default": 0,
+            "title": "Dropped",
+            "type": "integer"
+          },
           "emails_listed": {
             "title": "Emails Listed",
             "type": "integer"
@@ -3920,6 +3925,11 @@
             "title": "More Remaining",
             "type": "boolean"
           },
+          "scope": {
+            "default": "all",
+            "title": "Scope",
+            "type": "string"
+          },
           "trigger": {
             "title": "Trigger",
             "type": "string"
@@ -3930,6 +3940,16 @@
             },
             "title": "Unreadable",
             "type": "array"
+          },
+          "updates_applied": {
+            "default": 0,
+            "title": "Updates Applied",
+            "type": "integer"
+          },
+          "updates_waiting": {
+            "default": 0,
+            "title": "Updates Waiting",
+            "type": "integer"
           },
           "window_start": {
             "format": "date-time",

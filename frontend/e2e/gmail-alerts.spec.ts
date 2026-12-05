@@ -121,8 +121,8 @@ test('SC001_gmail_alerts_journey', async ({ page, request }) => {
   await expect(page.getByText('Mail check finished.')).toBeVisible({ timeout: 120_000 })
   await expect.poll(async () => (await pipeline()).length).toBe(3)
   await page.goto('/')
-  await page.getByRole('button', { name: '3 applications added from email' }).click()
-  await expect(page.getByText('Software Engineer at Acme: Added to In pipeline')).toBeVisible()
+  await page.getByRole('button', { name: '3 updates from email' }).click()
+  await expect(page.getByText('Acme, Software Engineer: added to In pipeline')).toBeVisible()
   await page.getByRole('button', { name: 'Undo' }).first().click()
   await expect.poll(async () => (await pipeline()).length).toBe(2)
 

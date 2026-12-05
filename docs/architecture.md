@@ -434,6 +434,16 @@ Later screens, each added by its feature: Search rules · Companies · Jobs (mat
   same address is forgotten, never revoked (revoking could end the job-search grant).
 - **Tokens** never leave `mail/` (`tests/security/connections/test_no_tokens_leak.py`).
 
+## 10d. Application updates from email (feature 007)
+
+- **Reading** (`mail/domain/updates/`, pure): `quoted` cuts quoted and forwarded text, `gate` judges job, alert or not a job, `events` finds the event by an ordered phrase table, `parts` and `when` read the company, role, round and time, `key` makes one key per email (Message-ID hash, else sender, date and subject), `shape` makes the subject shape corrections are found by. `read_update` runs them in order; what the rules cannot place goes to the quarantined prompt `read_application_email` v2 (`mail/workflow/ai_read.py`), whose answer is checked against the email. Nothing keeps a body: a job email keeps a cleaned subject, a dropped one only its id.
+- **Applying** (`search/application/updates.py`): `apply_update` finds the job (link or platform id, then company with a similar title, a placeholder-titled job matching any role), then `apply_to_job` applies the event under the rank rules (`RANK`; a lower step is `recorded`; a job with an outcome waits as `closed_job`). `jobs.outcome` and `outcome_on` hold rejected, offer or closed. Each change keeps `before` and `after` on the `application_readings` row, which `undo_update` uses and refuses (`changed_since`) when the job moved on. `resolve_update` applies the person's choice for a waiting email. `mail_wiring.py` is where the mail tables and the search tables meet (`MailUpdatesStore.recorded_rank`).
+- **Once per email**: `message_key` is unique on readings; `_already_applied` also matches the provider id.
+- **Check scopes** (`mail_checks.scope`: all, alerts, updates): `updates` is a `mail_updates` search run with no rule set, under the workflow `mail_updates` (the check workflow registered twice), with its own active-run lock, so it runs beside a search. An email of the other kind in a single-scope check gets no already-read record. The schedule and the check after a search use `all`.
+- **Corrections** (`mail_corrections`, unique on sender and subject shape): looked up before the gate; `not_job` drops, an event replaces the reader's (`read_by='correction'`). `POST /mail/applications/{id}/correct` undoes, applies the corrected event as a new reading and saves the correction.
+- **Counts**: a check keeps `dropped`, `updates_applied` and `updates_waiting`, shown under Check for updates and on the check's summary.
+- Success criteria and the tests that hold them: `specs/007-application-updates/success-criteria-map.md`.
+
 ## 11. Testing strategy (constitution V)
 
 | Level | What | Tools |

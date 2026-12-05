@@ -234,8 +234,8 @@ description: "Task list for 007-application-updates"
 
 ## Phase 9: Polish & cross-cutting
 
-- [ ] T038 Write the Playwright journey `frontend/e2e/application-updates.spec.ts`. Corpus emails go in the fake Gmail folder through `frontend/e2e/prepare.mjs`. The journey runs: "Check for updates", then a rejection applied, then Undo, then a waiting email linked to a job, then "Not a job email", then the Explore button reading alerts only. Run it on `hiretitan-e2e` only.
-- [ ] T039 [P] Write the docs: `docs/user-guide/application-updates.md` (what is read, what changes, Undo, corrections, the two buttons), a section in `docs/architecture.md`, `specs/007-application-updates/success-criteria-map.md`, and the `docs/CONTEXT.md` entry.
+- [X] T038 Write the Playwright journey `frontend/e2e/application-updates.spec.ts`. Corpus emails go in the fake Gmail folder through `frontend/e2e/prepare.mjs`. The journey runs: "Check for updates", then a rejection applied, then Undo, then a waiting email linked to a job, then "Not a job email", then the Explore button reading alerts only. Run it on `hiretitan-e2e` only.
+- [X] T039 [P] Write the docs: `docs/user-guide/application-updates.md` (what is read, what changes, Undo, corrections, the two buttons), a section in `docs/architecture.md`, `specs/007-application-updates/success-criteria-map.md`, and the `docs/CONTEXT.md` entry.
 - [ ] T040 Ravi runs the evals on his key, `application_updates --models fast` and `mikasa --models fast`, and commits the reports. The `application_updates` gates must pass on `fast` before merge (SC-001 with AI).
 - [ ] T041 Final review and gates: reviewer agents (Python/FastAPI, security, database, React) over the branch; the full backend suite with the coverage gate (`scripts/check_coverage.py`); all Playwright journeys twice; rebuild the stack; open the PR when Ravi says.
 
