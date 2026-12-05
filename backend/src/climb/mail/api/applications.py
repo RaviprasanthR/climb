@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Query, Response
@@ -14,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from climb.mail.application.ports import (
     AlreadyResolvedError,
     ApplicationsPort,
+    CannotCorrectError,
     CannotCreateError,
     NotACandidateError,
     ReadingChangedSinceError,
@@ -111,6 +113,28 @@ class Resolve(BaseModel):
     add_as_new: bool = False
 
 
+class Correct(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    answer: Literal[
+        "not_job",
+        "applied",
+        "under_review",
+        "assessment",
+        "interview",
+        "round_cleared",
+        "rejected",
+        "offer",
+        "closed",
+    ]
+
+
+class CorrectedOut(BaseModel):
+    new_reading_id: UUID | None
+    change: str | None
+    undone: bool
+
+
 class Resolved(BaseModel):
     job_id: UUID
 
@@ -125,6 +149,10 @@ def _problem(error: Exception) -> ProblemError:
             422,
             "Only an application or a rejection can be added as a new job.",
             reason="cannot_create",
+        )
+    if isinstance(error, CannotCorrectError):
+        return ProblemError(
+            422, "This email has no subject to remember a correction by.", reason="cannot_correct"
         )
     if isinstance(error, ReadingNotFoundError):
         return ProblemError(404, "That application is not on the list.", reason="not_found")
@@ -173,6 +201,16 @@ def create_applications_router(deps: ApplicationsApiDeps) -> APIRouter:
         except (ReadingNotFoundError, UndoExpiredError, ReadingChangedSinceError) as error:
             raise _problem(error) from error
         return UndoOut(job_id=job_id)
+
+    @router.post("/{reading_id}/correct")
+    async def correct(reading_id: UUID, body: Correct) -> CorrectedOut:
+        try:
+            done = await deps.applications.correct(reading_id, body.answer, deps.clock.now())
+        except (ReadingNotFoundError, ReadingChangedSinceError, CannotCorrectError) as error:
+            raise _problem(error) from error
+        return CorrectedOut(
+            new_reading_id=done.new_reading_id, change=done.change, undone=done.undone
+        )
 
     @router.post("/{reading_id}/resolve")
     async def resolve(reading_id: UUID, body: Resolve) -> Resolved:

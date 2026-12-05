@@ -24,7 +24,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime
 from functools import partial
 from pathlib import Path
-from typing import Any, Final, TypedDict
+from typing import Any, Final, TypedDict, cast
 from uuid import UUID
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -49,13 +49,18 @@ from climb.mail.domain.confirmations.email import confirmation_in
 from climb.mail.domain.mime import Flat, UnreadableMessageError, flatten_message
 from climb.mail.domain.readers import READERS, read_alert
 from climb.mail.domain.senders import build_query, domains_of, site_for_address
+from climb.mail.domain.updates.events import Event
 from climb.mail.domain.updates.key import message_key
+from climb.mail.domain.updates.parts import read_parts
 from climb.mail.domain.updates.query import build_updates_query
-from climb.mail.domain.updates.read import ReadUpdate, read_update
+from climb.mail.domain.updates.read import ReadUpdate, opening_of, read_update
+from climb.mail.domain.updates.shape import subject_shape
 from climb.mail.domain.updates.subject import clean_subject
+from climb.mail.domain.updates.when import read_when
 from climb.mail.infra.repos import (
     ConnectionRepo,
     MailChecksRepo,
+    MailCorrectionsRepo,
     ReadMessagesRepo,
     SendersRepo,
 )
@@ -126,6 +131,7 @@ class _Totals:
     dropped: int = 0  # 007: emails the updates path found not to be about a job, kept as an id only
     seen: set[str] = field(default_factory=set)  # ids already looked at in this check
     accounts: list[dict[str, Any]] = field(default_factory=list)  # {role, ended} per account read
+    corrections: dict[tuple[str, str], str] = field(default_factory=dict)  # 007 R10
 
 
 @dataclass(frozen=True)
@@ -477,6 +483,35 @@ def _update_email(
     )
 
 
+_TIMED: Final = frozenset({"interview", "round_cleared"})
+
+
+def _read_remembered(
+    totals: _Totals, raw: RawMessage, subject: str, lines: list[str], site: str | None, flat: Flat
+) -> ReadUpdate:
+    """Read by wording, unless the person corrected this sender's subject shape before (007 R10):
+    ``not_job`` drops it, an event replaces the reader's. The shape is kept on every reading."""
+    parts = read_parts(raw.sender, subject, opening_of(lines))
+    shape = subject_shape(subject, parts.company, parts.role)
+    answer = totals.corrections.get((raw.sender, shape))
+    if answer == "not_job":
+        return ReadUpdate("not_job", subject_shape=shape)
+    if answer is not None:
+        when = read_when(subject, opening_of(lines), raw.received_at) if answer in _TIMED else None
+        return ReadUpdate(
+            "update",
+            cast(Event, answer),
+            parts.company,
+            parts.role,
+            parts.round_number,
+            when,
+            shape,
+            "correction",
+        )
+    update = read_update(raw.sender, subject, lines, raw.received_at, site=site, links=flat.links)
+    return replace(update, subject_shape=shape)
+
+
 async def _read_update(
     deps: CheckDeps,
     totals: _Totals,
@@ -495,9 +530,7 @@ async def _read_update(
     flat = await asyncio.to_thread(flatten_message, raw.raw)
     lines = [line.text for line in flat.lines]
     subject = flat.subject or ""
-    update = await asyncio.to_thread(
-        read_update, raw.sender, subject, lines, raw.received_at, site=site, links=flat.links
-    )
+    update = await asyncio.to_thread(_read_remembered, totals, raw, subject, lines, site, flat)
     if update.kind == "unsure" and ask_ai:
         update = await _ask_update_ai(deps, totals, subject, lines, raw.received_at, update)
     if update.kind == "not_job" and update.read_by == "rules":
@@ -627,6 +660,7 @@ async def run_check(deps: CheckDeps, state: CheckState) -> CheckState:
             totals.connection_senders = frozenset(
                 s.address for s in senders if s.purpose == "connection_update"
             )
+            totals.corrections = await MailCorrectionsRepo(session).answers()
             links = ConnectionRepo(session)
             job_row, linkedin_row = await links.get(), await links.get("linkedin")
             await links.mark_check_started(now)

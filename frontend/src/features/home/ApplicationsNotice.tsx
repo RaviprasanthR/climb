@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { ApiError, apiFetch } from '@/api/client'
 import { Button } from '@/components/ui/button'
+import { CorrectReading } from './CorrectReading'
 import { canUndoReading, type Reading, readingName, readingWhat } from './updateLine'
 
 const URL = '/mail/applications'
@@ -100,6 +101,7 @@ export function ApplicationsNotice() {
                   Undo
                 </Button>
               )}
+              {!['left_for_person', 'dismissed'].includes(r.change) && <CorrectReading reading={r} />}
               {r.change === 'left_for_person' && (
                 <span className="flex flex-wrap gap-1">
                   {r.candidates.map((c) => (

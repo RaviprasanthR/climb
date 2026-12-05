@@ -55,3 +55,16 @@ export function canUndoReading(r: Reading, now: Date = new Date()): boolean {
     new Date(r.undo_until) > now
   )
 }
+
+/** The person's answers when an email was read wrong, in plain words (007 US4). */
+export const ANSWER_WORDS: Record<string, string> = {
+  not_job: 'Not a job email',
+  applied: 'It was an application',
+  under_review: 'It was under review',
+  assessment: 'It was an assessment',
+  interview: 'It was an interview',
+  round_cleared: 'It was a cleared round',
+  rejected: 'It was a rejection',
+  offer: 'It was an offer',
+  closed: 'It was closed',
+}

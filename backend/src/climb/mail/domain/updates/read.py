@@ -40,7 +40,7 @@ class ReadUpdate:
     round_number: int | None = None
     interview_at: datetime | None = None
     subject_shape: str | None = None
-    read_by: Literal["fixed", "rules", "ai"] = "rules"
+    read_by: Literal["fixed", "rules", "correction", "ai"] = "rules"
 
 
 def opening_of(lines: Sequence[str]) -> list[str]:

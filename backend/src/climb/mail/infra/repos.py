@@ -18,6 +18,7 @@ from climb.mail.infra.models import (
     ApplicationReadingRow,
     MailCheckRow,
     MailConnectionRow,
+    MailCorrectionRow,
     MailReadMessageRow,
     MailSenderRow,
 )
@@ -406,3 +407,52 @@ class ApplicationReadingsRepo:
             .where(ApplicationReadingRow.seen_at.is_(None))
             .values(seen_at=now)
         )
+
+
+class MailCorrectionsRepo:
+    """Corrections the person made, remembered by sender and subject shape (007 R10). Nothing
+    here commits."""
+
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def answers(self) -> dict[tuple[str, str], str]:
+        """Every correction, by ``(sender, subject_shape)``, for one check."""
+        rows = await self._session.execute(
+            select(
+                MailCorrectionRow.sender, MailCorrectionRow.subject_shape, MailCorrectionRow.answer
+            )
+        )
+        return {(sender, shape): answer for sender, shape, answer in rows}
+
+    async def list_all(self) -> list[MailCorrectionRow]:
+        rows = await self._session.scalars(
+            select(MailCorrectionRow).order_by(MailCorrectionRow.created_at.desc())
+        )
+        return list(rows)
+
+    async def save(
+        self, sender: str, subject_shape: str, answer: str, from_reading_id: UUID | None
+    ) -> MailCorrectionRow:
+        """A new correction for the same sender and shape replaces the old one."""
+        existing = await self._session.scalar(
+            select(MailCorrectionRow).where(
+                MailCorrectionRow.sender == sender,
+                MailCorrectionRow.subject_shape == subject_shape,
+            )
+        )
+        if existing is None:
+            existing = MailCorrectionRow(sender=sender, subject_shape=subject_shape, answer=answer)
+            self._session.add(existing)
+        existing.answer = answer
+        existing.from_reading_id = from_reading_id
+        await self._session.flush()
+        return existing
+
+    async def remove(self, correction_id: UUID) -> bool:
+        gone = await self._session.scalar(
+            delete(MailCorrectionRow)
+            .where(MailCorrectionRow.id == correction_id)
+            .returning(MailCorrectionRow.id)
+        )
+        return gone is not None

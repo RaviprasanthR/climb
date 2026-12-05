@@ -1374,6 +1374,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/applications/{reading_id}/correct": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Correct */
+        post: operations["correct_api_v1_mail_applications__reading_id__correct_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mail/applications/{reading_id}/dismiss": {
         parameters: {
             query?: never;
@@ -1472,6 +1489,40 @@ export interface paths {
         post?: never;
         /** Disconnect */
         delete: operations["disconnect_api_v1_mail_connection_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Corrections */
+        get: operations["list_corrections_api_v1_mail_corrections_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/corrections/{correction_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Correction */
+        delete: operations["remove_correction_api_v1_mail_corrections__correction_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2742,6 +2793,42 @@ export interface components {
             last_used_at: string;
             /** Title */
             title: string | null;
+        };
+        /** Correct */
+        Correct: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "not_job" | "applied" | "under_review" | "assessment" | "interview" | "round_cleared" | "rejected" | "offer" | "closed";
+        };
+        /** CorrectedOut */
+        CorrectedOut: {
+            /** Change */
+            change: string | null;
+            /** New Reading Id */
+            new_reading_id: string | null;
+            /** Undone */
+            undone: boolean;
+        };
+        /** CorrectionOut */
+        CorrectionOut: {
+            /** Answer */
+            answer: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Sender */
+            sender: string;
+            /** Subject Shape */
+            subject_shape: string;
         };
         /** CreatedOut */
         CreatedOut: {
@@ -8104,6 +8191,41 @@ export interface operations {
             };
         };
     };
+    correct_api_v1_mail_applications__reading_id__correct_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reading_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Correct"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     dismiss_api_v1_mail_applications__reading_id__dismiss_post: {
         parameters: {
             query?: never;
@@ -8304,6 +8426,55 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DisconnectModel"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_corrections_api_v1_mail_corrections_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectionOut"][];
+                };
+            };
+        };
+    };
+    remove_correction_api_v1_mail_corrections__correction_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                correction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

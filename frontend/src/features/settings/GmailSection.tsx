@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { formatDate, useStartMailCheck } from '../explore/api'
 import { type GmailStep, type StepId, type StepState, gmailSteps } from './gmailSteps'
 import { ConnectButton, CONNECTION_KEY, Disconnect, GMAIL_GUIDE, messageOf } from './gmailActions'
+import { Corrections } from './Corrections'
 import { MailAccounts } from './MailAccounts'
 import { MailSenders } from './MailSenders'
 
@@ -510,6 +511,7 @@ export function GmailSection() {
       {data?.accounts && (data.credentials_set || data.credentials_from_environment) && (
         <MailAccounts accounts={data.accounts} />
       )}
+      <Corrections />
     </section>
   )
 }

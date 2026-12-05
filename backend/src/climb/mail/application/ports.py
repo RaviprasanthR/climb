@@ -282,6 +282,10 @@ class UndoExpiredError(Exception):
     """The 7 days to undo a change a mail check made are over (004 FR-016)."""
 
 
+class CannotCorrectError(Exception):
+    """The reading has no subject, so there is nothing to remember a correction by (007 R10)."""
+
+
 class ReadingChangedSinceError(Exception):
     """The job changed after the confirmation was read; Undo would lose the person's change.
     ``field`` (007) says what changed: ``outcome``, ``round`` or ``state``."""
@@ -321,6 +325,16 @@ class AcceptanceSink(Protocol):
     ) -> str: ...
 
 
+@dataclass(frozen=True)
+class Corrected:
+    """What a correction did: the reading it made (none for "not a job email"), what that reading
+    changed, and whether the wrong change was undone (not after 7 days)."""
+
+    new_reading_id: UUID | None
+    change: str | None
+    undone: bool
+
+
 class ApplicationsPort(Protocol):
     """Undo or resolve what a confirmation did to a job (004 T012, T018). The search module does
     the job side; this is how the mail module reaches it. Each call commits."""
@@ -331,4 +345,9 @@ class ApplicationsPort(Protocol):
 
     async def dismiss(self, reading_id: UUID, now: datetime) -> None:
         """Put away an email that waits; nothing changes (FR-015)."""
+        ...
+
+    async def correct(self, reading_id: UUID, answer: str, now: datetime) -> Corrected:
+        """Undo the reading's change, apply the corrected event (``not_job`` applies none) and
+        remember the correction for its sender and subject shape (007 R10)."""
         ...

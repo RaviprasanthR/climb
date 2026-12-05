@@ -1676,6 +1676,104 @@
         "title": "ConversationOut",
         "type": "object"
       },
+      "Correct": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "enum": [
+              "not_job",
+              "applied",
+              "under_review",
+              "assessment",
+              "interview",
+              "round_cleared",
+              "rejected",
+              "offer",
+              "closed"
+            ],
+            "title": "Answer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "Correct",
+        "type": "object"
+      },
+      "CorrectedOut": {
+        "properties": {
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "new_reading_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Reading Id"
+          },
+          "undone": {
+            "title": "Undone",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "new_reading_id",
+          "change",
+          "undone"
+        ],
+        "title": "CorrectedOut",
+        "type": "object"
+      },
+      "CorrectionOut": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "sender": {
+            "title": "Sender",
+            "type": "string"
+          },
+          "subject_shape": {
+            "title": "Subject Shape",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sender",
+          "subject_shape",
+          "answer",
+          "created_at"
+        ],
+        "title": "CorrectionOut",
+        "type": "object"
+      },
       "CreatedOut": {
         "properties": {
           "id": {
@@ -13135,6 +13233,59 @@
         ]
       }
     },
+    "/api/v1/mail/applications/{reading_id}/correct": {
+      "post": {
+        "operationId": "correct_api_v1_mail_applications__reading_id__correct_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reading_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Reading Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Correct"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CorrectedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Correct",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
     "/api/v1/mail/applications/{reading_id}/dismiss": {
       "post": {
         "operationId": "dismiss_api_v1_mail_applications__reading_id__dismiss_post",
@@ -13427,6 +13578,67 @@
           }
         },
         "summary": "Get Connection",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/corrections": {
+      "get": {
+        "operationId": "list_corrections_api_v1_mail_corrections_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CorrectionOut"
+                  },
+                  "title": "Response List Corrections Api V1 Mail Corrections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Corrections",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/corrections/{correction_id}": {
+      "delete": {
+        "operationId": "remove_correction_api_v1_mail_corrections__correction_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "correction_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Correction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Correction",
         "tags": [
           "mail"
         ]

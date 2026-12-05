@@ -20,9 +20,11 @@ from climb.mail.application.consents import PendingConsents
 from climb.mail.application.ports import (
     AcceptanceSink,
     AlreadyResolvedError,
+    CannotCorrectError,
     CannotCreateError,
     CheckAbandonedError,
     CheckNotReadyError,
+    Corrected,
     GoogleAuth,
     MailboxProfile,
     MailReader,
@@ -38,6 +40,7 @@ from climb.mail.application.ports import (
 from climb.mail.domain.confirmations.readers import VIA_OF_PLATFORM
 from climb.mail.domain.links import clean_link
 from climb.mail.domain.senders import window_start
+from climb.mail.domain.updates.shape import subject_shape
 from climb.mail.infra.fake_gmail import FakeGmail
 from climb.mail.infra.fake_google import FakeGoogle
 from climb.mail.infra.gmail_client import GmailClient, GmailProfile
@@ -46,6 +49,7 @@ from climb.mail.infra.models import ApplicationReadingRow, MailReadMessageRow
 from climb.mail.infra.repos import (
     ConnectionRepo,
     MailChecksRepo,
+    MailCorrectionsRepo,
     ReadMessagesRepo,
     SendersRepo,
 )
@@ -542,6 +546,7 @@ async def record_update(
         round_number=update.round_number,
         interview_at=update.interview_at,
         subject=email.subject or None,
+        subject_shape=update.subject_shape,
         account=email.account,
         change="waiting",
         reason=email.reason or "not_sure",
@@ -693,6 +698,79 @@ class SqlApplications:
                 raise AlreadyResolvedError(str(reading_id))
             row.change = "dismissed"
             await session.commit()
+
+    async def correct(self, reading_id: UUID, answer: str, now: datetime) -> Corrected:
+        async with self._sessions() as session:
+            row = await session.get(ApplicationReadingRow, reading_id)
+            if row is None:
+                raise ReadingNotFoundError(str(reading_id))
+            shape = row.subject_shape or subject_shape(row.subject or "", row.company, row.title)
+            if not shape:
+                raise CannotCorrectError(str(reading_id))
+            change, sender = row.change, row.sender
+            was_undone, in_time = row.undone_at is not None, now <= row.undo_until
+        waits = change in ("waiting", "left_for_person")
+        undone = False
+        if not waits and not was_undone and in_time:
+            await self.undo(reading_id, now)  # refuses with changed_since: nothing is saved
+            undone = True
+        async with self._sessions() as session:
+            row = await session.get_one(ApplicationReadingRow, reading_id, with_for_update=True)
+            await MailCorrectionsRepo(session).save(sender, shape, answer, reading_id)
+            if waits:
+                row.change = "dismissed"
+            new_id, new_change = None, None
+            if answer != "not_job" and (waits or undone or was_undone) and in_time:
+                new = await _apply_correction(session, row, answer, now)
+                new_id, new_change = new.id, new.change
+            await session.commit()
+        return Corrected(new_id, new_change, undone)
+
+
+async def _apply_correction(
+    session: AsyncSession, old: ApplicationReadingRow, answer: str, now: datetime
+) -> ApplicationReadingRow:
+    """The corrected event as a reading of its own, applied to its job like any other email."""
+    timed = answer in ("interview", "round_cleared")
+    new = ApplicationReadingRow(
+        mail_check_id=old.mail_check_id,
+        provider_message_id=f"corrected-{old.id}"[:64],
+        sender=old.sender,
+        received_at=old.received_at,
+        platform=old.platform,
+        read_by="correction",
+        kind="update",
+        event=answer,
+        company=old.company,
+        title=old.title,
+        round_number=old.round_number if timed else None,
+        interview_at=old.interview_at if timed else None,
+        subject=old.subject,
+        subject_shape=old.subject_shape,
+        account=old.account,
+        change="waiting",
+        reason="not_sure",
+        undo_until=now + timedelta(days=UNDO_DAYS),
+    )
+    session.add(new)
+    await session.flush()
+    outcome = await apply_update(
+        MailUpdatesStore(session),
+        JobUpdate(
+            event=answer,  # type: ignore[arg-type]
+            company=new.company,
+            role=new.title,
+            sent_on=new.received_at.date(),
+            round_number=new.round_number,
+            interview_at=new.interview_at,
+            applied_via=VIA_OF_PLATFORM.get(new.platform, "other_site"),
+        ),
+        now,
+        reading_id=new.id,
+    )
+    _settle(new, outcome)
+    await session.flush()
+    return new
 
 
 CHECK_NOT_QUEUED = "The mail check could not be started. Please try again."

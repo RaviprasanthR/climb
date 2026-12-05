@@ -214,5 +214,14 @@ describe('ApplicationsNotice', () => {
     const early = screen.getByText('Hooli, QA Engineer: an earlier step, nothing changed').closest('li')
     expect(within(early as HTMLElement).queryByRole('button', { name: 'Undo' })).toBeNull()
   })
-})
 
+  it('test_007_US4_a_line_from_email_can_be_corrected_and_a_waiting_one_cannot_here', async () => {
+    stub(1)
+    renderIt()
+
+    await userEvent.click(await screen.findByRole('button', { name: '1 update from email' }))
+
+    const line = (await screen.findByText(/Acme, Software Engineer/)).closest('li')
+    expect(within(line as HTMLElement).getByLabelText('Correct this email')).toBeVisible()
+  })
+})

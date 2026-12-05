@@ -18,6 +18,7 @@ from climb.mail.api.applications import (
     create_applications_router,
     create_job_updates_router,
 )
+from climb.mail.api.corrections import CorrectionsApiDeps, create_corrections_router
 from climb.mail.application.ports import ReadEmail
 from climb.mail.domain.confirmations.readers import ConfirmationJob
 from climb.mail.domain.updates.read import ReadUpdate
@@ -51,6 +52,7 @@ async def env(sessions: async_sessionmaker[AsyncSession], tmp_path: Path) -> Asy
             create_job_updates_router(
                 ApplicationsApiDeps(sessions, SqlApplications(sessions), clock)
             ),
+            create_corrections_router(CorrectionsApiDeps(sessions)),
         ],
     )
     async with httpx.AsyncClient(
