@@ -57,7 +57,8 @@ class WatchedGmail(FakeGmail):
 
     def __init__(self, folder: Path) -> None:
         super().__init__(folder)
-        self.queries: list[str] = []
+        self.queries: list[str] = []  # the alert searches
+        self.update_queries: list[str] = []  # 007: the application-updates searches
         self.fetched: list[str] = []
         self.fail_on: dict[int, Exception] = {}
         self.pages: list[MessagePage] | None = None  # scripted list answers, taken in order
@@ -66,7 +67,7 @@ class WatchedGmail(FakeGmail):
     async def list_ids(
         self, query: str, *, page_token: str | None = None, max_results: int = 100
     ) -> MessagePage:
-        self.queries.append(query)
+        (self.update_queries if query.startswith("{") else self.queries).append(query)
         if self.pages is not None:
             return self.pages.pop(0) if self.pages else MessagePage([], None)
         return await super().list_ids(query, page_token=page_token, max_results=max_results)

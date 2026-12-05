@@ -40,6 +40,7 @@ from climb.mail.application.ports import (
     MailMessageNotFoundError,
     MailReader,
     MailUnavailableError,
+    RawMessage,
     ReadEmail,
 )
 from climb.mail.domain.acceptances import acceptance_in
@@ -48,6 +49,9 @@ from climb.mail.domain.confirmations.email import confirmation_in
 from climb.mail.domain.mime import Flat, UnreadableMessageError, flatten_message
 from climb.mail.domain.readers import READERS, read_alert
 from climb.mail.domain.senders import build_query, domains_of, site_for_address
+from climb.mail.domain.updates.query import build_updates_query
+from climb.mail.domain.updates.read import ReadUpdate, read_update
+from climb.mail.domain.updates.subject import clean_subject
 from climb.mail.infra.repos import (
     ConnectionRepo,
     MailChecksRepo,
@@ -59,6 +63,7 @@ from climb.mail.workflow.ai_read import (
     MailAiDeps,
     MailAiUnavailableError,
     read_confirmation_with_ai,
+    read_update_with_ai,
     read_with_ai,
 )
 from climb.platform.clock import ClockPort
@@ -117,6 +122,8 @@ class _Totals:
     confirmation_senders: frozenset[str] = frozenset()  # addresses of confirmation senders (004)
     connection_senders: frozenset[str] = frozenset()  # addresses that send acceptances (005)
     acceptances: int = 0  # acceptance emails taken so far in this check
+    dropped: int = 0  # 007: emails the updates path found not to be about a job, kept as an id only
+    seen: set[str] = field(default_factory=set)  # ids already looked at in this check
     accounts: list[dict[str, Any]] = field(default_factory=list)  # {role, ended} per account read
 
 
@@ -333,6 +340,7 @@ async def _flush(deps: CheckDeps, state: _Totals, search_run_id: UUID, check_id:
             unreadable=state.unreadable,
             more_remaining=state.more_remaining,
             acceptances=state.acceptances,
+            dropped=state.dropped,
         )
         await session.commit()
     await _publish(
@@ -362,30 +370,37 @@ async def _list_ids(reader: MailReader, query: str, totals: _Totals) -> list[str
     return ids[:MESSAGES_MAX]
 
 
-async def _read_one(
-    deps: CheckDeps,
-    reader: MailReader,
-    totals: _Totals,
-    message_id: str,
-    site_of: dict[str, str],
-    now: Any,
-) -> None:
-    """Fetch and read one email. Only Gmail refusing or not answering stops the check; anything
-    that goes wrong with this one email only makes it "could not be read"."""
+async def _fetch(
+    reader: MailReader, totals: _Totals, message_id: str, now: Any
+) -> RawMessage | None:
+    """Fetch one email. Only Gmail refusing or not answering stops the check; anything that goes
+    wrong with this one email only makes it "could not be read" (``None``)."""
     try:
-        raw = await reader.get_raw(message_id)
+        return await reader.get_raw(message_id)
     except MailMessageNotFoundError:
         totals.unreadable += 1  # deleted since it was listed
-        return
     except (MailAccessEndedError, MailUnavailableError):
         raise
     except UnreadableMessageError:
         totals.unreadable += 1
         totals.emails.append(ReadEmail(message_id, NO_SENDER, now, "unreadable", None, [], []))
-        return
     except Exception as error:
         _log.warning("One email could not be fetched (%s).", _where(error))
         totals.unreadable += 1
+    return None
+
+
+async def _read_one(
+    deps: CheckDeps,
+    account: _Account,
+    totals: _Totals,
+    message_id: str,
+    now: Any,
+) -> None:
+    """Fetch and read one email of a listed sender or a site's own domain."""
+    site_of = account.site_of
+    raw = await _fetch(account.reader, totals, message_id, now)
+    if raw is None:
         return
     listed = raw.sender in site_of
     site = site_of[raw.sender] if listed else site_for_address(raw.sender, totals.sites)
@@ -413,16 +428,150 @@ async def _read_one(
             email = await _ask_confirmation_ai(deps, totals, email, raw.raw, flat, site)
         elif flat is not None:
             email = await _ask_ai(deps, totals, email, flat, site)
+        if email.outcome != "read" and not email.connection:
+            email = await _or_update(deps, totals, account, raw, site, email)
     except Exception as error:
         _log.warning("One email could not be read (%s).", _where(error))
         email = ReadEmail(
             message_id, raw.sender or NO_SENDER, raw.received_at, "unreadable", None, [], []
         )
+    _take(totals, email)
+
+
+def _take(totals: _Totals, email: ReadEmail) -> None:
     totals.emails.append(email)
+    totals.dropped += email.reader == "dropped"
     if email.outcome in ("read", "no_jobs"):
         totals.read += 1
     else:
         totals.unreadable += 1
+
+
+def _update_email(
+    raw: RawMessage,
+    update: ReadUpdate,
+    flat: Flat,
+    account: _Account,
+    site: str | None,
+    reason: str | None = None,
+) -> ReadEmail:
+    """A job email: what it says, with its cleaned subject. One that is not sure (or that the AI
+    called not a job email) waits for the person, with the reason (FR-007, constitution I)."""
+    waiting = update.kind != "update"
+    return ReadEmail(
+        raw.id,
+        raw.sender,
+        raw.received_at,
+        "read",
+        "update:waiting" if waiting else f"update:{update.read_by}",
+        [],
+        _signals(flat),
+        update=update,
+        subject=clean_subject(flat.subject or ""),
+        reason=(reason or "not_sure") if waiting else None,
+        site=site,
+        account=account.role,
+    )
+
+
+async def _read_update(
+    deps: CheckDeps,
+    totals: _Totals,
+    account: _Account,
+    raw: RawMessage,
+    site: str | None,
+    ask_ai: bool = True,
+) -> ReadEmail:
+    """One email found by the updates search, read by its wording (007 FR-001..FR-003, FR-007).
+
+    Not about a job: dropped, the id is all that is kept. A job alert goes the alert way. An
+    application email becomes a reading for the tracker. What the rules cannot place goes to the
+    AI, if there is one; without it, or when it is not sure, the email waits for the person."""
+    if not raw.sender:  # no trustworthy sender: never read, by rules or AI
+        return ReadEmail(raw.id, NO_SENDER, raw.received_at, "unreadable", None, [], [])
+    flat = await asyncio.to_thread(flatten_message, raw.raw)
+    lines = [line.text for line in flat.lines]
+    subject = flat.subject or ""
+    update = await asyncio.to_thread(
+        read_update, raw.sender, subject, lines, raw.received_at, site=site, links=flat.links
+    )
+    if update.kind == "unsure" and ask_ai:
+        update = await _ask_update_ai(deps, totals, subject, lines, raw.received_at, update)
+    if update.kind == "not_job" and update.read_by == "rules":
+        return ReadEmail(raw.id, raw.sender, raw.received_at, "no_jobs", "dropped", [], [])
+    if update.kind == "alert":
+        if not ask_ai:  # the alert path has already had its turn at this email
+            return ReadEmail(raw.id, raw.sender, raw.received_at, "no_jobs", None, [], [])
+        email, alert_flat = await asyncio.to_thread(
+            read_email_flat, raw.id, raw.sender, raw.received_at, raw.raw, site or "other"
+        )
+        if alert_flat is not None:
+            email = await _ask_ai(deps, totals, email, alert_flat, site or "other")
+        return email
+    reason = "ai_not_job" if update.kind == "not_job" else None
+    return _update_email(raw, update, flat, account, site, reason)
+
+
+async def _ask_update_ai(
+    deps: CheckDeps,
+    totals: _Totals,
+    subject: str,
+    lines: list[str],
+    sent: datetime,
+    update: ReadUpdate,
+) -> ReadUpdate:
+    """The AI reads an email the rules could not place; it never fails the check. No AI, no
+    budget or no answer leaves it ``unsure`` (it then waits for the person)."""
+    if deps.ai is None or totals.run_id is None or totals.ai_down:
+        return update
+    if totals.ai_asked >= AI_EMAILS_MAX:
+        return update
+    totals.ai_asked += 1
+    try:
+        return await read_update_with_ai(deps.ai, subject, lines, sent, run_id=totals.run_id)
+    except MailAiUnavailableError:
+        totals.ai_down = True
+    except Exception as error:
+        _log.warning("The AI could not read one email (%s).", type(error).__name__)
+    return update
+
+
+async def _or_update(
+    deps: CheckDeps,
+    totals: _Totals,
+    account: _Account,
+    raw: RawMessage,
+    site: str,
+    email: ReadEmail,
+) -> ReadEmail:
+    """An email the alert readers did not take may still be an application update, whoever it is
+    from (a site's own domain, an address not on the list). Only the rules look at it here, and
+    only an email they place as a job update replaces what the alert path made of it: the alert
+    path's answer (waiting for its AI, no jobs, dropped quietly) is otherwise left alone, so a
+    digest in a new layout is never lost to the wording check (007 FR-001)."""
+    try:
+        claimed = await _read_update(deps, totals, account, raw, site, ask_ai=False)
+    except Exception as error:
+        _log.warning("One email could not be read (%s).", _where(error))
+        return email
+    return claimed if claimed.update is not None and claimed.update.kind == "update" else email
+
+
+async def _read_update_one(
+    deps: CheckDeps, totals: _Totals, account: _Account, message_id: str, now: Any
+) -> None:
+    raw = await _fetch(account.reader, totals, message_id, now)
+    if raw is None:
+        return
+    site = account.site_of.get(raw.sender) or site_for_address(raw.sender, totals.sites)
+    try:
+        email = await _read_update(deps, totals, account, raw, site)
+    except Exception as error:
+        _log.warning("One email could not be read (%s).", _where(error))
+        email = ReadEmail(
+            message_id, raw.sender or NO_SENDER, raw.received_at, "unreadable", None, [], []
+        )
+    _take(totals, email)
 
 
 async def _finish(
@@ -443,6 +592,7 @@ async def _finish(
             unreadable=totals.unreadable,
             more_remaining=totals.more_remaining,
             acceptances=totals.acceptances,
+            dropped=totals.dropped,
             ended=ended,
             accounts=totals.accounts,
         )
@@ -550,6 +700,27 @@ def _accounts(deps: CheckDeps, senders: list[Any], job: Any, linkedin: Any) -> l
     ]
 
 
+async def _read_batches(
+    deps: CheckDeps,
+    totals: _Totals,
+    wanted: list[str],
+    read_one: Callable[[str], Awaitable[None]],
+    search_run_id: UUID,
+    check_id: UUID,
+) -> bool:
+    """Read the emails in batches, storing each batch and looking for Stop between them and once
+    at the end. True when the person stopped the check."""
+    for number, message_id in enumerate(wanted):
+        if number % BATCH_SIZE == 0:  # a new batch: store the last one, then look for Stop
+            await _flush(deps, totals, search_run_id, check_id)
+            if await deps.runs.stop_requested(search_run_id):
+                totals.more_remaining = True
+                return True
+        await read_one(message_id)
+    await _flush(deps, totals, search_run_id, check_id)
+    return await deps.runs.stop_requested(search_run_id)  # Stop during the last batch
+
+
 async def _read_account(
     deps: CheckDeps,
     totals: _Totals,
@@ -566,21 +737,29 @@ async def _read_account(
             sorted(account.site_of), now, domains_of(account.sites), not_before=account.not_before
         )
         ids = await _list_ids(account.reader, query, totals)
+        totals.seen.update(ids)
         totals.listed += len(ids)
         async with deps.sessions() as session:
             done = await ReadMessagesRepo(session).already_read(ids)
         totals.skipped += len(done)
         wanted = [i for i in ids if i not in done]
+        read_alert_mail = partial(_read_one, deps, account, totals, now=now)
+        if await _read_batches(deps, totals, wanted, read_alert_mail, search_run_id, check_id):
+            return "stopped"
 
-        for number, message_id in enumerate(wanted):
-            if number % BATCH_SIZE == 0:  # a new batch: store the last one, then look for Stop
-                await _flush(deps, totals, search_run_id, check_id)
-                if await deps.runs.stop_requested(search_run_id):
-                    totals.more_remaining = True
-                    return "stopped"
-            await _read_one(deps, account.reader, totals, message_id, account.site_of, now)
-        await _flush(deps, totals, search_run_id, check_id)
-        if await deps.runs.stop_requested(search_run_id):  # Stop during the last batch
+        # 007: every other email about an application, whoever sent it
+        known = sorted(a for a in account.site_of if a in totals.confirmation_senders)
+        updates_query = build_updates_query(known, now, account.not_before)
+        found = await _list_ids(account.reader, updates_query, totals)
+        ids = [i for i in found if i not in totals.seen]
+        totals.seen.update(ids)
+        totals.listed += len(ids)
+        async with deps.sessions() as session:
+            done = await ReadMessagesRepo(session).already_read(ids)
+        totals.skipped += len(done)
+        wanted = [i for i in ids if i not in done]
+        read_updates = partial(_read_update_one, deps, totals, account, now=now)
+        if await _read_batches(deps, totals, wanted, read_updates, search_run_id, check_id):
             return "stopped"
         return "finished"
     except MailAccessEndedError as error:

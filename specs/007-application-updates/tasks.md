@@ -85,7 +85,7 @@ description: "Task list for 007-application-updates"
 
   Tests: `tests/workflow/mail/test_ai_update_reader.py` with the fake LLM (FR-007, constitution III/IV).
 - [X] T013 [P] [US1] Write the eval `backend/evals/application_updates/` (runner, 60 synthetic cases taken from the corpus's hard ones, gates of event accuracy ≥ 0.95 and no job event on a look-alike, and a whole-corpus run gated at ≥ 0.98 combined accuracy, SC-001 with AI) and register it in `backend/evals/run.py`. Tests: `tests/unit/evals/test_application_updates_eval.py` covers the case files and the scorer (R11).
-- [ ] T014 [US1] Route updates in the check, in `mail/workflow/check.py`.
+- [X] T014 [US1] Route updates in the check, in `mail/workflow/check.py`.
   - The `all` scope (the schedule) also lists the updates query per account, known senders first, then the phrase matches, each capped at 200; `more_remaining` shows when more are left (R1).
   - An email from a sender not on any list is allowed in the updates path, as platform `other`.
   - `not_job` is dropped: there is an already-read record with no subject, and `dropped += 1`.
@@ -93,7 +93,7 @@ description: "Task list for 007-application-updates"
   - `job` gives a `ReadUpdate` for the tracker (US2). Until US2, it is stored as a reading with `change='none'`.
 
   Tests: `tests/workflow/mail/test_check_updates.py` with the fake Gmail and the corpus. It covers the counts, the unknown sender, that no LLM call happens for rule-placed emails, and that a look-alike's subject, sender and text appear in no table (FR-001..FR-003, SC-001, SC-005).
-- [ ] T015 [P] [US1] Write the privacy test `tests/security/mail/test_update_private.py`. After a check over the corpus, no stored row and no recorded AI request contains Jane Doe's name, email, phone, file name or screening answers, or any rule-dropped look-alike's subject (FR-002, FR-008). The stored subject of a job email is cleaned, cut and at most 200. The test also asserts that the `mail` updates package imports no HTTP client, so no link is ever opened (FR-021).
+- [X] T015 [P] [US1] Write the privacy test `tests/security/mail/test_update_private.py`. After a check over the corpus, no stored row and no recorded AI request contains Jane Doe's name, email, phone, file name or screening answers, or any rule-dropped look-alike's subject (FR-002, FR-008). The stored subject of a job email is cleaned, cut and at most 200. The test also asserts that the `mail` updates package imports no HTTP client, so no link is ever opened (FR-021).
 
 **Checkpoint**: rebuild; Ravi reviews the corpus score report (US1).
 

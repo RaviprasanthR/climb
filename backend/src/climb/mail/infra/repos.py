@@ -288,6 +288,7 @@ class MailChecksRepo:
         unreadable: int,
         more_remaining: bool,
         acceptances: int = 0,
+        dropped: int = 0,
     ) -> None:
         """The running totals, written after every batch so the page can show progress."""
         await self._session.execute(
@@ -300,6 +301,7 @@ class MailChecksRepo:
                 emails_unreadable=unreadable,
                 more_remaining=more_remaining,
                 acceptances=acceptances,
+                dropped=dropped,
             )
         )
 
@@ -314,6 +316,7 @@ class MailChecksRepo:
         more_remaining: bool,
         ended: str,
         acceptances: int = 0,
+        dropped: int = 0,
         accounts: list[dict[str, Any]] | None = None,
     ) -> None:
         await self._session.execute(
@@ -326,6 +329,7 @@ class MailChecksRepo:
                 emails_unreadable=unreadable,
                 more_remaining=more_remaining,
                 acceptances=acceptances,
+                dropped=dropped,
                 ended=ended,
                 **({} if accounts is None else {"accounts": accounts}),
             )

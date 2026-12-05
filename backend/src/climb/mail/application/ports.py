@@ -13,6 +13,7 @@ from uuid import UUID
 from climb.mail.domain.acceptances import Acceptance
 from climb.mail.domain.alerts import AlertJob
 from climb.mail.domain.confirmations.readers import ConfirmationJob
+from climb.mail.domain.updates.read import ReadUpdate
 
 
 class MailAccessEndedError(Exception):
@@ -99,6 +100,15 @@ class ReadEmail:
     # 005: an acceptance a fixed reader read; `connection` marks any mail of the acceptance sender
     acceptance: Acceptance | None = None
     connection: bool = False
+    # 007: an application email read by its wording. ``update`` is what it says; ``subject`` is
+    # the cleaned, cut subject of a job email (never of a dropped one); ``reason`` is why an
+    # unsure one waits for the person; ``site`` is the sender's site, if any; ``account`` is the
+    # Gmail account it came from
+    update: ReadUpdate | None = None
+    subject: str | None = None
+    reason: str | None = None
+    site: str | None = None
+    account: str | None = None
 
 
 class AlertBatchSink(Protocol):

@@ -307,7 +307,7 @@ class SqlAlertSink:
                     purpose="connection_update"
                     if email.connection
                     else "application_update"
-                    if email.confirmation or email.application_kind
+                    if email.confirmation or email.application_kind or email.update
                     else "job_alert",
                 )
                 taken += await self._take_acceptance(session, email, mail_check_id, now)
@@ -376,12 +376,15 @@ async def _record_application_email(
 ) -> int:
     """One email's application reading in its own savepoint: a row the tables refuse (a key a
     staged job holds, a reading another check stored first) skips that email, never the batch."""
-    if email.confirmation is None and email.application_kind != "unsure":
+    if email.confirmation is None and email.application_kind != "unsure" and email.update is None:
         return 0
     try:
         async with session.begin_nested():
             if email.confirmation is not None:
                 return await record_confirmation(session, email, mail_check_id, now)
+            if email.update is not None:
+                await record_update(session, email, mail_check_id, now)
+                return 0
             await record_unsure(session, email, mail_check_id, now)
             return 0
     except IntegrityError as error:
@@ -467,6 +470,45 @@ async def record_unsure(
             read_by="ai",
             kind="unsure",
             change="none",
+            undo_until=now,
+        )
+    )
+    await session.flush()
+
+
+async def record_update(
+    session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
+) -> None:
+    """An application email read by its wording (007). Until the tracker (US2) it changes no job:
+    a reading of an update is stored with ``change='none'``; one that is not sure waits."""
+    update = email.update
+    assert update is not None
+    known = await session.scalar(
+        select(ApplicationReadingRow.id).where(
+            ApplicationReadingRow.provider_message_id == email.message_id
+        )
+    )
+    if known is not None:
+        return
+    waiting = update.kind != "update"
+    session.add(
+        ApplicationReadingRow(
+            mail_check_id=mail_check_id,
+            provider_message_id=email.message_id,
+            sender=email.sender,
+            received_at=email.received_at,
+            platform=email.site or "other",
+            read_by=update.read_by,
+            kind="unsure" if waiting else "update",
+            event=update.event,
+            company=update.company,
+            title=update.role,
+            round_number=update.round_number,
+            interview_at=update.interview_at,
+            subject=email.subject or None,
+            account=email.account,
+            change="waiting" if waiting else "none",
+            reason=email.reason if waiting else None,
             undo_until=now,
         )
     )
