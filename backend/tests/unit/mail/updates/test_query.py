@@ -32,8 +32,8 @@ def test_FR001_without_known_senders_the_phrases_alone_are_searched() -> None:
     assert is_updates_query(query)
 
 
-def test_FR001_the_phrase_list_is_fixed_plain_and_about_thirty() -> None:
-    assert 25 <= len(PHRASES) <= 40
+def test_FR001_the_phrase_list_is_fixed_plain_and_about_forty() -> None:
+    assert 25 <= len(PHRASES) <= 50
     assert len(set(PHRASES)) == len(PHRASES)
     for phrase in PHRASES:
         assert phrase == phrase.lower()

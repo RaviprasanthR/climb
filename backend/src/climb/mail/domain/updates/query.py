@@ -49,6 +49,20 @@ PHRASES: Final = (
     "offer of employment",
     "hiring team",
     "recruiter",
+    "thank you for your interest",
+    "update on your",
+    "application outcome",
+    "test invitation",
+    "no longer available",
+    "on hold",
+    "hiring paused",
+    "phone screen",
+    "through to round",
+    "you passed",
+    "congratulations on passing",
+    "job offer",
+    "extending an offer",
+    "your offer",
 )
 _SENDER: Final = r"[a-z0-9@._%+\-]+"
 _UPDATES_QUERY: Final = re.compile(

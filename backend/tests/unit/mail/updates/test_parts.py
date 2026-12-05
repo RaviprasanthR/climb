@@ -146,3 +146,13 @@ def test_R4_values_are_bounded() -> None:
     assert len(company) <= COMPANY_MAX
     role = read_parts(ATS, "Hi", [" ".join(["Principal"] * 80) + " Engineer"]).role
     assert role is None or len(role) <= ROLE_MAX
+
+
+def test_FR003_an_application_label_in_the_subject_is_not_the_company() -> None:
+    parts = read_parts(
+        "Indeed Apply <no-reply@indeed.com>",
+        "Indeed Application: Android Developer",
+        ["Your application for Android Developer at Stark Mobility has been submitted."],
+    )
+
+    assert parts.company == "Stark Mobility"

@@ -5,7 +5,7 @@ No open questions remained in the Technical Context after `/speckit-clarify`. Th
 ## R1. Which emails the updates scope fetches
 
 - **Decision**: `mail/domain/updates/query.py` builds `({from:(<confirmation senders>)} OR {<phrases>}) -from:me -in:chats after:<epoch>`.
-  - `<phrases>` is a fixed, quoted list of about 30 hiring phrases, matched by Gmail in the subject or the body. Examples: "your application", "thank you for applying", "application received", "application status", "your candidacy", "unfortunately", "not moving forward", "other candidates", "position has been filled", "next round", "next steps", "interview", "assessment", "coding challenge", "take-home", "offer letter", "pleased to offer".
+  - `<phrases>` is a fixed, quoted list of about 45 hiring phrases, matched by Gmail in the subject or the body. Examples: "your application", "thank you for applying", "application received", "application status", "your candidacy", "unfortunately", "not moving forward", "other candidates", "position has been filled", "next round", "next steps", "interview", "assessment", "coding challenge", "take-home", "offer letter", "pleased to offer".
   - `-from:me` keeps the person's own sent mail and replies out.
   - The window and `not_before` (005 R6) are the same as today.
   - **The cap**: the existing 200-email cap applies per query. Known senders are listed first, then the phrase matches, so a flood of newsletters cannot push a known sender's email out. When more remain, the existing `more_remaining` flag shows "more to read, check again" in the summary; unread mail has no already-read record, so the next check picks it up while it is still in the window.

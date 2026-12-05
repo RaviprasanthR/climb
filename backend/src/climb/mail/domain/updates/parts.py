@@ -129,6 +129,8 @@ def _company_from(name: str) -> str | None:
     """A company name from a capitalised phrase, or ``None`` when it is a title or plain words."""
     if not name.split() or name.split()[0].lower() in GENERIC_START:
         return None
+    if name.split()[-1].lower() == "application":  # "Indeed Application: Role" is a label
+        return None
     name = _strip_shared(name).rstrip(".,")
     if not name or _ROLE.fullmatch(name):
         return None
