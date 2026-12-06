@@ -225,3 +225,4 @@ Today the only way to check mail on demand is the button in Explore, and it read
 - With no time zone stated in an email, the zone of the email's own `Date:` header is used; the app has no time-zone setting.
 - The test emails are synthetic and written for this feature; no real email is committed (constitution VIII).
 - No calendar is read or written and no attachment is opened.
+- **Known limit (T041 security review, Ravi accepted 2026-12-06):** the sender of an application email is not authenticated (no SPF/DKIM or Reply-To check), so a forged email from a careers-style address can set a job's outcome to rejected, offer or closed, or add a job. The safeguards are that every change is shown in the notice and the jobs list and can be undone for 7 days. Revisit if real mail shows forged senders.
