@@ -443,3 +443,37 @@ async def test_FR003_a_damaged_secrets_file_does_not_break_the_page(
     body = response.json()
     assert body["credentials_set"] is False
     assert "secrets file" in (body["last_error"] or "")
+
+
+async def test_review_a_reconnect_that_fails_late_keeps_the_earlier_token(
+    env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    await save_credentials(env)
+    await connect(env)
+    env.google.refresh_token = "1//a-newer-refresh-token"
+
+    async def broken(*_: Any, **__: Any) -> None:
+        raise RuntimeError("database went away")
+
+    monkeypatch.setattr(env.service._store, "connect", broken)
+    response = await connect(env)
+
+    assert response.headers["location"] == "/settings?gmail=error&reason=exchange_failed"
+    assert env.secrets.read().refresh_token == REFRESH  # the working one is not lost
+    assert "1//a-newer-refresh-token" in env.google.revoked  # the new grant is handed back
+
+
+async def test_review_disconnect_removes_the_token_even_when_the_database_fails(
+    env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    await save_credentials(env)
+    await connect(env)
+
+    async def broken() -> None:
+        raise RuntimeError("database went away")
+
+    monkeypatch.setattr(env.service._store, "erase_all", broken)
+    with pytest.raises(RuntimeError):
+        await env.service.disconnect()
+
+    assert env.secrets.read().refresh_token is None

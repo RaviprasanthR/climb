@@ -213,6 +213,13 @@ export function RunSummaryPage() {
 
       {mail && alertsRead && <MailNote mail={mail} jobsFound={data.jobs_found} />}
       {mail && <ApplicationEmails mail={mail} />}
+      {mail && !alertsRead && (mail.ended === 'failed' || mail.ended === 'gmail_unavailable') && (
+        <p className="text-sm text-warning">
+          {mail.ended === 'failed'
+            ? 'This check did not finish.'
+            : 'Gmail did not answer, so nothing was read.'}
+        </p>
+      )}
       {mail?.more_remaining && (
         <p className="text-sm text-warning">
           There was more mail than one check reads, so the rest waits for the next check.

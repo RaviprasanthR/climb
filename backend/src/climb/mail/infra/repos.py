@@ -442,19 +442,16 @@ class MailCorrectionsRepo:
         self, sender: str, subject_shape: str, answer: str, from_reading_id: UUID | None
     ) -> MailCorrectionRow:
         """A new correction for the same sender and shape replaces the old one."""
-        existing = await self._session.scalar(
-            select(MailCorrectionRow).where(
-                MailCorrectionRow.sender == sender,
-                MailCorrectionRow.subject_shape == subject_shape,
-            )
+        values = {"answer": answer, "from_reading_id": from_reading_id}
+        row_id = await self._session.scalar(
+            pg_insert(MailCorrectionRow)
+            .values(sender=sender, subject_shape=subject_shape, **values)
+            .on_conflict_do_update(constraint="uq_mail_corrections_sender", set_=values)
+            .returning(MailCorrectionRow.id)
         )
-        if existing is None:
-            existing = MailCorrectionRow(sender=sender, subject_shape=subject_shape, answer=answer)
-            self._session.add(existing)
-        existing.answer = answer
-        existing.from_reading_id = from_reading_id
-        await self._session.flush()
-        return existing
+        saved = await self._session.get(MailCorrectionRow, row_id, populate_existing=True)
+        assert saved is not None
+        return saved
 
     async def remove(self, correction_id: UUID) -> bool:
         gone = await self._session.scalar(

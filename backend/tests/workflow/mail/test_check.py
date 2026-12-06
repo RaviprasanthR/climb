@@ -772,3 +772,18 @@ async def test_edge_a_check_whose_connection_went_away_stops_and_stores_nothing(
     async with env.sessions() as session:
         assert (await session.scalars(select(MailReadMessageRow))).all() == []
         assert await session.scalar(select(func.count()).select_from(JobRow)) == 0
+
+
+async def test_review_a_failing_access_ended_callback_still_ends_the_check(env: Env) -> None:
+    env.add("linkedin-01", "naukri-01", "indeed-01")
+    env.gmail.fail_on = {2: MailAccessEndedError("Gmail access has ended.")}
+
+    async def broken(message: str) -> None:
+        raise RuntimeError("database went away")
+
+    object.__setattr__(env.deps, "on_access_ended", broken)  # CheckDeps is frozen
+
+    run_id = await env.check()
+
+    assert (await the_check(env, run_id)).ended == "access_ended"
+    assert (await the_run(env, run_id)).outcome == "failed"

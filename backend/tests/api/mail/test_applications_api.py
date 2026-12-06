@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from climb.api_main import create_app
@@ -22,6 +23,7 @@ from climb.mail.api.corrections import CorrectionsApiDeps, create_corrections_ro
 from climb.mail.application.ports import ReadEmail
 from climb.mail.domain.confirmations.readers import ConfirmationJob
 from climb.mail.domain.updates.read import ReadUpdate
+from climb.mail.infra.models import ApplicationReadingRow
 from climb.mail_wiring import SqlApplications, record_confirmation, record_update
 from climb.platform.clock import FakeClock
 from climb.platform.config.settings import Settings
@@ -305,3 +307,26 @@ async def test_FR013_the_notice_counts_changes_and_waiting_emails_apart(env: Env
     assert (await env.client.get(f"{URL}/notice")).json() == {"changed": 2, "waiting": 1}
     waiting = [i for i in await items(env) if i["change"] == "waiting"]
     assert [(w["reason"], w["job_id"]) for w in waiting] == [("no_job", None)]
+
+
+async def test_review_two_checks_reading_one_email_at_once_keep_the_first_and_skip_the_second(
+    env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import climb.mail_wiring as wiring
+
+    await read_update(env, "m-race", "rejected")
+    real = wiring._already_applied
+    calls = 0
+
+    async def blind_once(session: AsyncSession, email: ReadEmail) -> bool:
+        nonlocal calls
+        calls += 1
+        return False if calls == 1 else await real(session, email)  # the loser's first look
+
+    monkeypatch.setattr(wiring, "_already_applied", blind_once)
+
+    await read_update(env, "m-race", "rejected")  # must not raise or lose the batch
+
+    async with env.sessions() as session:
+        rows = (await session.scalars(select(ApplicationReadingRow))).all()
+    assert [r.provider_message_id for r in rows] == ["m-race"]

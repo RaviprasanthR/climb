@@ -178,6 +178,7 @@ class SecretsFile:
             self._path.unlink()
 
     def _write(self, data: dict[str, Any]) -> None:
+        data.pop("linkedin_refresh_token", None)  # the removed second account's token (0035)
         directory = self._path.parent
         directory.mkdir(parents=True, exist_ok=True)
         with contextlib.suppress(OSError):

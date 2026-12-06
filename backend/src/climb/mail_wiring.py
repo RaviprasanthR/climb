@@ -7,6 +7,7 @@ import logging
 import os
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from datetime import datetime, timedelta
+from functools import wraps
 from pathlib import Path
 from uuid import UUID
 
@@ -405,6 +406,32 @@ async def _already_applied(session: AsyncSession, email: ReadEmail) -> bool:
     return await session.scalar(select(ApplicationReadingRow.id).where(same).limit(1)) is not None
 
 
+type _Record[R] = Callable[[AsyncSession, ReadEmail, UUID, datetime], Awaitable[R]]
+
+
+def _race_safe[R](skipped: R) -> Callable[[_Record[R]], _Record[R]]:
+    """Two checks can read one email at once; the loser's insert hits the unique id or key.
+    Its savepoint rolls back (job change included) and the email counts as already read."""
+
+    def decorate(fn: _Record[R]) -> _Record[R]:
+        @wraps(fn)
+        async def guarded(
+            session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
+        ) -> R:
+            try:
+                async with session.begin_nested():
+                    return await fn(session, email, mail_check_id, now)
+            except IntegrityError:
+                if await _already_applied(session, email):
+                    return skipped
+                raise
+
+        return guarded
+
+    return decorate
+
+
+@_race_safe(0)
 async def record_confirmation(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
 ) -> int:
@@ -455,6 +482,7 @@ async def record_confirmation(
     return 1 if outcome.change in ("created", "moved") else 0
 
 
+@_race_safe(None)
 async def record_unsure(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
 ) -> None:
@@ -490,6 +518,7 @@ def _settle(row: ApplicationReadingRow, outcome: UpdateOutcome) -> None:
         row.before = {"candidates": row.candidates}
 
 
+@_race_safe(0)
 async def record_update(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
 ) -> int:

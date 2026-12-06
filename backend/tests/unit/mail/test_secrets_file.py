@@ -293,3 +293,16 @@ def test_FR003_a_lock_that_was_taken_over_is_not_removed_by_its_old_holder(
         _lock_path(tmp_path).write_text("the-new-owner", "utf-8")
 
     assert _lock_path(tmp_path).read_text("utf-8") == "the-new-owner"
+
+
+def test_0035_a_leftover_second_account_token_is_dropped_on_the_next_write(tmp_path: Path) -> None:
+    secrets = make(tmp_path)
+    secrets.save_credentials(CLIENT_ID, CLIENT_SECRET)
+    path = tmp_path / "secrets" / "gmail.json"
+    data = json.loads(path.read_text("utf-8"))
+    path.write_text(json.dumps({**data, "linkedin_refresh_token": "1//left-behind"}), "utf-8")
+
+    secrets.save_refresh_token(REFRESH)
+
+    assert "linkedin_refresh_token" not in json.loads(path.read_text("utf-8"))
+    assert secrets.read().refresh_token == REFRESH

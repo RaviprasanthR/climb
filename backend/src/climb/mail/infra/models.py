@@ -229,6 +229,11 @@ class ApplicationReadingRow(IdTimestampMixin, Base):
         CheckConstraint("jsonb_typeof(before) = 'object'", name="before_object"),
         Index("ix_application_readings_job_id", "job_id"),
         Index(
+            "ix_application_readings_mail_check_id",
+            "mail_check_id",
+            postgresql_where=text("mail_check_id IS NOT NULL"),
+        ),
+        Index(
             "ix_application_readings_unseen",
             "created_at",
             postgresql_where=text("seen_at IS NULL"),

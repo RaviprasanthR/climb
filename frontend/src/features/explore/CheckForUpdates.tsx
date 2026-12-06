@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ApiError, apiFetch } from '@/api/client'
 import type { components } from '@/api/schema'
 import { Button } from '@/components/ui/button'
@@ -9,6 +9,8 @@ import { useMailConnection, useStartMailCheck } from './api'
 type Latest = components['schemas']['LatestCheckOut']
 
 const KEY = ['mail', 'latest-check', 'updates'] as const
+// a check the server never closed (it died mid-check) must not lock the button for good
+const STALE_MS = 30 * 60 * 1000
 const FAILED: Record<string, string> = {
   stopped: 'The last check was stopped.',
   access_ended: 'The last check did not finish: Gmail access has ended.',
@@ -29,7 +31,10 @@ export function CheckForUpdates() {
     refetchInterval: (query) => (query.state.data?.ended === null ? 2000 : false),
   })
   const check = latest.data ?? null
-  const running = start.isPending || (check !== null && check.ended === null)
+  const [openedAt] = useState(Date.now) // checked when the page opens, which is when a dead check shows
+  const open = check !== null && check.ended === null
+  const stale = open && openedAt - new Date(check.started_at).getTime() > STALE_MS
+  const running = start.isPending || (open && !stale)
   const wasRunning = useRef(false)
   useEffect(() => {
     // when a check ends, what it changed is shown: the notice, the waiting list and the jobs
@@ -74,11 +79,16 @@ export function CheckForUpdates() {
             />
           )
         ) : check ? (
-          (FAILED[check.ended ?? ''] ?? '')
+          (FAILED[check.ended ?? ''] ?? (stale ? FAILED.failed : ''))
         ) : (
           ''
         )}
       </p>
+      {latest.isError && (
+        <p role="alert" className="text-sm text-danger">
+          The last check could not be loaded.
+        </p>
+      )}
       {refused && (
         <p role="alert" className="text-sm text-danger">
           {(start.error as ApiError).message}

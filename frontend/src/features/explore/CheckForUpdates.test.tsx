@@ -24,13 +24,16 @@ function renderIt(options: { state?: string; latest?: unknown; start?: () => unk
     if (call.path === '/mail/checks/latest?scope=updates') return latest
     if (call.method === 'POST' && call.path === '/mail/checks') {
       const answer = options.start?.() ?? { search_run_id: 'r2' }
-      if (!(answer instanceof Response)) latest = { ...DONE, search_run_id: 'r2', ended: null }
+      if (!(answer instanceof Response))
+        latest = { ...DONE, search_run_id: 'r2', ended: null, started_at: new Date().toISOString() }
       return answer
     }
     return undefined
   })
   render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
       <CheckForUpdates />
     </QueryClientProvider>,
   )
@@ -48,7 +51,9 @@ describe('CheckForUpdates (007 US6)', () => {
       path: '/mail/checks',
       body: { scope: 'updates' },
     })
-    expect((await screen.findByRole('status')).textContent).toMatch(/Checking your application emails/)
+    expect((await screen.findByRole('status')).textContent).toMatch(
+      /Checking your application emails/,
+    )
     await waitFor(() =>
       expect(screen.getByRole('button', { name: 'Check for updates' })).toBeDisabled(),
     )
@@ -56,11 +61,19 @@ describe('CheckForUpdates (007 US6)', () => {
 
   it('a second press shows the check that runs and starts nothing new', async () => {
     renderIt({
-      latest: { ...DONE, ended: null },
+      latest: { ...DONE, ended: null, started_at: new Date().toISOString() },
       start: () => problem(409, 'Conflict', { reason: 'check_running', search_run_id: 'r1' }),
     })
-    expect((await screen.findByRole('status')).textContent).toMatch(/Checking your application emails/)
+    expect((await screen.findByRole('status')).textContent).toMatch(
+      /Checking your application emails/,
+    )
     expect(screen.getByRole('button', { name: 'Check for updates' })).toBeDisabled()
+  })
+
+  it('a check the server never closed does not lock the button for good', async () => {
+    renderIt({ latest: { ...DONE, ended: null, started_at: '2026-01-01T00:00:00Z' } })
+    expect((await screen.findByRole('status')).textContent).toMatch(/did not finish/)
+    expect(screen.getByRole('button', { name: 'Check for updates' })).toBeEnabled()
   })
 
   it('says what the last check did in plain words', async () => {

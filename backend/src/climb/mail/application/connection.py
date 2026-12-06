@@ -11,6 +11,7 @@ synchronous file work, so every call to it runs in a worker thread, never on the
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
@@ -153,6 +154,7 @@ class ConnectionService:
                 return "denied"
             held: str | None = None
             saved = False
+            known: GoogleSecrets | None = None
             try:
                 known = await self._read()
                 if not known.client_id or not known.client_secret:
@@ -177,14 +179,16 @@ class ConnectionService:
                 await self._store.connect(address, self._clock.now())
             except (MailAccessEndedError, MailUnavailableError):
                 await self._give_back(held, forget=saved)
+                await self._restore(known, saved)
                 return "exchange_failed"
             except Exception:
                 # a damaged file, a database error: whatever was granted must not stay live
                 # at Google without being kept here
                 _log.exception("Connecting Gmail failed after Google answered.")
                 await self._give_back(held, forget=saved)
+                await self._restore(known, saved)
                 return "exchange_failed"
-            if known.refresh_token and known.refresh_token != grant.refresh_token:
+            if known and known.refresh_token and known.refresh_token != grant.refresh_token:
                 await self._revoke_quietly(known.refresh_token)  # a reconnect replaces the old one
         await self._publish_quietly("connected")
         return "connected"
@@ -205,11 +209,13 @@ class ConnectionService:
             revoked = True
             if token is not None:
                 revoked = await self._revoke_quietly(token)
-            await self._store.erase_all()
             try:
-                await asyncio.to_thread(self._secrets.clear_token)
-            except SecretsFileError:
-                await asyncio.to_thread(self._secrets.clear_all)
+                await self._store.erase_all()
+            finally:  # the token is revoked already; its file must not outlive a database error
+                try:
+                    await asyncio.to_thread(self._secrets.clear_token)
+                except SecretsFileError:
+                    await asyncio.to_thread(self._secrets.clear_all)
         await self._publish_quietly("not_connected")
         return revoked
 
@@ -228,6 +234,12 @@ class ConnectionService:
                 await asyncio.to_thread(self._secrets.clear_token)
             except SecretsFileError:
                 _log.warning("The Google secrets file cannot be changed.")
+
+    async def _restore(self, known: GoogleSecrets | None, saved: bool) -> None:
+        """A failed reconnect keeps the earlier working token (the row still says connected)."""
+        if saved and known is not None and known.refresh_token:
+            with contextlib.suppress(SecretsFileError):
+                await asyncio.to_thread(self._secrets.save_refresh_token, known.refresh_token)
 
     async def _revoke_quietly(self, token: str) -> bool:
         try:

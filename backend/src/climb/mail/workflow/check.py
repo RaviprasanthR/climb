@@ -678,7 +678,10 @@ async def run_check(deps: CheckDeps, state: CheckState) -> CheckState:
         ended, outcome, message = "access_ended", "failed", "Gmail access has ended."
         _log.warning("A mail check ended: Gmail access has ended.")
         if deps.on_access_ended is not None:
-            await deps.on_access_ended(str(error))
+            try:
+                await deps.on_access_ended(str(error))
+            except Exception as failure:  # the check must still end, as access_ended
+                _log.error("Noting the ended access failed (%s).", _where(failure))
     except MailUnavailableError:
         ended, outcome, message = "gmail_unavailable", "failed", "Gmail did not answer."
         _log.warning("A mail check ended: Gmail did not answer.")
