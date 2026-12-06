@@ -1,0 +1,16 @@
+id: look-newsletter-10
+group: lookalike
+system: lookalike
+sender: The Interview Coach <tips@interviewcoach.example.invalid>
+subject: 'Job market report: December'
+date: Mon, 23 Nov 2026 16:00:00 +0000
+format: text
+body: |-
+  Hiring slowed in several sectors and picked up in others. See the full report and which companies are hiring.
+
+  This is an automated message.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-10@mail.interviewcoach.example.invalid>

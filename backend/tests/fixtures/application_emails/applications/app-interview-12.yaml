@@ -1,0 +1,28 @@
+id: app-interview-12
+group: application
+system: wellfound
+sender: Oscorp Biotech via Wellfound <no-reply@wellfound.com>
+subject: Confirming your interview time
+date: Tue, 24 Nov 2026 10:12:00 +0800
+format: text
+body: |-
+  Hello,
+
+  Just confirming that we have you down for 2026-12-02 11:45 for the Data Analyst interview.
+
+  Warm wishes,
+  People Operations, Oscorp Biotech
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: interview
+  company: Oscorp Biotech
+  role: Data Analyst
+  interview_at: '2026-12-02T11:45:00+08:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Oscorp Biotech
+    title: Data Analyst
+message_id: <app-interview-12@mail.wellfound.com>

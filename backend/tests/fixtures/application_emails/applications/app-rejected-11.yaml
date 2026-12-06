@@ -1,0 +1,23 @@
+id: app-rejected-11
+group: application
+system: successfactors
+sender: Vandelay Systems Recruiting <noreply@successfactors.com>
+subject: Your candidacy for Solutions Architect
+date: Fri, 06 Nov 2026 08:30:00 +0800
+format: html
+body: |-
+  We were impressed by your profile but have selected another candidate.
+
+  We encourage you to apply again in future.
+
+  Best regards,
+  Vandelay Systems Talent Team
+expected:
+  kind: job
+  event: rejected
+  company: Vandelay Systems
+  role: Solutions Architect
+  job:
+    company: Vandelay Systems
+    title: Solutions Architect
+message_id: <app-rejected-11@mail.successfactors.com>

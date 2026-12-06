@@ -72,6 +72,7 @@ function renderPage(
   const calls = stubApi((call) => {
     const more = extra?.(call)
     if (more !== undefined) return more
+    if (call.path === '/jobs/j1/updates') return { items: [] }
     if (call.path === '/jobs/j1/interview')
       return typeof interview === 'function' ? interview() : interview
     if (call.path === '/jobs/j1/recheck')
@@ -157,6 +158,79 @@ describe('JobDetailPage', () => {
     )
     const history = screen.getByRole('list', { name: 'Decision history' })
     expect(within(history).getAllByRole('listitem')).toHaveLength(2)
+  })
+
+  it('test_007_Q1_an_applied_job_lets_the_person_set_and_clear_the_outcome', async () => {
+    let outcome: string | null = null
+    const applied = (over: Record<string, unknown> = {}) =>
+      detail({
+        state: 'applied',
+        applied_on: '2026-11-01',
+        outcome,
+        outcome_on: outcome ? '2026-11-06' : null,
+        ...over,
+      })
+    const calls = renderPage(applied(), undefined, (call) => {
+      if (call.path === '/jobs/j1/outcome') {
+        outcome = call.method === 'DELETE' ? null : (call.body as { outcome: string }).outcome
+        return applied()
+      }
+      if (call.path === '/jobs/j1') return applied()
+      return undefined
+    })
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Rejected' }))
+
+    expect(await screen.findByText('Rejected', { selector: 'strong' })).toBeVisible()
+    expect(
+      calls.some(
+        (c) =>
+          c.method === 'PUT' &&
+          c.path === '/jobs/j1/outcome' &&
+          (c.body as { outcome: string }).outcome === 'rejected',
+      ),
+    ).toBe(true)
+    await userEvent.click(screen.getByRole('button', { name: 'Clear outcome' }))
+    expect(await screen.findByRole('button', { name: 'Offer' })).toBeVisible()
+  })
+
+  it('test_007_Q1_a_job_outside_the_pipeline_has_no_outcome_control', async () => {
+    renderPage(detail())
+
+    await screen.findByRole('heading', { name: 'Backend Engineer' })
+
+    expect(screen.queryByRole('region', { name: 'Outcome' })).toBeNull()
+  })
+
+  it('test_007_FR013_the_job_lists_the_updates_from_email', async () => {
+    renderPage(detail({ state: 'applied', applied_on: '2026-11-01' }), undefined, (call) =>
+      call.path === '/jobs/j1/updates'
+        ? {
+            items: [
+              {
+                id: 'r1',
+                platform: 'other',
+                company: 'Acme',
+                title: 'Backend Engineer',
+                change: 'outcome_set',
+                event: 'rejected',
+                outcome: 'rejected',
+                job_id: 'j1',
+                candidates: [],
+                undo_until: '2999-01-01T00:00:00Z',
+                undone: false,
+                received_at: '2026-11-05T10:00:00Z',
+                subject: 'Update on your application',
+              },
+            ],
+          }
+        : undefined,
+    )
+
+    const history = await screen.findByRole('region', { name: 'Updates from email' })
+
+    expect(within(history).getByText(/rejected/)).toBeVisible()
+    expect(within(history).getByText(/Update on your application/)).toBeVisible()
   })
 
   it('test_FR004_job_page_shows_stage_chip', async () => {

@@ -16,17 +16,17 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from tests.fakes.google import ACCESS, REFRESH, FakeGoogle
 from tests.fakes.mail_env import make_job, make_run
 
-from hiretitan.api_main import create_app
-from hiretitan.mail.api.connection import MailApiDeps, create_connection_router
-from hiretitan.mail.application.connection import ConnectionService
-from hiretitan.mail.application.consents import PendingConsents
-from hiretitan.mail.infra.models import MailCheckRow, MailReadMessageRow
-from hiretitan.mail.infra.repos import ConnectionRepo, MailChecksRepo, ReadMessagesRepo
-from hiretitan.mail.infra.secrets_file import SecretsFile
-from hiretitan.mail.infra.store import SqlMailStore
-from hiretitan.platform.clock import FakeClock
-from hiretitan.platform.config.settings import Settings
-from hiretitan.search.infra.models import JobRow
+from climb.api_main import create_app
+from climb.mail.api.connection import MailApiDeps, create_connection_router
+from climb.mail.application.connection import ConnectionService
+from climb.mail.application.consents import PendingConsents
+from climb.mail.infra.models import MailCheckRow, MailReadMessageRow
+from climb.mail.infra.repos import ConnectionRepo, MailChecksRepo, ReadMessagesRepo
+from climb.mail.infra.secrets_file import SecretsFile
+from climb.mail.infra.store import SqlMailStore
+from climb.platform.clock import FakeClock
+from climb.platform.config.settings import Settings
+from climb.search.infra.models import JobRow
 
 CLIENT_ID = "1234567890-abcdefghij.apps.googleusercontent.invalid"
 CLIENT_SECRET = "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"
@@ -443,3 +443,37 @@ async def test_FR003_a_damaged_secrets_file_does_not_break_the_page(
     body = response.json()
     assert body["credentials_set"] is False
     assert "secrets file" in (body["last_error"] or "")
+
+
+async def test_review_a_reconnect_that_fails_late_keeps_the_earlier_token(
+    env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    await save_credentials(env)
+    await connect(env)
+    env.google.refresh_token = "1//a-newer-refresh-token"
+
+    async def broken(*_: Any, **__: Any) -> None:
+        raise RuntimeError("database went away")
+
+    monkeypatch.setattr(env.service._store, "connect", broken)
+    response = await connect(env)
+
+    assert response.headers["location"] == "/settings?gmail=error&reason=exchange_failed"
+    assert env.secrets.read().refresh_token == REFRESH  # the working one is not lost
+    assert "1//a-newer-refresh-token" in env.google.revoked  # the new grant is handed back
+
+
+async def test_review_disconnect_removes_the_token_even_when_the_database_fails(
+    env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    await save_credentials(env)
+    await connect(env)
+
+    async def broken() -> None:
+        raise RuntimeError("database went away")
+
+    monkeypatch.setattr(env.service._store, "erase_all", broken)
+    with pytest.raises(RuntimeError):
+        await env.service.disconnect()
+
+    assert env.secrets.read().refresh_token is None

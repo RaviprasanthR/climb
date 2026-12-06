@@ -1,0 +1,13 @@
+id: look-insurance-03
+group: lookalike
+system: lookalike
+sender: SafeHarbor Insurance <claims@safeharbor-insure.example.invalid>
+subject: Medical assessment appointment
+date: Mon, 30 Nov 2026 11:12:00 -0500
+format: html
+body: Your medical assessment is booked for Wednesday 16 December. Please fast for 8 hours before.
+lookalike_group: insurance
+expected:
+  kind: not_job
+  job: null
+message_id: <look-insurance-03@mail.safeharbor-insure.example.invalid>

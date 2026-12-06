@@ -1,0 +1,16 @@
+id: look-admission-05
+group: lookalike
+system: lookalike
+sender: Scholarships <awards@brightfuture-foundation.example.invalid>
+subject: Entrance assessment details
+date: Tue, 24 Nov 2026 11:47:00 +0100
+format: html
+body: |-
+  Dear customer,
+
+  Your entrance assessment takes place online on Monday 14 December. Instructions are attached.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-05@mail.brightfuture-foundation.example.invalid>

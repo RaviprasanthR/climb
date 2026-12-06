@@ -1,6 +1,54 @@
 {
   "components": {
     "schemas": {
+      "AcceptanceOut": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectionOut"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "ambiguous",
+              "unmatched"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "headline",
+          "outcome",
+          "candidates"
+        ],
+        "title": "AcceptanceOut",
+        "type": "object"
+      },
       "AcceptedOut": {
         "properties": {
           "resume_file_id": {
@@ -74,6 +122,23 @@
         "title": "AiOut",
         "type": "object"
       },
+      "AnsweredIn": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "accepted",
+              "accepted_stale"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "AnsweredIn",
+        "type": "object"
+      },
       "ApplicationList": {
         "properties": {
           "items": {
@@ -126,10 +191,33 @@
             ],
             "title": "Company"
           },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "interview_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interview At"
           },
           "job_id": {
             "anyOf": [
@@ -143,14 +231,91 @@
             ],
             "title": "Job Id"
           },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
           "platform": {
             "title": "Platform",
             "type": "string"
+          },
+          "read_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read By"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
           },
           "received_at": {
             "format": "date-time",
             "title": "Received At",
             "type": "string"
+          },
+          "round_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round Number"
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sender"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "subject_shape": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Shape"
           },
           "title": {
             "anyOf": [
@@ -834,6 +999,48 @@
         "title": "ConfirmOut",
         "type": "object"
       },
+      "ConnectionContactOut": {
+        "properties": {
+          "linkedin_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkedin Url"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "required": [
+          "ref",
+          "name",
+          "role",
+          "linkedin_url"
+        ],
+        "title": "ConnectionContactOut",
+        "type": "object"
+      },
       "ConnectionModel": {
         "properties": {
           "address": {
@@ -907,6 +1114,165 @@
           "window_hours"
         ],
         "title": "ConnectionModel",
+        "type": "object"
+      },
+      "ConnectionNewContactIn": {
+        "properties": {
+          "linkedin_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkedin Url"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "ConnectionNewContactIn",
+        "type": "object"
+      },
+      "ConnectionOut": {
+        "properties": {
+          "accepted_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted On"
+          },
+          "closed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed On"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConnectionContactOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contact_name": {
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "days_since_change": {
+            "title": "Days Since Change",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "job": {
+            "$ref": "#/components/schemas/JobOut"
+          },
+          "last_change_on": {
+            "format": "date",
+            "title": "Last Change On",
+            "type": "string"
+          },
+          "messaged_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Messaged On"
+          },
+          "outreach_record_id": {
+            "format": "uuid",
+            "title": "Outreach Record Id",
+            "type": "string"
+          },
+          "sent_on": {
+            "format": "date",
+            "title": "Sent On",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "messaged",
+              "gave_up"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "undo_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Undo Until"
+          }
+        },
+        "required": [
+          "id",
+          "job",
+          "contact",
+          "contact_name",
+          "sent_on",
+          "status",
+          "accepted_on",
+          "messaged_on",
+          "closed_on",
+          "last_change_on",
+          "days_since_change",
+          "undo_until",
+          "outreach_record_id"
+        ],
+        "title": "ConnectionOut",
         "type": "object"
       },
       "ContactModel": {
@@ -1224,6 +1590,104 @@
           "last_used_at"
         ],
         "title": "ConversationOut",
+        "type": "object"
+      },
+      "Correct": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "enum": [
+              "not_job",
+              "applied",
+              "under_review",
+              "assessment",
+              "interview",
+              "round_cleared",
+              "rejected",
+              "offer",
+              "closed"
+            ],
+            "title": "Answer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "Correct",
+        "type": "object"
+      },
+      "CorrectedOut": {
+        "properties": {
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "new_reading_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Reading Id"
+          },
+          "undone": {
+            "title": "Undone",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "new_reading_id",
+          "change",
+          "undone"
+        ],
+        "title": "CorrectedOut",
+        "type": "object"
+      },
+      "CorrectionOut": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "sender": {
+            "title": "Sender",
+            "type": "string"
+          },
+          "subject_shape": {
+            "title": "Subject Shape",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sender",
+          "subject_shape",
+          "answer",
+          "created_at"
+        ],
+        "title": "CorrectionOut",
         "type": "object"
       },
       "CreatedOut": {
@@ -2309,7 +2773,7 @@
           "source": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/hiretitan__search__api__interviews__SourceOut"
+                "$ref": "#/components/schemas/climb__search__api__interviews__SourceOut"
               },
               {
                 "type": "null"
@@ -2354,7 +2818,10 @@
               "inquired",
               "scheduled",
               "cleared",
-              "failed"
+              "failed",
+              "rejected",
+              "offer",
+              "closed"
             ],
             "title": "State",
             "type": "string"
@@ -2371,8 +2838,15 @@
         "description": "The latest round of a pipeline job, for the Status column (feature 002e).",
         "properties": {
           "round": {
-            "title": "Round",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round"
           },
           "state": {
             "title": "State",
@@ -2380,8 +2854,7 @@
           }
         },
         "required": [
-          "state",
-          "round"
+          "state"
         ],
         "title": "InterviewSummaryOut",
         "type": "object"
@@ -2521,6 +2994,34 @@
             "title": "May Have Closed",
             "type": "boolean"
           },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rejected",
+                  "offer",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
+          },
           "posted_at": {
             "anyOf": [
               {
@@ -2551,7 +3052,7 @@
           },
           "sources": {
             "items": {
-              "$ref": "#/components/schemas/hiretitan__search__api__models__SourceOut"
+              "$ref": "#/components/schemas/climb__search__api__models__SourceOut"
             },
             "title": "Sources",
             "type": "array"
@@ -2801,6 +3302,34 @@
             "title": "May Have Closed",
             "type": "boolean"
           },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rejected",
+                  "offer",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
+          },
           "pay_text": {
             "anyOf": [
               {
@@ -2849,7 +3378,7 @@
           },
           "sources": {
             "items": {
-              "$ref": "#/components/schemas/hiretitan__search__api__models__SourceOut"
+              "$ref": "#/components/schemas/climb__search__api__models__SourceOut"
             },
             "title": "Sources",
             "type": "array"
@@ -2914,6 +3443,29 @@
         "title": "JobDetailOut",
         "type": "object"
       },
+      "JobOut": {
+        "properties": {
+          "company": {
+            "title": "Company",
+            "type": "string"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "title",
+          "company"
+        ],
+        "title": "JobOut",
+        "type": "object"
+      },
       "KeyIn": {
         "additionalProperties": false,
         "properties": {
@@ -2976,6 +3528,69 @@
           "score"
         ],
         "title": "KeywordMatchOut",
+        "type": "object"
+      },
+      "LatestCheckOut": {
+        "description": "The result line under a check button (007).",
+        "properties": {
+          "dropped": {
+            "title": "Dropped",
+            "type": "integer"
+          },
+          "ended": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "read": {
+            "title": "Read",
+            "type": "integer"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "search_run_id": {
+            "format": "uuid",
+            "title": "Search Run Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "updates_applied": {
+            "title": "Updates Applied",
+            "type": "integer"
+          },
+          "updates_waiting": {
+            "title": "Updates Waiting",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "search_run_id",
+          "scope",
+          "started_at",
+          "ended",
+          "listed",
+          "read",
+          "dropped",
+          "updates_applied",
+          "updates_waiting"
+        ],
+        "title": "LatestCheckOut",
         "type": "object"
       },
       "LinkJobOut": {
@@ -3159,6 +3774,11 @@
             "title": "Already In Pipeline",
             "type": "array"
           },
+          "dropped": {
+            "default": 0,
+            "title": "Dropped",
+            "type": "integer"
+          },
           "emails_listed": {
             "title": "Emails Listed",
             "type": "integer"
@@ -3190,6 +3810,11 @@
             "title": "More Remaining",
             "type": "boolean"
           },
+          "scope": {
+            "default": "all",
+            "title": "Scope",
+            "type": "string"
+          },
           "trigger": {
             "title": "Trigger",
             "type": "string"
@@ -3200,6 +3825,16 @@
             },
             "title": "Unreadable",
             "type": "array"
+          },
+          "updates_applied": {
+            "default": 0,
+            "title": "Updates Applied",
+            "type": "integer"
+          },
+          "updates_waiting": {
+            "default": 0,
+            "title": "Updates Waiting",
+            "type": "integer"
           },
           "window_start": {
             "format": "date-time",
@@ -3511,15 +4146,61 @@
       },
       "Notice": {
         "properties": {
-          "count": {
-            "title": "Count",
+          "changed": {
+            "title": "Changed",
+            "type": "integer"
+          },
+          "waiting": {
+            "title": "Waiting",
             "type": "integer"
           }
         },
         "required": [
-          "count"
+          "changed",
+          "waiting"
         ],
         "title": "Notice",
+        "type": "object"
+      },
+      "NoticeOut": {
+        "properties": {
+          "acceptance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AcceptanceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "connection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConnectionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "enum": [
+              "accepted",
+              "accepted_stale",
+              "waiting",
+              "acceptance"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "connection",
+          "acceptance"
+        ],
+        "title": "NoticeOut",
         "type": "object"
       },
       "OnboardingOut": {
@@ -3577,6 +4258,75 @@
           "active_run_id"
         ],
         "title": "OnboardingOut",
+        "type": "object"
+      },
+      "OutcomeIn": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "rejected",
+              "offer",
+              "closed"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "OutcomeIn",
+        "type": "object"
+      },
+      "OutreachIn": {
+        "description": "A LinkedIn message the person sent, recorded with no draft (005 R5).",
+        "properties": {
+          "channel": {
+            "const": "linkedin_message",
+            "title": "Channel",
+            "type": "string"
+          },
+          "contact_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Id"
+          },
+          "sent_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent On"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "title": "OutreachIn",
         "type": "object"
       },
       "OutreachList": {
@@ -3853,6 +4603,34 @@
             ],
             "title": "Merged Into"
           },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rejected",
+                  "offer",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "outcome_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome On"
+          },
           "pay_text": {
             "anyOf": [
               {
@@ -3901,7 +4679,7 @@
           },
           "sources": {
             "items": {
-              "$ref": "#/components/schemas/hiretitan__search__api__models__SourceOut"
+              "$ref": "#/components/schemas/climb__search__api__models__SourceOut"
             },
             "title": "Sources",
             "type": "array"
@@ -4156,12 +4934,27 @@
             "title": "Cleared",
             "type": "integer"
           },
+          "closed": {
+            "default": 0,
+            "title": "Closed",
+            "type": "integer"
+          },
           "failed": {
             "title": "Failed",
             "type": "integer"
           },
           "inquired": {
             "title": "Inquired",
+            "type": "integer"
+          },
+          "offer": {
+            "default": 0,
+            "title": "Offer",
+            "type": "integer"
+          },
+          "rejected": {
+            "default": 0,
+            "title": "Rejected",
             "type": "integer"
           },
           "scheduled": {
@@ -5085,6 +5878,82 @@
         "title": "RecipientsOut",
         "type": "object"
       },
+      "RecordIn": {
+        "properties": {
+          "add_company": {
+            "default": false,
+            "title": "Add Company",
+            "type": "boolean"
+          },
+          "contact_ref": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Ref"
+          },
+          "new_contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConnectionNewContactIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sent_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent On"
+          }
+        },
+        "title": "RecordIn",
+        "type": "object"
+      },
+      "RecordedOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "job_state": {
+            "title": "Job State",
+            "type": "string"
+          },
+          "status": {
+            "const": "pending",
+            "title": "Status",
+            "type": "string"
+          },
+          "undo_until": {
+            "format": "date-time",
+            "title": "Undo Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "job_state",
+          "undo_until"
+        ],
+        "title": "RecordedOut",
+        "type": "object"
+      },
       "RefCardOut": {
         "properties": {
           "kind": {
@@ -5160,6 +6029,63 @@
           }
         },
         "title": "Resolve",
+        "type": "object"
+      },
+      "ResolveIn": {
+        "properties": {
+          "add_company": {
+            "default": false,
+            "title": "Add Company",
+            "type": "boolean"
+          },
+          "connection_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connection Id"
+          },
+          "contact_ref": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Ref"
+          },
+          "job_ref": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Ref"
+          },
+          "new_contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConnectionNewContactIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "ResolveIn",
         "type": "object"
       },
       "Resolved": {
@@ -6732,6 +7658,15 @@
             "default": false,
             "title": "Reread Last Day",
             "type": "boolean"
+          },
+          "scope": {
+            "default": "alerts",
+            "enum": [
+              "alerts",
+              "updates"
+            ],
+            "title": "Scope",
+            "type": "string"
           }
         },
         "title": "StartCheckBody",
@@ -6784,31 +7719,6 @@
           "run_id"
         ],
         "title": "StartedOut",
-        "type": "object"
-      },
-      "StatusIn": {
-        "properties": {
-          "job": {
-            "maxLength": 60,
-            "title": "Job",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "applied",
-              "inquired",
-              "not_applied",
-              "not_inquired"
-            ],
-            "title": "Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "job",
-          "status"
-        ],
-        "title": "StatusIn",
         "type": "object"
       },
       "StatusOut": {
@@ -6877,6 +7787,17 @@
             },
             "title": "Target Roles",
             "type": "array"
+          },
+          "years_experience": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years Experience"
           }
         },
         "title": "SuggestionsOut",
@@ -7377,7 +8298,7 @@
         "title": "YearMonthModel",
         "type": "object"
       },
-      "hiretitan__assistant__api__changes__PasteIn": {
+      "climb__assistant__api__changes__PasteIn": {
         "properties": {
           "company": {
             "anyOf": [
@@ -7433,7 +8354,32 @@
         "title": "PasteIn",
         "type": "object"
       },
-      "hiretitan__assistant__api__staged__SavedOut": {
+      "climb__assistant__api__quick__StatusIn": {
+        "properties": {
+          "job": {
+            "maxLength": 60,
+            "title": "Job",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "applied",
+              "inquired",
+              "not_applied",
+              "not_inquired"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job",
+          "status"
+        ],
+        "title": "StatusIn",
+        "type": "object"
+      },
+      "climb__assistant__api__staged__SavedOut": {
         "properties": {
           "summary": {
             "title": "Summary",
@@ -7446,7 +8392,7 @@
         "title": "SavedOut",
         "type": "object"
       },
-      "hiretitan__assistant__api__staged__SentIn": {
+      "climb__assistant__api__staged__SentIn": {
         "description": "The answer to \"Did you send it?\"; an email's yes also says what it was (004 FR-022).",
         "properties": {
           "purpose": {
@@ -7475,7 +8421,24 @@
         "title": "SentIn",
         "type": "object"
       },
-      "hiretitan__drafts__api__drafts__SentIn": {
+      "climb__connections__api__connections__StatusIn": {
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "gave_up"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "StatusIn",
+        "type": "object"
+      },
+      "climb__drafts__api__drafts__SentIn": {
         "properties": {
           "add_company": {
             "default": false,
@@ -7535,7 +8498,7 @@
         "title": "SentIn",
         "type": "object"
       },
-      "hiretitan__preferences__api__router__SavedOut": {
+      "climb__preferences__api__router__SavedOut": {
         "properties": {
           "saved_at": {
             "format": "date-time",
@@ -7549,7 +8512,7 @@
         "title": "SavedOut",
         "type": "object"
       },
-      "hiretitan__search__api__contacts__ContactIn": {
+      "climb__search__api__contacts__ContactIn": {
         "properties": {
           "confidence": {
             "anyOf": [
@@ -7626,7 +8589,7 @@
         "title": "ContactIn",
         "type": "object"
       },
-      "hiretitan__search__api__interviews__ContactIn": {
+      "climb__search__api__interviews__ContactIn": {
         "properties": {
           "email": {
             "anyOf": [
@@ -7686,7 +8649,7 @@
         "title": "ContactIn",
         "type": "object"
       },
-      "hiretitan__search__api__interviews__SourceOut": {
+      "climb__search__api__interviews__SourceOut": {
         "properties": {
           "firm_name": {
             "anyOf": [
@@ -7715,7 +8678,7 @@
         "title": "SourceOut",
         "type": "object"
       },
-      "hiretitan__search__api__jobs__PasteIn": {
+      "climb__search__api__jobs__PasteIn": {
         "properties": {
           "company": {
             "anyOf": [
@@ -7770,7 +8733,7 @@
         "title": "PasteIn",
         "type": "object"
       },
-      "hiretitan__search__api__models__SourceOut": {
+      "climb__search__api__models__SourceOut": {
         "properties": {
           "alert_date": {
             "anyOf": [
@@ -7814,7 +8777,7 @@
     }
   },
   "info": {
-    "title": "HireTitan",
+    "title": "Climb",
     "version": "0.1.0"
   },
   "openapi": "3.1.0",
@@ -8124,7 +9087,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/hiretitan__assistant__api__changes__PasteIn"
+                "$ref": "#/components/schemas/climb__assistant__api__changes__PasteIn"
               }
             }
           },
@@ -8179,7 +9142,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/StatusIn"
+                "$ref": "#/components/schemas/climb__assistant__api__quick__StatusIn"
               }
             }
           },
@@ -8575,7 +9538,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/hiretitan__assistant__api__staged__SavedOut"
+                  "$ref": "#/components/schemas/climb__assistant__api__staged__SavedOut"
                 }
               }
             },
@@ -8617,7 +9580,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/hiretitan__assistant__api__staged__SentIn"
+                "$ref": "#/components/schemas/climb__assistant__api__staged__SentIn"
               }
             }
           },
@@ -8628,7 +9591,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/hiretitan__assistant__api__staged__SavedOut"
+                  "$ref": "#/components/schemas/climb__assistant__api__staged__SavedOut"
                 }
               }
             },
@@ -9065,7 +10028,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/hiretitan__search__api__contacts__ContactIn"
+                "$ref": "#/components/schemas/climb__search__api__contacts__ContactIn"
               }
             }
           },
@@ -9388,6 +10351,369 @@
         ]
       }
     },
+    "/api/v1/connections": {
+      "get": {
+        "description": "Every recorded request across jobs, newest first, for the Connections tab (FR-018).",
+        "operationId": "all_connections_api_v1_connections_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "accepted",
+                    "messaged",
+                    "gave_up"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConnectionOut"
+                  },
+                  "title": "Response All Connections Api V1 Connections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "All Connections",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/acceptances/{acceptance_id}/dismiss": {
+      "post": {
+        "operationId": "dismiss_acceptance_api_v1_connections_acceptances__acceptance_id__dismiss_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "acceptance_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Acceptance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dismiss Acceptance",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/acceptances/{acceptance_id}/resolve": {
+      "post": {
+        "description": "Settle an acceptance the check could not match: pick the request it was for, or record\nit for a job (FR-011). The request becomes Accepted on the email's date.",
+        "operationId": "resolve_api_v1_connections_acceptances__acceptance_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "acceptance_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Acceptance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/notices": {
+      "get": {
+        "operationId": "notices_api_v1_connections_notices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NoticeOut"
+                  },
+                  "title": "Response Notices Api V1 Connections Notices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Notices",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/{request_id}/keep-waiting": {
+      "post": {
+        "description": "Hide the waiting notice for another 7 days (FR-015).",
+        "operationId": "keep_waiting_on_api_v1_connections__request_id__keep_waiting_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Keep Waiting On",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/{request_id}/notice-answered": {
+      "post": {
+        "operationId": "notice_answered_api_v1_connections__request_id__notice_answered_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnsweredIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Notice Answered",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/{request_id}/status": {
+      "post": {
+        "description": "The person marks a request Accepted or Gave up (FR-009), today, with Undo for 7 days.",
+        "operationId": "change_status_api_v1_connections__request_id__status_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/climb__connections__api__connections__StatusIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Status",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/{request_id}/undo": {
+      "post": {
+        "description": "Undo the request's last status change (FR-006).",
+        "operationId": "undo_change_api_v1_connections__request_id__undo_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Undo Change",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
     "/api/v1/data/delete-all": {
       "post": {
         "operationId": "delete_everything_api_v1_data_delete_all_post",
@@ -9553,7 +10879,7 @@
     },
     "/api/v1/drafts/{draft_id}/sent": {
       "post": {
-        "description": "The person sent this draft themselves; HireTitan only records it (004 FR-021).",
+        "description": "The person sent this draft themselves; Climb only records it (004 FR-021).",
         "operationId": "mark_sent_api_v1_drafts__draft_id__sent_post",
         "parameters": [
           {
@@ -9571,7 +10897,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/hiretitan__drafts__api__drafts__SentIn"
+                "$ref": "#/components/schemas/climb__drafts__api__drafts__SentIn"
               }
             }
           },
@@ -10283,7 +11609,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/hiretitan__search__api__jobs__PasteIn"
+                "$ref": "#/components/schemas/climb__search__api__jobs__PasteIn"
               }
             }
           },
@@ -10492,6 +11818,105 @@
         "summary": "Applied",
         "tags": [
           "jobs"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}/connections": {
+      "get": {
+        "operationId": "for_job_api_v1_jobs__job_id__connections_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConnectionOut"
+                  },
+                  "title": "Response For Job Api V1 Jobs  Job Id  Connections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "For Job",
+        "tags": [
+          "connections"
+        ]
+      },
+      "post": {
+        "description": "The person sent a connection request on LinkedIn; record it (FR-001).",
+        "operationId": "record_api_v1_jobs__job_id__connections_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record",
+        "tags": [
+          "connections"
         ]
       }
     },
@@ -10845,7 +12270,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/hiretitan__search__api__interviews__ContactIn"
+                "$ref": "#/components/schemas/climb__search__api__interviews__ContactIn"
               }
             }
           },
@@ -11081,6 +12506,100 @@
         ]
       }
     },
+    "/api/v1/jobs/{job_id}/outcome": {
+      "delete": {
+        "operationId": "delete_outcome_api_v1_jobs__job_id__outcome_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Outcome",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "put": {
+        "operationId": "put_outcome_api_v1_jobs__job_id__outcome_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutcomeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Outcome",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
     "/api/v1/jobs/{job_id}/outreach": {
       "get": {
         "operationId": "job_outreach_api_v1_jobs__job_id__outreach_get",
@@ -11119,6 +12638,58 @@
           }
         },
         "summary": "Job Outreach",
+        "tags": [
+          "drafts"
+        ]
+      },
+      "post": {
+        "description": "The person sent a LinkedIn message themselves; Climb only records it (005 R5).",
+        "operationId": "record_message_api_v1_jobs__job_id__outreach_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutreachIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Message",
         "tags": [
           "drafts"
         ]
@@ -11517,6 +13088,50 @@
         ]
       }
     },
+    "/api/v1/jobs/{job_id}/updates": {
+      "get": {
+        "description": "What email said about this job: the job's \"Updates from email\" history.",
+        "operationId": "job_updates_api_v1_jobs__job_id__updates_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Updates",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
     "/api/v1/mail/applications": {
       "get": {
         "operationId": "list_applications_api_v1_mail_applications_get",
@@ -11590,6 +13205,95 @@
           }
         },
         "summary": "Seen",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/applications/{reading_id}/correct": {
+      "post": {
+        "operationId": "correct_api_v1_mail_applications__reading_id__correct_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reading_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Reading Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Correct"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CorrectedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Correct",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/applications/{reading_id}/dismiss": {
+      "post": {
+        "operationId": "dismiss_api_v1_mail_applications__reading_id__dismiss_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reading_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Reading Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dismiss",
         "tags": [
           "mail"
         ]
@@ -11739,6 +13443,60 @@
         ]
       }
     },
+    "/api/v1/mail/checks/latest": {
+      "get": {
+        "operationId": "latest_api_v1_mail_checks_latest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "scope",
+            "required": true,
+            "schema": {
+              "enum": [
+                "alerts",
+                "updates"
+              ],
+              "title": "Scope",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/LatestCheckOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Latest Api V1 Mail Checks Latest Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
     "/api/v1/mail/connect": {
       "post": {
         "operationId": "connect_api_v1_mail_connect_post",
@@ -11795,6 +13553,67 @@
           }
         },
         "summary": "Get Connection",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/corrections": {
+      "get": {
+        "operationId": "list_corrections_api_v1_mail_corrections_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CorrectionOut"
+                  },
+                  "title": "Response List Corrections Api V1 Mail Corrections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Corrections",
+        "tags": [
+          "mail"
+        ]
+      }
+    },
+    "/api/v1/mail/corrections/{correction_id}": {
+      "delete": {
+        "operationId": "remove_correction_api_v1_mail_corrections__correction_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "correction_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Correction Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Correction",
         "tags": [
           "mail"
         ]
@@ -12252,7 +14071,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/hiretitan__preferences__api__router__SavedOut"
+                  "$ref": "#/components/schemas/climb__preferences__api__router__SavedOut"
                 }
               }
             },

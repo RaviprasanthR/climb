@@ -1,0 +1,30 @@
+id: app-personal-15
+group: application
+system: lever
+sender: Kwik Commerce Recruiting <no-reply@hire.lever.co>
+subject: Your interview with Kwik Commerce is confirmed
+date: Fri, 06 Nov 2026 16:47:00 +0100
+format: text
+body: |-
+  Hello Jane Doe,
+
+  Your hiring manager interview for Customer Success Manager is confirmed for Thursday, 12 November 2026 at 4:45 PM AEST.
+
+  Profile
+  Name: Jane Doe
+  Phone: +91 90000 00000
+  LinkedIn profile: linkedin.com/in/jane-doe-synthetic
+  Date of birth: 01/01/1990
+expected:
+  kind: job
+  event: interview
+  company: Kwik Commerce
+  role: Customer Success Manager
+  interview_at: '2026-11-12T16:45:00+10:00'
+  round_kind: managerial
+  round_number: null
+  job:
+    company: Kwik Commerce
+    title: Customer Success Manager (Remote)
+personal: true
+message_id: <app-personal-15@mail.hire.lever.co>

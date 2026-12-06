@@ -1,0 +1,18 @@
+id: look-course-04
+group: lookalike
+system: lookalike
+sender: CodeCamp Academy <hello@codecamp-academy.example.invalid>
+subject: Congratulations! You have been shortlisted for a scholarship
+date: Mon, 23 Nov 2026 10:00:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  Apply for the scholarship by Wednesday 16 December. We are pleased to offer limited seats.
+
+  Unsubscribe | Privacy policy
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-04@mail.codecamp-academy.example.invalid>

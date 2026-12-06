@@ -1,0 +1,16 @@
+id: look-rental-01
+group: lookalike
+system: lookalike
+sender: Lettings Team <lets@greenview-homes.example.invalid>
+subject: Your rental application
+date: Mon, 23 Nov 2026 09:30:00 +0000
+format: html
+body: |-
+  Hi Jane,
+
+  Thank you for applying for the 2-bedroom flat at Elm Court. Your application is being reviewed by the landlord.
+lookalike_group: rental
+expected:
+  kind: not_job
+  job: null
+message_id: <look-rental-01@mail.greenview-homes.example.invalid>

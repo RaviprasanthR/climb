@@ -1,0 +1,23 @@
+id: app-rejected-20
+group: application
+system: recruitee
+sender: Prestige Games Hiring Team <no-reply@recruitee.com>
+subject: An update from Prestige Games
+date: Fri, 13 Nov 2026 09:30:00 +0100
+format: html
+body: |-
+  Thank you for taking the time to interview with us. We won't be progressing your application any further.
+
+  Sincerely,
+  Prestige Games Recruiting
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Prestige Games
+  role: null
+  job:
+    company: Prestige Games
+    title: QA Engineer (Remote)
+message_id: <app-rejected-20@mail.recruitee.com>

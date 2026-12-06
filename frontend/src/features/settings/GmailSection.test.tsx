@@ -635,28 +635,16 @@ describe('GmailSection: the set-up as steps (US6)', () => {
     )
   })
 
-  it('US6 AS5 connected and never checked: the first check is next and can be started', async () => {
+  it('US6 AS5 connected and never checked: the check step is next and has no check button', async () => {
     connection = { ...base, state: 'connected', address: 'jobseeker@example.invalid', credentials_set: true }
-    const user = userEvent.setup()
-    calls = stubApi((call) => {
-      if (call.path === '/mail/connection') return connection
-      if (call.method === 'POST' && call.path === '/mail/checks')
-        return new Response(JSON.stringify({ search_run_id: 'r1' }), {
-          status: 202,
-        })
-      return undefined
-    })
     renderSection()
 
     await screen.findByRole('list', { name: 'Gmail set-up steps' })
     const check = step(3)
     expect(check).toHaveAttribute('aria-current', 'step')
-    await user.click(within(check).getByRole('button', { name: 'Check job-alert mail' }))
-
-    await waitFor(() =>
-      expect(calls.some((c) => c.method === 'POST' && c.path === '/mail/checks')).toBe(true),
-    )
-    expect(await within(check).findByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/')
+    expect(within(check).queryByRole('button', { name: /check/i })).not.toBeInTheDocument()
+    expect(within(check).getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/explore')
+    expect(within(check).getByRole('link', { name: 'Jobs' })).toHaveAttribute('href', '/')
   })
 
   it('US6 AS5 everything done: no step is current, each keeps its summary', async () => {
@@ -744,7 +732,7 @@ describe('GmailSection: review fixes', () => {
     expect(screen.getByRole('button', { name: 'Change client ID and secret' })).toBeInTheDocument()
   })
 
-  it('once checked, the check step offers the check itself, not a second click', async () => {
+  it('US6 once checked, Settings still has no check button and no read-again button', async () => {
     connection = {
       ...base,
       state: 'connected',
@@ -755,45 +743,7 @@ describe('GmailSection: review fixes', () => {
     renderSection()
 
     await screen.findByRole('list', { name: 'Gmail set-up steps' })
-    const check = steps()[3] as HTMLElement
-    expect(within(check).getByRole('button', { name: 'Check job-alert mail' })).toBeInTheDocument()
-  })
-
-  it('FR-013e once checked, the check step can read the last day again', async () => {
-    connection = {
-      ...base,
-      state: 'connected',
-      address: 'jobseeker@example.invalid',
-      credentials_set: true,
-      last_check_started_at: '2026-11-22T12:00:00Z',
-    }
-    const user = userEvent.setup()
-    calls = stubApi((call) => {
-      if (call.path === '/mail/connection') return connection
-      if (call.method === 'POST' && call.path === '/mail/checks')
-        return new Response(JSON.stringify({ search_run_id: 'r1' }), { status: 202 })
-      return undefined
-    })
-    renderSection()
-
-    await screen.findByRole('list', { name: 'Gmail set-up steps' })
-    const check = steps()[3] as HTMLElement
-    expect(within(check).getByText(/reads the last 24 hours of alert mail again/i)).toBeInTheDocument()
-    await user.click(within(check).getByRole('button', { name: 'Read the last day again' }))
-
-    await waitFor(() =>
-      expect(
-        calls.filter((c) => c.method === 'POST' && c.path === '/mail/checks').map((c) => c.body),
-      ).toEqual([{ reread_last_day: true }]),
-    )
-    expect(await within(check).findByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/')
-  })
-
-  it('FR-013e never checked: no read-again button yet', async () => {
-    connection = { ...base, state: 'connected', address: 'jobseeker@example.invalid', credentials_set: true }
-    renderSection()
-
-    await screen.findByRole('list', { name: 'Gmail set-up steps' })
+    expect(screen.queryByRole('button', { name: 'Check job-alert mail' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Read the last day again' })).not.toBeInTheDocument()
   })
 
@@ -827,7 +777,7 @@ describe('GmailSection: review fixes', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Show senders' }))
     expect(
-      screen.queryByRole('heading', { name: 'Senders HireTitan reads' }),
+      screen.queryByRole('heading', { name: 'Senders Climb reads' }),
     ).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Senders' })).toBeInTheDocument()
   })

@@ -1,0 +1,16 @@
+id: look-platform-05
+group: lookalike
+system: lookalike
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: People like you are getting hired
+date: Tue, 17 Nov 2026 13:00:00 -0500
+format: html
+body: |-
+  Dear customer,
+
+  Here are tips from members who recently found a job. Interview advice inside.
+lookalike_group: platform
+expected:
+  kind: not_job
+  job: null
+message_id: <look-platform-05@mail.naukri.com>

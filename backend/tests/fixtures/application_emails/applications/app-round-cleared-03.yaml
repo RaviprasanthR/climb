@@ -1,0 +1,28 @@
+id: app-round-cleared-03
+group: application
+system: keka
+sender: Soylent Labs Careers <noreply@keka.com>
+subject: You have progressed to the final round
+date: Fri, 13 Nov 2026 10:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Congratulations! You have passed the previous stage and move ahead to the final round for Product Manager.
+
+  It is scheduled for Monday, 23 November 2026 at 2:00 PM SGT.
+
+  Thanks,
+  The Soylent Labs Hiring Team
+expected:
+  kind: job
+  event: round_cleared
+  company: Soylent Labs
+  role: Product Manager
+  interview_at: '2026-11-23T14:00:00+08:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Soylent Labs
+    title: Product Manager
+message_id: <app-round-cleared-03@mail.keka.com>

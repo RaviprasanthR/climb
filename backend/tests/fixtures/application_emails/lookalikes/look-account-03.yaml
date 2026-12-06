@@ -1,0 +1,16 @@
+id: look-account-03
+group: lookalike
+system: lookalike
+sender: Account Security <security@cloudbox.example.invalid>
+subject: Unfortunately your account verification failed
+date: Tue, 10 Nov 2026 11:12:00 -0500
+format: html
+body: |-
+  Dear customer,
+
+  Unfortunately we could not verify your identity. Please try again with a clearer photo.
+lookalike_group: account
+expected:
+  kind: not_job
+  job: null
+message_id: <look-account-03@mail.cloudbox.example.invalid>

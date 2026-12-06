@@ -1,0 +1,28 @@
+id: app-interview-04
+group: application
+system: recruitee
+sender: Vandelay Systems Hiring Team <no-reply@recruitee.com>
+subject: 'Invitation to interview: Solutions Architect'
+date: Thu, 26 Nov 2026 10:47:00 +0530
+format: html
+body: |-
+  Dear Jane,
+
+  Following your application, we invite you to an interview.
+
+  Date and time: Wednesday 2 Dec, 2:15 PM EST
+
+  Warm wishes,
+  People Operations, Vandelay Systems
+expected:
+  kind: job
+  event: interview
+  company: Vandelay Systems
+  role: Solutions Architect
+  interview_at: '2026-12-02T14:15:00-05:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Vandelay Systems
+    title: Solutions Architect
+message_id: <app-interview-04@mail.recruitee.com>

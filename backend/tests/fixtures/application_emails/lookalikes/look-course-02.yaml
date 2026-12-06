@@ -1,0 +1,16 @@
+id: look-course-02
+group: lookalike
+system: lookalike
+sender: SkillBridge <learn@skillbridge.example.invalid>
+subject: Your free skills assessment
+date: Mon, 23 Nov 2026 11:12:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  Take our 10-minute skills assessment and get a personalised learning plan. Offer ends soon.
+lookalike_group: course
+expected:
+  kind: not_job
+  job: null
+message_id: <look-course-02@mail.skillbridge.example.invalid>

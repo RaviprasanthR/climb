@@ -1,0 +1,21 @@
+id: app-foreign-3
+group: application
+system: personio
+sender: Tyrell Software <no-reply@personio.de>
+subject: Votre candidature chez Tyrell Software
+date: Wed, 04 Nov 2026 11:12:00 +0800
+format: text
+body: |-
+  Bonjour Jane,
+
+  Nous avons bien étudié votre candidature pour le poste de DevOps Engineer. Malheureusement nous ne pouvons pas y donner suite.
+needs_ai: true
+expected:
+  kind: job
+  event: rejected
+  company: Tyrell Software
+  role: DevOps Engineer
+  job:
+    company: Tyrell Software
+    title: DevOps Engineer
+message_id: <app-foreign-3@mail.personio.de>

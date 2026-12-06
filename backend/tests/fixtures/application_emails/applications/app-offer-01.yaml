@@ -1,0 +1,25 @@
+id: app-offer-01
+group: application
+system: greenhouse
+sender: Hooli Cloud <no-reply@greenhouse.io>
+subject: Offer letter from Hooli Cloud
+date: Wed, 11 Nov 2026 13:47:00 +0000
+format: text
+body: |-
+  Please find attached your offer letter for the QA Engineer position at Hooli Cloud.
+
+  We would be delighted to have you on board.
+
+  Sincerely,
+  Hooli Cloud Recruiting
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: offer
+  company: Hooli Cloud
+  role: QA Engineer
+  job:
+    company: Hooli Cloud
+    title: QA Engineer
+message_id: <app-offer-01@mail.greenhouse.io>

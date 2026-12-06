@@ -14,6 +14,10 @@ const SITE_NAMES: Record<string, string> = {
   foundit: 'Foundit',
   instahyre: 'Instahyre',
   cutshort: 'Cutshort',
+  wellfound: 'Wellfound',
+  workable: 'Workable',
+  greenhouse: 'Greenhouse',
+  ashby: 'Ashby',
 }
 const FIELD = 'w-full rounded-md border border-muted-foreground bg-background px-3 py-2 text-sm'
 // the server's plain-address rule (lower-cased first); the server stays the judge
@@ -94,7 +98,7 @@ export function MailSenders({ heading = true }: { heading?: boolean } = {}) {
 
   return (
     <div className="space-y-3">
-      {heading && <h3 className="font-medium">Senders HireTitan reads</h3>}
+      {heading && <h3 className="font-medium">Senders Climb reads</h3>}
       <p className="text-sm text-muted-small">
         Mail from these addresses, and from each site's own domain (for example naukri.com), is
         looked at; only job alerts in it are kept and the rest is dropped. Switch a site off to

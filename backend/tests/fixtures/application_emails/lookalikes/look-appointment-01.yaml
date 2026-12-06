@@ -1,0 +1,18 @@
+id: look-appointment-01
+group: lookalike
+system: lookalike
+sender: City Clinic <appointments@cityclinic.example.invalid>
+subject: Appointment confirmed
+date: Tue, 03 Nov 2026 11:00:00 +0000
+format: text
+body: |-
+  Dear customer,
+
+  Your appointment is confirmed for Monday 14 December at 10:15 AM. Please arrive early.
+
+  This is an automated message.
+lookalike_group: appointment
+expected:
+  kind: not_job
+  job: null
+message_id: <look-appointment-01@mail.cityclinic.example.invalid>

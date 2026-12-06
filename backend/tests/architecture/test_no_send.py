@@ -1,10 +1,10 @@
 """Constitution I: the app never sends messages, emails or applications.
 
-Two static checks over ``src/hiretitan`` (AST, so comments and strings don't count):
+Two static checks over ``src/climb`` (AST, so comments and strings don't count):
 
 * no module that can send messages is imported;
 * every HTTP or AI client is built against a host in
-  ``hiretitan.platform.security.outbound_allowlist``, and no one-shot HTTP helper
+  ``climb.platform.security.outbound_allowlist``, and no one-shot HTTP helper
   (``httpx.get``, ``urllib.request.urlopen``, ``requests``) is used at all.
 
 Each check also runs on planted sources so a broken scanner can't pass silently.
@@ -20,14 +20,14 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from hiretitan.platform.security import outbound_allowlist
-from hiretitan.platform.security.outbound_allowlist import (
+from climb.platform.security import outbound_allowlist
+from climb.platform.security.outbound_allowlist import (
     ALLOWED_HOSTS,
     OutboundHostNotAllowedError,
     allowed_base_url,
 )
 
-PACKAGE = Path(__file__).resolve().parents[2] / "src" / "hiretitan"
+PACKAGE = Path(__file__).resolve().parents[2] / "src" / "climb"
 
 SENDING_MODULES = (
     "smtplib",
@@ -209,6 +209,24 @@ def test_constitution_VII_careers_pages_fetched_only_through_the_fetcher() -> No
                 source, is_fetcher=path.relative_to(PACKAGE) in HTTP_CLIENT_MODULES
             )
         )
+    }
+    assert violations == {}
+
+
+def test_005_the_connections_package_is_scanned_and_sends_and_fetches_nothing() -> None:
+    """005 T033: connection tracking only records what the person did by hand. It is read by the
+    scans above, builds no HTTP client, calls no mutating verb and imports no sending module (the
+    "Write the message" text is shown to the person, never sent)."""
+    files = [
+        (p, s)
+        for p, s in _package_sources()
+        if p.relative_to(PACKAGE).is_relative_to("connections")
+    ]
+    assert len(files) >= 5  # the package exists and the scan really reaches it
+    violations = {
+        str(path.relative_to(PACKAGE)): found
+        for path, source in files
+        if (found := sending_violations(source) + search_http_violations(source, is_fetcher=False))
     }
     assert violations == {}
 
@@ -447,7 +465,7 @@ JOB_SITE_HOSTS = (
 # langgraph: the check workflow (mail/workflow) is a LangGraph graph like the other workflows
 MAIL_THIRD_PARTY = frozenset(
     {
-        "hiretitan",
+        "climb",
         "sqlalchemy",
         "pydantic",
         "yaml",

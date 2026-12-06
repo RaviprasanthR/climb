@@ -1,0 +1,23 @@
+id: app-rejected-15
+group: application
+system: jobvite
+sender: Massive Payments Recruiting <no-reply@jobvite.com>
+subject: Sorry, Jane
+date: Fri, 13 Nov 2026 09:00:00 +0100
+format: text
+body: |-
+  Dear Jane,
+
+  We have read your application for Site Reliability Engineer with interest, but we will not be going ahead with it. Thank you for your interest in Massive Payments.
+
+  Sincerely,
+  Massive Payments Recruiting
+expected:
+  kind: job
+  event: rejected
+  company: Massive Payments
+  role: Site Reliability Engineer
+  job:
+    company: Massive Payments
+    title: Site Reliability Engineer
+message_id: <app-rejected-15@mail.jobvite.com>

@@ -1,0 +1,21 @@
+id: app-rejected-23
+group: application
+system: linkedin
+sender: LinkedIn <jobs-noreply@linkedin.com>
+subject: Your Nakatomi Security application
+date: Thu, 05 Nov 2026 13:47:00 -0500
+format: html
+body: |-
+  We appreciate your interest in Nakatomi Security. We've decided not to proceed with your application for Business Analyst.
+
+  Sincerely,
+  Nakatomi Security Recruiting
+expected:
+  kind: job
+  event: rejected
+  company: Nakatomi Security
+  role: Business Analyst
+  job:
+    company: Nakatomi Security
+    title: Business Analyst
+message_id: <app-rejected-23@mail.linkedin.com>

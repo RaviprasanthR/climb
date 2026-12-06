@@ -1,0 +1,25 @@
+id: app-rejected-25
+group: application
+system: ashby
+sender: Cyberdyne Analytics Careers <no-reply@ashbyhq.com>
+subject: Decision on your application
+date: Tue, 01 Dec 2026 18:47:00 +0530
+format: html
+body: |-
+  Hello,
+
+  It was a difficult decision, but we will not be taking your application forward at this stage.
+
+  Thank you,
+  Cyberdyne Analytics
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: rejected
+  company: Cyberdyne Analytics
+  role: null
+  job:
+    company: Cyberdyne Analytics
+    title: Backend Engineer
+message_id: <app-rejected-25@mail.ashbyhq.com>

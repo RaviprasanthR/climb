@@ -1,0 +1,25 @@
+id: app-assessment-10
+group: application
+system: freshteam
+sender: Acme Robotics HR <no-reply@freshteam.com>
+subject: 'Assignment: Platform Engineer'
+date: Tue, 03 Nov 2026 10:00:00 +0530
+format: text
+body: |-
+  Hi there,
+
+  Thank you for your application. The next stage is a short assignment. Instructions: https://assess.acme-robotics.example.invalid/t/390902
+
+  Thank you,
+  Acme Robotics
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: assessment
+  company: Acme Robotics
+  role: Platform Engineer
+  job:
+    company: Acme Robotics
+    title: Platform Engineer
+message_id: <app-assessment-10@mail.freshteam.com>

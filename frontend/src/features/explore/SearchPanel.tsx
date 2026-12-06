@@ -16,7 +16,7 @@ import {
 const ENDED: Record<string, string> = {
   finished: 'Search finished.',
   stopped_by_user: 'Search stopped. Jobs found so far are kept.',
-  // a search that ended under the old AI budget (no longer in HireTitan)
+  // a search that ended under the old AI budget (no longer in Climb)
   budget_reached: 'Search stopped. Jobs found so far are kept.',
   out_of_credit:
     'Your AI account is out of credit, so the search stopped. Jobs found so far are kept.',
@@ -302,9 +302,6 @@ export function SearchPanel() {
           <div className="ml-auto flex flex-wrap items-center gap-2">
             {run && (
               <>
-                <Button asChild variant="ghost" size="sm">
-                  <Link to={`/search/runs/${run.id}`}>See the summary</Link>
-                </Button>
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/search/history">Search history</Link>
                 </Button>

@@ -1,0 +1,16 @@
+id: look-appointment-03
+group: lookalike
+system: lookalike
+sender: Bright Smiles Dental <desk@brightsmiles.example.invalid>
+subject: Your application for a parking pass
+date: Tue, 10 Nov 2026 09:47:00 +0530
+format: html
+body: |-
+  We have received your application. Collect your pass from the office.
+
+  Unsubscribe | Privacy policy
+lookalike_group: appointment
+expected:
+  kind: not_job
+  job: null
+message_id: <look-appointment-03@mail.brightsmiles.example.invalid>

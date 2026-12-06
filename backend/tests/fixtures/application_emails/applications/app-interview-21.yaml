@@ -1,0 +1,30 @@
+id: app-interview-21
+group: application
+system: taleo
+sender: Hooli Cloud Careers <donotreply@taleo.net>
+subject: Meet the team
+date: Mon, 16 Nov 2026 10:30:00 +0000
+format: html
+body: |-
+  Dear Jane,
+
+  The next step is a conversation with the team you would join as Android Developer.
+
+  Time: a time we will confirm shortly
+
+  Warm wishes,
+  People Operations, Hooli Cloud
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: interview
+  company: Hooli Cloud
+  role: Android Developer
+  interview_at: null
+  round_kind: null
+  round_number: null
+  job:
+    company: Hooli Cloud
+    title: Android Developer (Remote)
+message_id: <app-interview-21@mail.taleo.net>

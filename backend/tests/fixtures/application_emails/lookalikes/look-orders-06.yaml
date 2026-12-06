@@ -1,0 +1,18 @@
+id: look-orders-06
+group: lookalike
+system: lookalike
+sender: Parcel Tracker <no-reply@parceltracker.example.invalid>
+subject: Return approved
+date: Tue, 17 Nov 2026 10:00:00 -0500
+format: html
+body: |-
+  Dear customer,
+
+  Your return application has been approved. Print the label and send the parcel.
+
+  This is an automated message.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-06@mail.parceltracker.example.invalid>

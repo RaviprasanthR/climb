@@ -1,0 +1,23 @@
+id: app-closed-08
+group: application
+system: personio
+sender: Wonka Digital <no-reply@personio.de>
+subject: Role cancelled
+date: Mon, 09 Nov 2026 10:12:00 -0500
+format: text
+body: |-
+  The Full Stack Developer opening has been cancelled. We apologise for the change.
+
+  Warm wishes,
+  People Operations, Wonka Digital
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: closed
+  company: Wonka Digital
+  role: Full Stack Developer
+  job:
+    company: Wonka Digital
+    title: Full Stack Developer II
+message_id: <app-closed-08@mail.personio.de>

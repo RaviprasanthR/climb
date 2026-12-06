@@ -18,7 +18,7 @@ const initialTurns = JSON.parse(
 const restart = (service: string) =>
   execSync(
     process.env[`E2E_RESTART_${service.toUpperCase()}`] ??
-      `docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart ${service}`,
+      `docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart ${service}`,
     { cwd: root, stdio: 'inherit' },
   )
 

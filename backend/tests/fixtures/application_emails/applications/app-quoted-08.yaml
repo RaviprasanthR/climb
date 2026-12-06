@@ -1,0 +1,25 @@
+id: app-quoted-08
+group: application
+system: company
+sender: Blue Sun Logistics Talent Acquisition <talent@blue-sun-logistics.example.invalid>
+subject: 'Re: Technical Writer at Blue Sun Logistics'
+date: Fri, 13 Nov 2026 18:47:00 +0000
+format: text
+body: |-
+  Hi Jane,
+
+  We will not be moving forward with your application for Technical Writer.
+
+  On Fri, 13 Nov 2026 at 10:00, Blue Sun Logistics <talent@blue-sun-logistics.example.invalid> wrote:
+  > Hi, are you available for an interview next week? Please share your availability.
+  > Regards, Blue Sun Logistics
+quoted: true
+expected:
+  kind: job
+  event: rejected
+  company: Blue Sun Logistics
+  role: Technical Writer
+  job:
+    company: Blue Sun Logistics
+    title: Technical Writer
+message_id: <app-quoted-08@mail.blue-sun-logistics.example.invalid>

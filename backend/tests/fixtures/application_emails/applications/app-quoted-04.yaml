@@ -1,0 +1,25 @@
+id: app-quoted-04
+group: application
+system: company
+sender: Bluth Homes Tech Talent Acquisition <jobs@bluth-homes-tech.example.invalid>
+subject: 'Re: iOS Engineer at Bluth Homes Tech'
+date: Thu, 19 Nov 2026 16:30:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Your application for iOS Engineer is still under review.
+
+  On Thu, 19 Nov 2026 at 10:00, Bluth Homes Tech <jobs@bluth-homes-tech.example.invalid> wrote:
+  > We regret to inform you earlier slots are full. Your interview invitation follows.
+  > Regards, Bluth Homes Tech
+quoted: true
+expected:
+  kind: job
+  event: under_review
+  company: Bluth Homes Tech
+  role: iOS Engineer
+  job:
+    company: Bluth Homes Tech
+    title: iOS Engineer
+message_id: <app-quoted-04@mail.bluth-homes-tech.example.invalid>

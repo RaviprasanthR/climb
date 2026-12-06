@@ -1,0 +1,25 @@
+id: app-rejected-34
+group: application
+system: bamboohr
+sender: Kwik Commerce <no-reply@bamboohr.com>
+subject: Your application to Kwik Commerce
+date: Mon, 16 Nov 2026 09:12:00 +0100
+format: html
+body: |-
+  Hello Jane Doe,
+
+  After careful consideration, we have decided to pursue other candidates whose experience more closely matches our needs for Full Stack Developer.
+
+  Thanks,
+  The Kwik Commerce Hiring Team
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Kwik Commerce
+  role: Full Stack Developer
+  job:
+    company: Kwik Commerce
+    title: Full Stack Developer (Remote)
+message_id: <app-rejected-34@mail.bamboohr.com>

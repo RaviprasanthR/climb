@@ -1,0 +1,27 @@
+id: app-personal-06
+group: application
+system: company
+sender: Hiring Team at Vandelay Systems <recruiting@vandelay-systems.example.invalid>
+subject: Thank you for your interest in Vandelay Systems
+date: Tue, 24 Nov 2026 16:12:00 +0000
+format: text
+body: |-
+  Dear Candidate,
+
+  We appreciate you taking the time to apply for the Data Analyst opening.
+
+  Profile
+  Name: Jane Doe
+  Phone: +91 90000 00000
+  LinkedIn profile: linkedin.com/in/jane-doe-synthetic
+  Date of birth: 01/01/1990
+expected:
+  kind: job
+  event: applied
+  company: Vandelay Systems
+  role: Data Analyst
+  job:
+    company: Vandelay Systems
+    title: Data Analyst
+personal: true
+message_id: <app-personal-06@mail.vandelay-systems.example.invalid>

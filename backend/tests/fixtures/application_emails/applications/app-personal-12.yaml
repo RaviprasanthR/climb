@@ -1,0 +1,27 @@
+id: app-personal-12
+group: application
+system: company
+sender: Hiring Team at Initech <talent@initech.example.invalid>
+subject: You applied to Backend Engineer at Initech
+date: Fri, 20 Nov 2026 10:47:00 -0500
+format: text
+body: |-
+  Dear Candidate,
+
+  Your application was sent to Initech.
+
+  Profile
+  Name: Jane Doe
+  Phone: +91 90000 00000
+  LinkedIn profile: linkedin.com/in/jane-doe-synthetic
+  Date of birth: 01/01/1990
+expected:
+  kind: job
+  event: applied
+  company: Initech
+  role: Backend Engineer
+  job:
+    company: Initech
+    title: Backend Engineer - Platform
+personal: true
+message_id: <app-personal-12@mail.initech.example.invalid>

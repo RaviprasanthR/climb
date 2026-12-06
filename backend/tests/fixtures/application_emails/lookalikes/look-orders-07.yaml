@@ -1,0 +1,18 @@
+id: look-orders-07
+group: lookalike
+system: lookalike
+sender: FoodNow <hello@foodnow.example.invalid>
+subject: Thank you for your order
+date: Tue, 17 Nov 2026 09:00:00 +0530
+format: html
+body: |-
+  Dear customer,
+
+  We have received your order and are preparing it for dispatch. Application of the discount code was successful.
+
+  This is an automated message.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-07@mail.foodnow.example.invalid>

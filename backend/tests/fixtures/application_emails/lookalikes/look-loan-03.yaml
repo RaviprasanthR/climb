@@ -1,0 +1,16 @@
+id: look-loan-03
+group: lookalike
+system: lookalike
+sender: QuickCash Lending <support@quickcash-lending.example.invalid>
+subject: Unfortunately, we cannot approve your application
+date: Thu, 19 Nov 2026 08:47:00 +0100
+format: html
+body: |-
+  Dear customer,
+
+  Unfortunately we are unable to approve your credit card application at this time. You can apply again after 90 days.
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-03@mail.quickcash-lending.example.invalid>

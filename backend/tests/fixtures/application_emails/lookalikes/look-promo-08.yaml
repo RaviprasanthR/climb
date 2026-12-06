@@ -1,0 +1,13 @@
+id: look-promo-08
+group: lookalike
+system: lookalike
+sender: Travel Co <offers@travelco.example.invalid>
+subject: 'We regret to inform you: prices are changing'
+date: Tue, 24 Nov 2026 18:00:00 +0530
+format: html
+body: Unfortunately our subscription prices will increase from next month.
+lookalike_group: promo
+expected:
+  kind: not_job
+  job: null
+message_id: <look-promo-08@mail.travelco.example.invalid>

@@ -1,0 +1,21 @@
+id: app-rejected-31
+group: application
+system: icims
+sender: Globex Careers <noreply@icims.com>
+subject: Sorry, Jane
+date: Fri, 13 Nov 2026 16:30:00 +0000
+format: html
+body: |-
+  We have read your application for Solutions Architect with interest, but we will not be going ahead with it. Thank you for your interest in Globex.
+
+  Sincerely,
+  Globex Recruiting
+expected:
+  kind: job
+  event: rejected
+  company: Globex
+  role: Solutions Architect
+  job:
+    company: Globex
+    title: Solutions Architect (Remote)
+message_id: <app-rejected-31@mail.icims.com>

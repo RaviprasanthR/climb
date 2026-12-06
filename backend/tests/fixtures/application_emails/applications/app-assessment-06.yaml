@@ -1,0 +1,27 @@
+id: app-assessment-06
+group: application
+system: company
+sender: Prestige Games Careers <people@prestige-games.example.invalid>
+subject: Your skills assessment link
+date: Mon, 16 Nov 2026 14:00:00 +0100
+format: text
+body: |-
+  Dear Jane,
+
+  Here is the link to your skills assessment for Prestige Games: https://assess.prestige-games.example.invalid/t/658356
+
+  The link expires in 72 hours.
+
+  Sincerely,
+  Prestige Games Recruiting
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: assessment
+  company: Prestige Games
+  role: null
+  job:
+    company: Prestige Games
+    title: QA Engineer
+message_id: <app-assessment-06@mail.prestige-games.example.invalid>

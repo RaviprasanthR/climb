@@ -1,0 +1,25 @@
+id: app-rejected-02
+group: application
+system: teamtailor
+sender: Aperture Cloudworks careers <no-reply@teamtailor.com>
+subject: Your application to Aperture Cloudworks
+date: Thu, 19 Nov 2026 18:30:00 -0500
+format: html
+body: |-
+  Dear Candidate,
+
+  After careful consideration, we have decided to pursue other candidates whose experience more closely matches our needs for Customer Success Manager.
+
+  Regards,
+  Aperture Cloudworks HR
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: rejected
+  company: Aperture Cloudworks
+  role: Customer Success Manager
+  job:
+    company: Aperture Cloudworks
+    title: Customer Success Manager
+message_id: <app-rejected-02@mail.teamtailor.com>

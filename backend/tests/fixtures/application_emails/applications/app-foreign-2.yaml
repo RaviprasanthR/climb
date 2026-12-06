@@ -1,0 +1,21 @@
+id: app-foreign-2
+group: application
+system: personio
+sender: Sterling Insure <no-reply@personio.de>
+subject: Invitación a entrevista - Sterling Insure
+date: Mon, 09 Nov 2026 10:47:00 +0800
+format: text
+body: |-
+  Hola Jane,
+
+  Nos gustaría invitarte a una entrevista para el puesto de iOS Engineer. ¿Estás disponible el jueves?
+needs_ai: true
+expected:
+  kind: job
+  event: interview
+  company: Sterling Insure
+  role: iOS Engineer
+  job:
+    company: Sterling Insure
+    title: iOS Engineer
+message_id: <app-foreign-2@mail.personio.de>

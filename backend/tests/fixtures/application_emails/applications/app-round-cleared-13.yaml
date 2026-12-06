@@ -1,0 +1,26 @@
+id: app-round-cleared-13
+group: application
+system: smartrecruiters
+sender: Acme Robotics <no-reply@smartrecruiters.com>
+subject: 'Next round: technical discussion'
+date: Thu, 19 Nov 2026 09:30:00 +0100
+format: html
+body: |-
+  Hi there,
+
+  You have cleared the earlier round at Acme Robotics. The technical discussion for Android Developer is scheduled for 23 November at 4:00 PM PST.
+
+  Warm wishes,
+  People Operations, Acme Robotics
+expected:
+  kind: job
+  event: round_cleared
+  company: Acme Robotics
+  role: Android Developer
+  interview_at: '2026-11-23T16:00:00-08:00'
+  round_kind: technical
+  round_number: null
+  job:
+    company: Acme Robotics
+    title: Android Developer
+message_id: <app-round-cleared-13@mail.smartrecruiters.com>

@@ -1,0 +1,30 @@
+id: app-interview-28
+group: application
+system: darwinbox
+sender: Vandelay Systems HR Team <noreply@darwinbox.in>
+subject: 'Invitation to interview: Site Reliability Engineer'
+date: Wed, 04 Nov 2026 10:12:00 +0800
+format: html
+body: |-
+  Hi Jane,
+
+  Following your application, we invite you to an interview.
+
+  Date and time: next Tuesday at 11:15 JST
+
+  Thank you,
+  Vandelay Systems
+
+  © 2026 Vandelay Systems. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Vandelay Systems
+  role: Site Reliability Engineer
+  interview_at: '2026-11-10T11:15:00+09:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Vandelay Systems
+    title: Site Reliability Engineer II
+message_id: <app-interview-28@mail.darwinbox.in>

@@ -1,0 +1,28 @@
+id: app-round-cleared-15
+group: application
+system: naukri
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: Next steps after your HR discussion interview
+date: Fri, 27 Nov 2026 10:47:00 +0530
+format: text
+body: |-
+  Dear Jane,
+
+  The team enjoyed meeting you and we would like to take you to the next round.
+
+  Please join us Monday, 7 December 2026 at 2:45 PM BST.
+
+  Thank you,
+  Aperture Cloudworks
+expected:
+  kind: job
+  event: round_cleared
+  company: Aperture Cloudworks
+  role: null
+  interview_at: '2026-12-07T14:45:00+01:00'
+  round_kind: hr
+  round_number: null
+  job:
+    company: Aperture Cloudworks
+    title: Data Engineer II
+message_id: <app-round-cleared-15@mail.naukri.com>

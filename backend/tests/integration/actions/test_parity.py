@@ -17,23 +17,23 @@ from uuid import UUID
 
 import httpx
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from hiretitan.actions.registry import build_catalogue
-from hiretitan.api_main import create_app
-from hiretitan.assistant.application.changes import UndoRefusedError, undo_change
-from hiretitan.assistant.application.ports import CallContext, ToolOutcome
-from hiretitan.assistant.infra.repos import ConversationsRepo, MessagesRepo
-from hiretitan.assistant_wiring import CatalogAdapter, undo_units
-from hiretitan.platform.clock import FakeClock
-from hiretitan.platform.config.settings import Settings
-from hiretitan.search.api.companies import SearchCompaniesApiDeps, create_companies_router
-from hiretitan.search.api.jobs import SearchJobsApiDeps, create_search_jobs_router
-from hiretitan.search.infra.interviews_repo import InterviewsRepo
-from hiretitan.search.infra.models import CompanyRow, ContactRow, JobRow
-from hiretitan.search.infra.repos import CompaniesRepo, DecisionsRepo, JobsRepo, NotesRepo
-from hiretitan.search_wiring import SqlResumeLookup
+from climb.actions.registry import build_catalogue
+from climb.api_main import create_app
+from climb.assistant.application.changes import UndoRefusedError, undo_change
+from climb.assistant.application.ports import CallContext, ToolOutcome
+from climb.assistant.infra.repos import ConversationsRepo, MessagesRepo
+from climb.assistant_wiring import CatalogAdapter, undo_units
+from climb.platform.clock import FakeClock
+from climb.platform.config.settings import Settings
+from climb.search.api.companies import SearchCompaniesApiDeps, create_companies_router
+from climb.search.api.jobs import SearchJobsApiDeps, create_search_jobs_router
+from climb.search.infra.interviews_repo import InterviewsRepo
+from climb.search.infra.models import CompanyRow, ContactRow, JobRow
+from climb.search.infra.repos import CompaniesRepo, DecisionsRepo, JobsRepo, NotesRepo
+from climb.search_wiring import SqlResumeLookup
 
 NOW = datetime(2026, 11, 24, 10, tzinfo=UTC)
 
@@ -207,6 +207,34 @@ async def test_FR014_undo_of_unmark_keeps_how_the_person_applied(world: World) -
         assert (row.state, row.applied_via) == ("applied", "linkedin")
 
 
+async def test_FR014_the_default_resume_alone_does_not_stop_an_unmark(world: World) -> None:
+    """The newest resume is attached to a job the moment it is applied (migration 0033), so a job
+    with only that resume is unmarked by Mikasa; one with a contact the person typed is not."""
+    from tests.fakes.resume_files import add_resume_file
+
+    async with world.sessions() as session:
+        await add_resume_file(session)
+        await session.commit()
+    plain = await world.job("applied", title="Backend Engineer")
+    typed = await world.job("applied", title="Data Engineer")
+    async with world.sessions() as session:
+        await session.execute(
+            text(
+                "UPDATE app.job_pipeline_details SET contact_name = 'Priya Rao' WHERE job_id = :j"
+            ),
+            {"j": typed},
+        )
+        await session.commit()
+
+    done = await world.call("unmark_applied", job=f"job:{plain}")
+    refused = await world.call("unmark_applied", job=f"job:{typed}")
+
+    assert done.change is not None
+    assert (await world.fields(plain))[0] == "explore"
+    assert refused.change is None
+    assert (await world.fields(typed))[0] == "applied"
+
+
 async def test_US2_AS2_link_added_once_and_marked(world: World) -> None:
     link = "https://jobs.example.com/acme/123"
 
@@ -224,7 +252,7 @@ async def test_US2_AS2_link_added_once_and_marked(world: World) -> None:
         date(2026, 11, 24),
         "",
     )
-    assert again.payload["error"] == "already_in_hiretitan"
+    assert again.payload["error"] == "already_in_climb"
     assert f"job:{jobs[0].id}" in again.payload["message"]
 
 
@@ -267,7 +295,7 @@ async def test_US2_AS3_blocked_site_not_fetched(
     world: World, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     def no_requests(*args: Any, **kwargs: Any) -> Any:
-        raise AssertionError("HireTitan must not open a job link")
+        raise AssertionError("Climb must not open a job link")
 
     monkeypatch.setattr(httpx.AsyncClient, "send", no_requests)
     monkeypatch.setattr(httpx.Client, "send", no_requests)

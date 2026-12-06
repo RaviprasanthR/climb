@@ -1,0 +1,18 @@
+id: look-newsletter-09
+group: lookalike
+system: lookalike
+sender: Career Weekly <digest@careerweekly.example.invalid>
+subject: Interview tips from engineering managers
+date: Fri, 27 Nov 2026 16:47:00 +0000
+format: text
+body: |-
+  Dear customer,
+
+  We asked 20 managers what impresses them in a technical interview. Here is what they said.
+
+  This is an automated message.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-09@mail.careerweekly.example.invalid>

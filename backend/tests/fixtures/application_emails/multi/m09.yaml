@@ -1,0 +1,85 @@
+id: m09
+group: multi
+company: Pied Pipeline
+role: Site Reliability Engineer
+job:
+  company: Pied Pipeline
+  title: Site Reliability Engineer
+emails:
+- step: 1
+  id: m09-01
+  system: company
+  sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
+  subject: We got your application!
+  date: Mon, 02 Nov 2026 09:00:00 +0530
+  message_id: <m09-01@mail.pied-pipeline.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Thanks for your interest in Pied Pipeline. Your application for Site Reliability Engineer is in.
+
+    Best regards,
+    Pied Pipeline Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m09-02
+  system: company
+  sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
+  subject: Complete your coding challenge
+  date: Wed, 04 Nov 2026 09:00:00 +0530
+  message_id: <m09-02@mail.pied-pipeline.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Pied Pipeline invites you to a coding challenge: https://assess.pied-pipeline.example.invalid/t/000917
+
+    Best regards,
+    Pied Pipeline Talent Team
+  expected:
+    kind: job
+    event: assessment
+- step: 3
+  id: m09-03
+  system: company
+  sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
+  subject: 'Reminder: complete your coding challenge'
+  date: Fri, 06 Nov 2026 09:00:00 +0530
+  message_id: <m09-03@mail.pied-pipeline.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    A reminder to finish your coding challenge: https://assess.pied-pipeline.example.invalid/t/000917
+
+    Best regards,
+    Pied Pipeline Talent Team
+  expected:
+    kind: job
+    event: assessment
+- step: 4
+  id: m09-04
+  system: company
+  sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
+  subject: Your Pied Pipeline application
+  date: Thu, 12 Nov 2026 09:00:00 +0530
+  message_id: <m09-04@mail.pied-pipeline.example.invalid>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We appreciate your interest in Pied Pipeline. We've decided not to proceed with your application for Site Reliability Engineer.
+
+    Best regards,
+    Pied Pipeline Talent Team
+  expected:
+    kind: job
+    event: rejected
+final:
+  jobs: 1
+  outcome: rejected
+  outcome_on: '2026-11-12'
+  rounds: []

@@ -1,0 +1,18 @@
+id: look-admission-04
+group: lookalike
+system: lookalike
+sender: Admissions Office <admissions@northfield-university.example.invalid>
+subject: Congratulations! Offer of admission
+date: Wed, 18 Nov 2026 10:30:00 +0800
+format: text
+body: |-
+  Dear customer,
+
+  We are pleased to offer you a place on the BSc programme. Accept before 15 January.
+
+  This is an automated message.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-04@mail.northfield-university.example.invalid>

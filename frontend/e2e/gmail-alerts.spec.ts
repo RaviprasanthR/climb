@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, test, type APIRequestContext } from '@playwright/test'
 
-// Feature 002c quickstart: connect Gmail (the scripted Google of HIRETITAN_MAIL=fake), check the
+// Feature 002c quickstart: connect Gmail (the scripted Google of CLIMB_MAIL=fake), check the
 // job-alert mail, see the alert jobs with their site, a posting two alerts mention shown once,
 // restore a job the rules left out, disconnect. The mailbox holds synthetic alerts from
 // backend/tests/fixtures/mail, re-dated to the last hour so the 24-hour check reads them.
@@ -17,7 +17,7 @@ const keyStatusFile = `${root}/.e2e/fake_llm/key_status`
 const restartWorker = () =>
   execSync(
     process.env.E2E_RESTART_WORKER ??
-      'docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart worker',
+      'docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart worker',
     { cwd: root, stdio: 'inherit' },
   )
 
@@ -97,7 +97,8 @@ test('SC001_gmail_alerts_journey', async ({ page, request }) => {
 
   // 4. The summary: emails read, and a job the rules left out can be restored.
   const before = (await exploreJobs(request)).length
-  await page.getByRole('link', { name: 'See the summary' }).click()
+  await page.getByRole('link', { name: 'Search history' }).click()
+  await page.getByRole('link', { name: 'See the summary' }).first().click()
   await page.getByRole('button', { name: 'Show details', exact: true }).click()
   await page.getByText(/^Jobs left out/).click()
   await page.getByRole('button', { name: 'Restore' }).first().click()
@@ -120,8 +121,8 @@ test('SC001_gmail_alerts_journey', async ({ page, request }) => {
   await expect(page.getByText('Mail check finished.')).toBeVisible({ timeout: 120_000 })
   await expect.poll(async () => (await pipeline()).length).toBe(3)
   await page.goto('/')
-  await page.getByRole('button', { name: '3 applications added from email' }).click()
-  await expect(page.getByText('Software Engineer at Acme: Added to In pipeline')).toBeVisible()
+  await page.getByRole('button', { name: '3 updates from email' }).click()
+  await expect(page.getByText('Acme, Software Engineer: added to In pipeline')).toBeVisible()
   await page.getByRole('button', { name: 'Undo' }).first().click()
   await expect.poll(async () => (await pipeline()).length).toBe(2)
 
@@ -129,6 +130,6 @@ test('SC001_gmail_alerts_journey', async ({ page, request }) => {
   await page.goto('/settings/gmail')
   await page.getByRole('button', { name: 'Disconnect', exact: true }).click()
   await page.getByRole('button', { name: 'Disconnect Gmail' }).click()
-  await expect(page.getByText('Not connected')).toBeVisible()
+  await expect(page.getByLabel('Gmail set-up steps').getByText('Not connected')).toBeVisible()
   expect((await exploreJobs(request)).length).toBe(before + 1)
 })

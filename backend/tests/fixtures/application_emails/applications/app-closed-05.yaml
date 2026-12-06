@@ -1,0 +1,20 @@
+id: app-closed-05
+group: application
+system: jazzhr
+sender: Massive Payments <no-reply@jazzhr.com>
+subject: This job has been closed
+date: Mon, 23 Nov 2026 09:30:00 +0530
+format: text
+body: |-
+  Dear Jane,
+
+  Thank you for applying. The Solutions Architect job at Massive Payments has been closed by the employer.
+expected:
+  kind: job
+  event: closed
+  company: Massive Payments
+  role: Solutions Architect
+  job:
+    company: Massive Payments
+    title: Solutions Architect
+message_id: <app-closed-05@mail.jazzhr.com>

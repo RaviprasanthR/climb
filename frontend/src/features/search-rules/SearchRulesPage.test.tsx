@@ -148,14 +148,14 @@ describe('SearchRulesPage', () => {
     state = { approved: approvedSet({ approved_by: 'auto' }), proposal: null, stale: false }
     renderPage()
     expect(
-      await screen.findByText(/HireTitan set these up from your profile and preferences/i),
+      await screen.findByText(/Climb set these up from your profile and preferences/i),
     ).toBeInTheDocument()
   })
 
   it('FR020_says_nothing_about_rules_the_person_approved', async () => {
     renderPage()
     await screen.findByText(/These are the rules your searches use/i)
-    expect(screen.queryByText(/HireTitan set these up/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Climb set these up/i)).not.toBeInTheDocument()
   })
 
   it('US3_AS3_edit_and_save_makes_a_new_version', async () => {
@@ -457,8 +457,7 @@ describe('SearchRulesPage', () => {
     await openEditor(user)
     await waitFor(() => expect(screen.getByLabelText('Places to skip country')).toHaveValue('DE'))
 
-    await user.type(screen.getByLabelText('Places to skip city'), 'Berlin')
-    await user.click(screen.getByRole('button', { name: /add places to skip/i }))
+    await user.type(screen.getByLabelText('Places to skip city'), 'Berlin{Enter}')
     await user.click(screen.getByRole('button', { name: 'Save rules' }))
 
     await waitFor(() => expect(calls.some((c) => c.method === 'PUT')).toBe(true))

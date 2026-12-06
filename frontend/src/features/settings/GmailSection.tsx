@@ -5,22 +5,23 @@ import { Link, useSearchParams } from 'react-router'
 import { ApiError, apiFetch } from '@/api/client'
 import type { components } from '@/api/schema'
 import { Button } from '@/components/ui/button'
-import { formatDate, useStartMailCheck } from '../explore/api'
+import { formatDate } from '../explore/api'
 import { type GmailStep, type StepId, type StepState, gmailSteps } from './gmailSteps'
+import { Corrections } from './Corrections'
 import { MailSenders } from './MailSenders'
 
 type Connection = components['schemas']['ConnectionModel']
 
-const GMAIL_GUIDE = 'https://github.com/RaviprasanthR/HireTitan/blob/master/docs/gmail-setup.md'
+const GMAIL_GUIDE = 'https://github.com/RaviprasanthR/Climb/blob/master/docs/gmail-setup.md'
 const CONNECTION_KEY = ['mail', 'connection'] as const
 
 const REASONS: Record<string, string> = {
   denied: 'You did not allow access in Google, so nothing was connected.',
   wrong_scope:
-    'Google granted more than read-only access, so HireTitan refused it and handed it back.',
+    'Google granted more than read-only access, so Climb refused it and handed it back.',
   state: 'The sign-in took too long or did not start here. Please try again.',
   exchange_failed:
-    'HireTitan could not finish connecting. Check the client ID and secret, then try again.',
+    'Climb could not finish connecting. Check the client ID and secret, then try again.',
 }
 const UNKNOWN_REASON = 'Connecting did not work. Please try again.'
 
@@ -291,7 +292,7 @@ function Disconnect({ onDone }: { onDone: (revoked: boolean) => void }) {
         <AlertDialog.Content className="fixed top-1/2 left-1/2 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 space-y-4 rounded-lg bg-surface p-6">
           <AlertDialog.Title className="text-lg font-semibold">Disconnect Gmail?</AlertDialog.Title>
           <AlertDialog.Description className="text-sm text-muted-small">
-            HireTitan hands its access back to Google and forgets which emails it has read. Jobs it
+            Climb hands its access back to Google and forgets which emails it has read. Jobs it
             already found stay in Explore.
           </AlertDialog.Description>
           {error && (
@@ -399,44 +400,21 @@ function StepMarker({ number, state }: { number: number; state: StepState }) {
   )
 }
 
-/** The check step. Once a check has run it can also read the last day again (FR-013e), so jobs
- *  stored earlier get the company and place a better reading finds. */
-function FirstCheck({ checkedBefore = false }: { checkedBefore?: boolean }) {
-  const start = useStartMailCheck()
-  const busy = start.isPending || start.isSuccess
+/** The check step has no button: checks are started where their results are shown, job alerts
+ *  from Explore and application emails from Jobs (007 US6). */
+function WhereToCheck() {
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" disabled={busy} onClick={() => start.mutate(false)}>
-          Check job-alert mail
-        </Button>
-        {checkedBefore && (
-          <Button type="button" variant="outline" disabled={busy} onClick={() => start.mutate(true)}>
-            Read the last day again
-          </Button>
-        )}
-      </div>
-      {checkedBefore && (
-        <p className="text-sm text-muted-small">
-          Read again reads the last 24 hours of alert mail again and fixes the company and place of
-          jobs it found before. With an AI key set, the AI reads each alert email&apos;s text.
-        </p>
-      )}
-      {start.isSuccess && (
-        <p role="status" className="text-sm text-success">
-          Checking your mail. The jobs it finds appear in{' '}
-          <Link to="/" className="text-link underline">
-            Explore
-          </Link>
-          .
-        </p>
-      )}
-      {start.isError && (
-        <p role="alert" className="text-sm text-danger">
-          {messageOf(start.error)}
-        </p>
-      )}
-    </div>
+    <p className="text-sm text-muted-small">
+      Check job-alert mail from{' '}
+      <Link to="/explore" className="text-link underline">
+        Explore
+      </Link>
+      , and application emails with Check for updates on{' '}
+      <Link to="/" className="text-link underline">
+        Jobs
+      </Link>
+      .
+    </p>
   )
 }
 
@@ -515,7 +493,7 @@ export function GmailSection() {
       case 'senders':
         return <MailSenders heading={false} />
       case 'check':
-        return conn.state === 'connected' ? <FirstCheck /> : null
+        return conn.state === 'connected' ? <WhereToCheck /> : null
     }
   }
 
@@ -544,7 +522,6 @@ export function GmailSection() {
           {open === 'senders' ? 'Hide senders' : 'Show senders'}
         </Button>
       )
-    if (step.id === 'check' && step.state === 'done') return <FirstCheck checkedBefore />
     return null
   }
 
@@ -559,7 +536,7 @@ export function GmailSection() {
           Gmail job alerts
         </h2>
         <p className="text-sm text-muted-small">
-          HireTitan can only read the job-alert emails from senders you allow.
+          Climb can only read the job-alert emails from senders you allow.
         </p>
         <p className="text-sm text-muted-small">
           It never sends, deletes or changes mail, and you can disconnect at any time.{' '}
@@ -612,6 +589,7 @@ export function GmailSection() {
           })}
         </ol>
       )}
+      <Corrections />
     </section>
   )
 }

@@ -1,0 +1,13 @@
+id: look-promo-05
+group: lookalike
+system: lookalike
+sender: Travel Co <offers@travelco.example.invalid>
+subject: An offer you can't refuse
+date: Wed, 25 Nov 2026 11:30:00 +0000
+format: text
+body: Upgrade to business class for a small fee. Limited seats.
+lookalike_group: promo
+expected:
+  kind: not_job
+  job: null
+message_id: <look-promo-05@mail.travelco.example.invalid>

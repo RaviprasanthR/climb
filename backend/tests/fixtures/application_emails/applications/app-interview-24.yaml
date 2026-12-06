@@ -1,0 +1,24 @@
+id: app-interview-24
+group: application
+system: freshteam
+sender: Globex HR <no-reply@freshteam.com>
+subject: Confirming your interview time
+date: Mon, 02 Nov 2026 11:12:00 +0530
+format: text
+body: |-
+  Just confirming that we have you down for 2026-11-05 14:30 GMT for the Solutions Architect interview.
+
+  Thank you,
+  Globex
+expected:
+  kind: job
+  event: interview
+  company: Globex
+  role: Solutions Architect
+  interview_at: '2026-11-05T14:30:00+00:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Globex
+    title: Solutions Architect II
+message_id: <app-interview-24@mail.freshteam.com>

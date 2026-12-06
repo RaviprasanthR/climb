@@ -1,0 +1,25 @@
+id: app-under-review-12
+group: application
+system: wellfound
+sender: Dunder Retail via Wellfound <no-reply@wellfound.com>
+subject: 'Application status: In review'
+date: Tue, 24 Nov 2026 13:47:00 +0530
+format: text
+body: |-
+  Status: In review
+  Role: QA Engineer
+  Company: Dunder Retail
+
+  Regards,
+  Dunder Retail HR
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: under_review
+  company: Dunder Retail
+  role: QA Engineer
+  job:
+    company: Dunder Retail
+    title: QA Engineer II
+message_id: <app-under-review-12@mail.wellfound.com>

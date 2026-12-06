@@ -1,0 +1,25 @@
+id: app-offer-10
+group: application
+system: darwinbox
+sender: Bluth Homes Tech HR Team <noreply@darwinbox.in>
+subject: We're pleased to offer you the Technical Writer position
+date: Tue, 10 Nov 2026 10:47:00 +0530
+format: html
+body: |-
+  Dear Jane,
+
+  Congratulations! We are pleased to offer you the position of Technical Writer at Bluth Homes Tech.
+
+  Best regards,
+  Bluth Homes Tech Talent Team
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: offer
+  company: Bluth Homes Tech
+  role: Technical Writer
+  job:
+    company: Bluth Homes Tech
+    title: Technical Writer (Remote)
+message_id: <app-offer-10@mail.darwinbox.in>

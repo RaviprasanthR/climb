@@ -1,0 +1,30 @@
+id: app-round-cleared-12
+group: application
+system: company
+sender: Nakatomi Security Careers <jobs@nakatomi-security.example.invalid>
+subject: Congratulations on passing round 2
+date: Thu, 05 Nov 2026 16:12:00 +0530
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Well done, you completed round 2 successfully.
+
+  Round 3 will be held next Thursday at 10:15 BST.
+
+  Thank you,
+  Nakatomi Security
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: round_cleared
+  company: Nakatomi Security
+  role: null
+  interview_at: '2026-11-12T10:15:00+01:00'
+  round_kind: null
+  round_number: 3
+  job:
+    company: Nakatomi Security
+    title: Machine Learning Engineer
+message_id: <app-round-cleared-12@mail.nakatomi-security.example.invalid>

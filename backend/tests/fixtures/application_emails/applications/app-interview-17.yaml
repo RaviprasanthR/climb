@@ -1,0 +1,30 @@
+id: app-interview-17
+group: application
+system: lever
+sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
+subject: 'Acme Robotics: phone screen'
+date: Tue, 17 Nov 2026 10:00:00 +0530
+format: html
+body: |-
+  Hello Jane Doe,
+
+  We would like to set up a phone screen for the Platform Engineer position on 24th November at 12:15 IST.
+
+  It will take about 30 minutes.
+
+  Sincerely,
+  Acme Robotics Recruiting
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: interview
+  company: Acme Robotics
+  role: Platform Engineer
+  interview_at: '2026-11-24T12:15:00+05:30'
+  round_kind: null
+  round_number: null
+  job:
+    company: Acme Robotics
+    title: Platform Engineer (Remote)
+message_id: <app-interview-17@mail.hire.lever.co>

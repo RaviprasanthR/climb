@@ -1,0 +1,18 @@
+id: look-alerts-08
+group: lookalike
+system: lookalike
+sender: Naukri.com <noreply@naukri.com>
+subject: 'Hiring now: 5 openings that fit your skills'
+date: Mon, 23 Nov 2026 09:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Explore openings in your city. Your next interview could be one click away.
+
+  Unsubscribe | Privacy policy
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-08@mail.naukri.com>

@@ -1,0 +1,16 @@
+id: look-membership-02
+group: lookalike
+system: lookalike
+sender: FitLife Gyms <no-reply@fitlife.example.invalid>
+subject: 'Special offer: 30% off annual membership'
+date: Wed, 11 Nov 2026 14:00:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  We are pleased to offer you 30% off. This offer ends on Tuesday 15 December.
+lookalike_group: membership
+expected:
+  kind: not_job
+  job: null
+message_id: <look-membership-02@mail.fitlife.example.invalid>

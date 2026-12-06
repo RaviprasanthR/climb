@@ -524,6 +524,158 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * All Connections
+         * @description Every recorded request across jobs, newest first, for the Connections tab (FR-018).
+         */
+        get: operations["all_connections_api_v1_connections_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/acceptances/{acceptance_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss Acceptance */
+        post: operations["dismiss_acceptance_api_v1_connections_acceptances__acceptance_id__dismiss_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/acceptances/{acceptance_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve
+         * @description Settle an acceptance the check could not match: pick the request it was for, or record
+         *     it for a job (FR-011). The request becomes Accepted on the email's date.
+         */
+        post: operations["resolve_api_v1_connections_acceptances__acceptance_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Notices */
+        get: operations["notices_api_v1_connections_notices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/{request_id}/keep-waiting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Keep Waiting On
+         * @description Hide the waiting notice for another 7 days (FR-015).
+         */
+        post: operations["keep_waiting_on_api_v1_connections__request_id__keep_waiting_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/{request_id}/notice-answered": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Notice Answered */
+        post: operations["notice_answered_api_v1_connections__request_id__notice_answered_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/{request_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change Status
+         * @description The person marks a request Accepted or Gave up (FR-009), today, with Undo for 7 days.
+         */
+        post: operations["change_status_api_v1_connections__request_id__status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/{request_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Undo Change
+         * @description Undo the request's last status change (FR-006).
+         */
+        post: operations["undo_change_api_v1_connections__request_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/data/delete-all": {
         parameters: {
             query?: never;
@@ -574,7 +726,7 @@ export interface paths {
         put?: never;
         /**
          * Mark Sent
-         * @description The person sent this draft themselves; HireTitan only records it (004 FR-021).
+         * @description The person sent this draft themselves; Climb only records it (004 FR-021).
          */
         post: operations["mark_sent_api_v1_drafts__draft_id__sent_post"];
         delete?: never;
@@ -836,6 +988,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/jobs/{job_id}/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** For Job */
+        get: operations["for_job_api_v1_jobs__job_id__connections_get"];
+        put?: never;
+        /**
+         * Record
+         * @description The person sent a connection request on LinkedIn; record it (FR-001).
+         */
+        post: operations["record_api_v1_jobs__job_id__connections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{job_id}/description": {
         parameters: {
             query?: never;
@@ -986,6 +1159,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/jobs/{job_id}/outcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Outcome */
+        put: operations["put_outcome_api_v1_jobs__job_id__outcome_put"];
+        post?: never;
+        /** Delete Outcome */
+        delete: operations["delete_outcome_api_v1_jobs__job_id__outcome_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{job_id}/outreach": {
         parameters: {
             query?: never;
@@ -996,7 +1187,11 @@ export interface paths {
         /** Job Outreach */
         get: operations["job_outreach_api_v1_jobs__job_id__outreach_get"];
         put?: never;
-        post?: never;
+        /**
+         * Record Message
+         * @description The person sent a LinkedIn message themselves; Climb only records it (005 R5).
+         */
+        post: operations["record_message_api_v1_jobs__job_id__outreach_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1108,6 +1303,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/jobs/{job_id}/updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Job Updates
+         * @description What email said about this job: the job's "Updates from email" history.
+         */
+        get: operations["job_updates_api_v1_jobs__job_id__updates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mail/applications": {
         parameters: {
             query?: never;
@@ -1153,6 +1368,40 @@ export interface paths {
         put?: never;
         /** Seen */
         post: operations["seen_api_v1_mail_applications_seen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/applications/{reading_id}/correct": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Correct */
+        post: operations["correct_api_v1_mail_applications__reading_id__correct_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/applications/{reading_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss */
+        post: operations["dismiss_api_v1_mail_applications__reading_id__dismiss_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1210,6 +1459,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/checks/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Latest */
+        get: operations["latest_api_v1_mail_checks_latest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mail/connect": {
         parameters: {
             query?: never;
@@ -1240,6 +1506,40 @@ export interface paths {
         post?: never;
         /** Disconnect */
         delete: operations["disconnect_api_v1_mail_connection_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Corrections */
+        get: operations["list_corrections_api_v1_mail_corrections_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/corrections/{correction_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Correction */
+        delete: operations["remove_correction_api_v1_mail_corrections__correction_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1976,6 +2276,25 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcceptanceOut */
+        AcceptanceOut: {
+            /** Candidates */
+            candidates: components["schemas"]["ConnectionOut"][];
+            /** Headline */
+            headline: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "ambiguous" | "unmatched";
+        };
         /** AcceptedOut */
         AcceptedOut: {
             /**
@@ -2006,6 +2325,14 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** AnsweredIn */
+        AnsweredIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "accepted" | "accepted_stale";
+        };
         /** ApplicationList */
         ApplicationList: {
             /** Items */
@@ -2021,20 +2348,38 @@ export interface components {
             change: string;
             /** Company */
             company: string | null;
+            /** Event */
+            event?: string | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /** Interview At */
+            interview_at?: string | null;
             /** Job Id */
             job_id: string | null;
+            /** Outcome */
+            outcome?: string | null;
             /** Platform */
             platform: string;
+            /** Read By */
+            read_by?: string | null;
+            /** Reason */
+            reason?: string | null;
             /**
              * Received At
              * Format: date-time
              */
             received_at: string;
+            /** Round Number */
+            round_number?: number | null;
+            /** Sender */
+            sender?: string | null;
+            /** Subject */
+            subject?: string | null;
+            /** Subject Shape */
+            subject_shape?: string | null;
             /** Title */
             title: string | null;
             /**
@@ -2265,6 +2610,17 @@ export interface components {
             /** State */
             state: string;
         };
+        /** ConnectionContactOut */
+        ConnectionContactOut: {
+            /** Linkedin Url */
+            linkedin_url: string | null;
+            /** Name */
+            name: string;
+            /** Ref */
+            ref: string;
+            /** Role */
+            role: string | null;
+        };
         /** ConnectionModel */
         ConnectionModel: {
             /** Address */
@@ -2286,6 +2642,57 @@ export interface components {
             state: "not_connected" | "connected" | "needs_reconnect";
             /** Window Hours */
             window_hours: number;
+        };
+        /** ConnectionNewContactIn */
+        ConnectionNewContactIn: {
+            /** Linkedin Url */
+            linkedin_url?: string | null;
+            /** Name */
+            name: string;
+            /** Role */
+            role?: string | null;
+        };
+        /** ConnectionOut */
+        ConnectionOut: {
+            /** Accepted On */
+            accepted_on: string | null;
+            /** Closed On */
+            closed_on: string | null;
+            contact: components["schemas"]["ConnectionContactOut"] | null;
+            /** Contact Name */
+            contact_name: string;
+            /** Days Since Change */
+            days_since_change: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            job: components["schemas"]["JobOut"];
+            /**
+             * Last Change On
+             * Format: date
+             */
+            last_change_on: string;
+            /** Messaged On */
+            messaged_on: string | null;
+            /**
+             * Outreach Record Id
+             * Format: uuid
+             */
+            outreach_record_id: string;
+            /**
+             * Sent On
+             * Format: date
+             */
+            sent_on: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "accepted" | "messaged" | "gave_up";
+            /** Undo Until */
+            undo_until: string | null;
         };
         /** ContactModel */
         ContactModel: {
@@ -2380,6 +2787,42 @@ export interface components {
             last_used_at: string;
             /** Title */
             title: string | null;
+        };
+        /** Correct */
+        Correct: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "not_job" | "applied" | "under_review" | "assessment" | "interview" | "round_cleared" | "rejected" | "offer" | "closed";
+        };
+        /** CorrectedOut */
+        CorrectedOut: {
+            /** Change */
+            change: string | null;
+            /** New Reading Id */
+            new_reading_id: string | null;
+            /** Undone */
+            undone: boolean;
+        };
+        /** CorrectionOut */
+        CorrectionOut: {
+            /** Answer */
+            answer: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Sender */
+            sender: string;
+            /** Subject Shape */
+            subject_shape: string;
         };
         /** CreatedOut */
         CreatedOut: {
@@ -2736,7 +3179,7 @@ export interface components {
             resume: components["schemas"]["ResumeChoiceOut"];
             /** Rounds */
             rounds: components["schemas"]["RoundOut"][];
-            source: components["schemas"]["hiretitan__search__api__interviews__SourceOut"] | null;
+            source: components["schemas"]["climb__search__api__interviews__SourceOut"] | null;
             status: components["schemas"]["InterviewStatusOut"];
         };
         /** InterviewStatusOut */
@@ -2747,7 +3190,7 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "explore" | "skipped" | "applied" | "inquired" | "scheduled" | "cleared" | "failed";
+            state: "explore" | "skipped" | "applied" | "inquired" | "scheduled" | "cleared" | "failed" | "rejected" | "offer" | "closed";
         };
         /**
          * InterviewSummaryOut
@@ -2755,7 +3198,7 @@ export interface components {
          */
         InterviewSummaryOut: {
             /** Round */
-            round: number;
+            round?: number | null;
             /** State */
             state: string;
         };
@@ -2803,6 +3246,10 @@ export interface components {
              * @default false
              */
             may_have_closed: boolean;
+            /** Outcome */
+            outcome?: ("rejected" | "offer" | "closed") | null;
+            /** Outcome On */
+            outcome_on?: string | null;
             /** Posted At */
             posted_at: string | null;
             /** Restored */
@@ -2816,7 +3263,7 @@ export interface components {
              */
             source_tag: string;
             /** Sources */
-            sources: components["schemas"]["hiretitan__search__api__models__SourceOut"][];
+            sources: components["schemas"]["climb__search__api__models__SourceOut"][];
             /** State */
             state: string;
             /** Title */
@@ -2882,6 +3329,10 @@ export interface components {
              * @default false
              */
             may_have_closed: boolean;
+            /** Outcome */
+            outcome?: ("rejected" | "offer" | "closed") | null;
+            /** Outcome On */
+            outcome_on?: string | null;
             /** Pay Text */
             pay_text?: string | null;
             /** Posted At */
@@ -2899,7 +3350,7 @@ export interface components {
              */
             source_tag: string;
             /** Sources */
-            sources: components["schemas"]["hiretitan__search__api__models__SourceOut"][];
+            sources: components["schemas"]["climb__search__api__models__SourceOut"][];
             /** State */
             state: string;
             /** Title */
@@ -2908,6 +3359,15 @@ export interface components {
             work_mode: string | null;
             /** Years Found */
             years_found: string | null;
+        };
+        /** JobOut */
+        JobOut: {
+            /** Company */
+            company: string;
+            /** Ref */
+            ref: string;
+            /** Title */
+            title: string;
         };
         /** KeyIn */
         KeyIn: {
@@ -2935,6 +3395,36 @@ export interface components {
             missing: components["schemas"]["MissingOut"][];
             /** Score */
             score: number;
+        };
+        /**
+         * LatestCheckOut
+         * @description The result line under a check button (007).
+         */
+        LatestCheckOut: {
+            /** Dropped */
+            dropped: number;
+            /** Ended */
+            ended: string | null;
+            /** Listed */
+            listed: number;
+            /** Read */
+            read: number;
+            /** Scope */
+            scope: string;
+            /**
+             * Search Run Id
+             * Format: uuid
+             */
+            search_run_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Updates Applied */
+            updates_applied: number;
+            /** Updates Waiting */
+            updates_waiting: number;
         };
         /** LinkJobOut */
         LinkJobOut: {
@@ -3010,6 +3500,11 @@ export interface components {
              * @default []
              */
             already_in_pipeline: components["schemas"]["MailPipelineOut"][];
+            /**
+             * Dropped
+             * @default 0
+             */
+            dropped: number;
             /** Emails Listed */
             emails_listed: number;
             /** Emails Read */
@@ -3022,10 +3517,25 @@ export interface components {
             ended: string | null;
             /** More Remaining */
             more_remaining: boolean;
+            /**
+             * Scope
+             * @default all
+             */
+            scope: string;
             /** Trigger */
             trigger: string;
             /** Unreadable */
             unreadable: components["schemas"]["MailUnreadableOut"][];
+            /**
+             * Updates Applied
+             * @default 0
+             */
+            updates_applied: number;
+            /**
+             * Updates Waiting
+             * @default 0
+             */
+            updates_waiting: number;
             /**
              * Window Start
              * Format: date-time
@@ -3145,8 +3655,20 @@ export interface components {
         };
         /** Notice */
         Notice: {
-            /** Count */
-            count: number;
+            /** Changed */
+            changed: number;
+            /** Waiting */
+            waiting: number;
+        };
+        /** NoticeOut */
+        NoticeOut: {
+            acceptance: components["schemas"]["AcceptanceOut"] | null;
+            connection: components["schemas"]["ConnectionOut"] | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "accepted" | "accepted_stale" | "waiting" | "acceptance";
         };
         /** OnboardingOut */
         OnboardingOut: {
@@ -3161,6 +3683,31 @@ export interface components {
              * @enum {unknown}
              */
             step: 1 | 2 | 3 | 4 | "done";
+        };
+        /** OutcomeIn */
+        OutcomeIn: {
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "rejected" | "offer" | "closed";
+            /** Outcome On */
+            outcome_on?: string | null;
+        };
+        /**
+         * OutreachIn
+         * @description A LinkedIn message the person sent, recorded with no draft (005 R5).
+         */
+        OutreachIn: {
+            /**
+             * Channel
+             * @constant
+             */
+            channel: "linkedin_message";
+            /** Contact Id */
+            contact_id?: string | null;
+            /** Sent On */
+            sent_on?: string | null;
         };
         /** OutreachList */
         OutreachList: {
@@ -3243,6 +3790,10 @@ export interface components {
             may_have_closed: boolean;
             /** Merged Into */
             merged_into: string | null;
+            /** Outcome */
+            outcome?: ("rejected" | "offer" | "closed") | null;
+            /** Outcome On */
+            outcome_on?: string | null;
             /** Pay Text */
             pay_text?: string | null;
             /** Posted At */
@@ -3260,7 +3811,7 @@ export interface components {
              */
             source_tag: string;
             /** Sources */
-            sources: components["schemas"]["hiretitan__search__api__models__SourceOut"][];
+            sources: components["schemas"]["climb__search__api__models__SourceOut"][];
             /** State */
             state: string;
             /** Title */
@@ -3321,10 +3872,25 @@ export interface components {
             applied: number;
             /** Cleared */
             cleared: number;
+            /**
+             * Closed
+             * @default 0
+             */
+            closed: number;
             /** Failed */
             failed: number;
             /** Inquired */
             inquired: number;
+            /**
+             * Offer
+             * @default 0
+             */
+            offer: number;
+            /**
+             * Rejected
+             * @default 0
+             */
+            rejected: number;
             /** Scheduled */
             scheduled: number;
             /** Total */
@@ -3588,6 +4154,39 @@ export interface components {
             /** Kinds */
             kinds: ("recruiter" | "hiring_manager" | "engineer" | "other")[];
         };
+        /** RecordIn */
+        RecordIn: {
+            /**
+             * Add Company
+             * @default false
+             */
+            add_company: boolean;
+            /** Contact Ref */
+            contact_ref?: string | null;
+            new_contact?: components["schemas"]["ConnectionNewContactIn"] | null;
+            /** Sent On */
+            sent_on?: string | null;
+        };
+        /** RecordedOut */
+        RecordedOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Job State */
+            job_state: string;
+            /**
+             * Status
+             * @constant
+             */
+            status: "pending";
+            /**
+             * Undo Until
+             * Format: date-time
+             */
+            undo_until: string;
+        };
         /** RefCardOut */
         RefCardOut: {
             /** Kind */
@@ -3615,6 +4214,21 @@ export interface components {
             add_as_new: boolean;
             /** Job Id */
             job_id?: string | null;
+        };
+        /** ResolveIn */
+        ResolveIn: {
+            /**
+             * Add Company
+             * @default false
+             */
+            add_company: boolean;
+            /** Connection Id */
+            connection_id?: string | null;
+            /** Contact Ref */
+            contact_ref?: string | null;
+            /** Job Ref */
+            job_ref?: string | null;
+            new_contact?: components["schemas"]["ConnectionNewContactIn"] | null;
         };
         /** Resolved */
         Resolved: {
@@ -4136,6 +4750,12 @@ export interface components {
              * @default false
              */
             reread_last_day: boolean;
+            /**
+             * Scope
+             * @default alerts
+             * @enum {string}
+             */
+            scope: "alerts" | "updates";
         };
         /** StartIn */
         StartIn: {
@@ -4167,16 +4787,6 @@ export interface components {
              */
             search_run_id: string;
         };
-        /** StatusIn */
-        StatusIn: {
-            /** Job */
-            job: string;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "applied" | "inquired" | "not_applied" | "not_inquired";
-        };
         /** StatusOut */
         StatusOut: {
             ai: components["schemas"]["AiOut"];
@@ -4199,6 +4809,8 @@ export interface components {
             key_skills?: string[];
             /** Target Roles */
             target_roles?: string[];
+            /** Years Experience */
+            years_experience?: string | null;
         };
         /** TailorIn */
         TailorIn: {
@@ -4388,7 +5000,7 @@ export interface components {
             year: number;
         };
         /** PasteIn */
-        hiretitan__assistant__api__changes__PasteIn: {
+        climb__assistant__api__changes__PasteIn: {
             /** Company */
             company?: string | null;
             /** Description */
@@ -4400,8 +5012,18 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** StatusIn */
+        climb__assistant__api__quick__StatusIn: {
+            /** Job */
+            job: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "applied" | "inquired" | "not_applied" | "not_inquired";
+        };
         /** SavedOut */
-        hiretitan__assistant__api__staged__SavedOut: {
+        climb__assistant__api__staged__SavedOut: {
             /** Summary */
             summary: string;
         };
@@ -4409,14 +5031,22 @@ export interface components {
          * SentIn
          * @description The answer to "Did you send it?"; an email's yes also says what it was (004 FR-022).
          */
-        hiretitan__assistant__api__staged__SentIn: {
+        climb__assistant__api__staged__SentIn: {
             /** Purpose */
             purpose?: ("application" | "question") | null;
             /** Sent */
             sent: boolean;
         };
+        /** StatusIn */
+        climb__connections__api__connections__StatusIn: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "accepted" | "gave_up";
+        };
         /** SentIn */
-        hiretitan__drafts__api__drafts__SentIn: {
+        climb__drafts__api__drafts__SentIn: {
             /**
              * Add Company
              * @default false
@@ -4431,7 +5061,7 @@ export interface components {
             sent_on?: string | null;
         };
         /** SavedOut */
-        hiretitan__preferences__api__router__SavedOut: {
+        climb__preferences__api__router__SavedOut: {
             /**
              * Saved At
              * Format: date-time
@@ -4439,7 +5069,7 @@ export interface components {
             saved_at: string;
         };
         /** ContactIn */
-        hiretitan__search__api__contacts__ContactIn: {
+        climb__search__api__contacts__ContactIn: {
             /** Confidence */
             confidence?: string | null;
             /** Email */
@@ -4459,7 +5089,7 @@ export interface components {
             role?: string | null;
         };
         /** ContactIn */
-        hiretitan__search__api__interviews__ContactIn: {
+        climb__search__api__interviews__ContactIn: {
             /** Email */
             email?: string | null;
             /** Linkedin Url */
@@ -4475,7 +5105,7 @@ export interface components {
             role?: string | null;
         };
         /** SourceOut */
-        hiretitan__search__api__interviews__SourceOut: {
+        climb__search__api__interviews__SourceOut: {
             /** Firm Name */
             firm_name: string | null;
             /**
@@ -4485,7 +5115,7 @@ export interface components {
             kind: "direct" | "hiring_firm";
         };
         /** PasteIn */
-        hiretitan__search__api__jobs__PasteIn: {
+        climb__search__api__jobs__PasteIn: {
             /** Company */
             company?: string | null;
             /**
@@ -4509,7 +5139,7 @@ export interface components {
             url: string;
         };
         /** SourceOut */
-        hiretitan__search__api__models__SourceOut: {
+        climb__search__api__models__SourceOut: {
             /** Alert Date */
             alert_date?: string | null;
             /** Kind */
@@ -4754,7 +5384,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["hiretitan__assistant__api__changes__PasteIn"];
+                "application/json": components["schemas"]["climb__assistant__api__changes__PasteIn"];
             };
         };
         responses: {
@@ -4791,7 +5421,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["StatusIn"];
+                "application/json": components["schemas"]["climb__assistant__api__quick__StatusIn"];
             };
         };
         responses: {
@@ -5063,7 +5693,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["hiretitan__assistant__api__staged__SavedOut"];
+                    "application/json": components["schemas"]["climb__assistant__api__staged__SavedOut"];
                 };
             };
             /** @description Validation Error */
@@ -5088,7 +5718,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["hiretitan__assistant__api__staged__SentIn"];
+                "application/json": components["schemas"]["climb__assistant__api__staged__SentIn"];
             };
         };
         responses: {
@@ -5098,7 +5728,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["hiretitan__assistant__api__staged__SavedOut"];
+                    "application/json": components["schemas"]["climb__assistant__api__staged__SavedOut"];
                 };
             };
             /** @description Validation Error */
@@ -5421,7 +6051,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["hiretitan__search__api__contacts__ContactIn"];
+                "application/json": components["schemas"]["climb__search__api__contacts__ContactIn"];
             };
         };
         responses: {
@@ -5639,6 +6269,251 @@ export interface operations {
             };
         };
     };
+    all_connections_api_v1_connections_get: {
+        parameters: {
+            query?: {
+                status?: ("pending" | "accepted" | "messaged" | "gave_up") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_acceptance_api_v1_connections_acceptances__acceptance_id__dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                acceptance_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_api_v1_connections_acceptances__acceptance_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                acceptance_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    notices_api_v1_connections_notices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeOut"][];
+                };
+            };
+        };
+    };
+    keep_waiting_on_api_v1_connections__request_id__keep_waiting_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    notice_answered_api_v1_connections__request_id__notice_answered_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnsweredIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_status_api_v1_connections__request_id__status_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["climb__connections__api__connections__StatusIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_change_api_v1_connections__request_id__undo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     delete_everything_api_v1_data_delete_all_post: {
         parameters: {
             query?: never;
@@ -5776,7 +6651,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["hiretitan__drafts__api__drafts__SentIn"];
+                "application/json": components["schemas"]["climb__drafts__api__drafts__SentIn"];
             };
         };
         responses: {
@@ -6213,7 +7088,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["hiretitan__search__api__jobs__PasteIn"];
+                "application/json": components["schemas"]["climb__search__api__jobs__PasteIn"];
             };
         };
         responses: {
@@ -6350,6 +7225,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JobDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    for_job_api_v1_jobs__job_id__connections_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_api_v1_jobs__job_id__connections_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordedOut"];
                 };
             };
             /** @description Validation Error */
@@ -6572,7 +7513,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["hiretitan__search__api__interviews__ContactIn"];
+                "application/json": components["schemas"]["climb__search__api__interviews__ContactIn"];
             };
         };
         responses: {
@@ -6763,6 +7704,72 @@ export interface operations {
             };
         };
     };
+    put_outcome_api_v1_jobs__job_id__outcome_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutcomeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_outcome_api_v1_jobs__job_id__outcome_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     job_outreach_api_v1_jobs__job_id__outreach_get: {
         parameters: {
             query?: never;
@@ -6781,6 +7788,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OutreachList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_message_api_v1_jobs__job_id__outreach_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutreachIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SentOut"];
                 };
             };
             /** @description Validation Error */
@@ -7081,6 +8123,37 @@ export interface operations {
             };
         };
     };
+    job_updates_api_v1_jobs__job_id__updates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicationList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_applications_api_v1_mail_applications_get: {
         parameters: {
             query?: {
@@ -7147,6 +8220,70 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    correct_api_v1_mail_applications__reading_id__correct_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reading_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Correct"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_api_v1_mail_applications__reading_id__dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reading_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
@@ -7249,6 +8386,37 @@ export interface operations {
             };
         };
     };
+    latest_api_v1_mail_checks_latest_get: {
+        parameters: {
+            query: {
+                scope: "alerts" | "updates";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LatestCheckOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     connect_api_v1_mail_connect_post: {
         parameters: {
             query?: never;
@@ -7305,6 +8473,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DisconnectModel"];
+                };
+            };
+        };
+    };
+    list_corrections_api_v1_mail_corrections_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectionOut"][];
+                };
+            };
+        };
+    };
+    remove_correction_api_v1_mail_corrections__correction_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                correction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -7691,7 +8908,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["hiretitan__preferences__api__router__SavedOut"];
+                    "application/json": components["schemas"]["climb__preferences__api__router__SavedOut"];
                 };
             };
             /** @description Validation Error */

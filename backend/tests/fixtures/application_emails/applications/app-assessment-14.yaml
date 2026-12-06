@@ -1,0 +1,25 @@
+id: app-assessment-14
+group: application
+system: darwinbox
+sender: Hooli Cloud HR Team <noreply@darwinbox.in>
+subject: HackerRank test invitation from Hooli Cloud
+date: Fri, 13 Nov 2026 13:30:00 +0530
+format: text
+body: |-
+  Dear Jane,
+
+  You have been invited to take a test for Android Developer.
+
+  Start here: https://assess.hooli-cloud.example.invalid/t/407489
+
+  Thank you,
+  Hooli Cloud
+expected:
+  kind: job
+  event: assessment
+  company: Hooli Cloud
+  role: Android Developer
+  job:
+    company: Hooli Cloud
+    title: Android Developer
+message_id: <app-assessment-14@mail.darwinbox.in>

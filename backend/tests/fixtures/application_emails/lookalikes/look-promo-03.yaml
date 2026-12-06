@@ -1,0 +1,13 @@
+id: look-promo-03
+group: lookalike
+system: lookalike
+sender: StyleHouse <sale@stylehouse.example.invalid>
+subject: 'Last chance: offer ends tonight'
+date: Fri, 06 Nov 2026 10:30:00 +0530
+format: html
+body: Your offer ends at midnight. Do not miss out on the best deals of the season.
+lookalike_group: promo
+expected:
+  kind: not_job
+  job: null
+message_id: <look-promo-03@mail.stylehouse.example.invalid>

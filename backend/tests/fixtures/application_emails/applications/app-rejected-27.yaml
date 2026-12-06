@@ -1,0 +1,22 @@
+id: app-rejected-27
+group: application
+system: smartrecruiters
+sender: Sterling Insure <no-reply@smartrecruiters.com>
+subject: Your candidacy for Machine Learning Engineer
+date: Tue, 01 Dec 2026 08:00:00 +0000
+format: html
+body: |-
+  Dear Jane,
+
+  We were impressed by your profile but have selected another candidate.
+
+  We encourage you to apply again in future.
+expected:
+  kind: job
+  event: rejected
+  company: Sterling Insure
+  role: Machine Learning Engineer
+  job:
+    company: Sterling Insure
+    title: Machine Learning Engineer (Remote)
+message_id: <app-rejected-27@mail.smartrecruiters.com>

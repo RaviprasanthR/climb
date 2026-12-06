@@ -1,0 +1,22 @@
+id: app-assessment-07
+group: application
+system: taleo
+sender: Umbrella Health Careers <donotreply@taleo.net>
+subject: 'Codility test: Umbrella Health'
+date: Fri, 06 Nov 2026 16:30:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  Welcome to the technical screening. Please take the Codility test for Engineering Manager: https://assess.umbrella-health.example.invalid/t/243807
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: assessment
+  company: Umbrella Health
+  role: Engineering Manager
+  job:
+    company: Umbrella Health
+    title: Engineering Manager
+message_id: <app-assessment-07@mail.taleo.net>

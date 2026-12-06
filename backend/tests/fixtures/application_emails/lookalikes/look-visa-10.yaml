@@ -1,0 +1,18 @@
+id: look-visa-10
+group: lookalike
+system: lookalike
+sender: Immigration Services <no-reply@immigration-portal.example.invalid>
+subject: Travel authorisation application received
+date: Fri, 06 Nov 2026 14:00:00 +0800
+format: text
+body: |-
+  Hi Jane,
+
+  We received your application for travel authorisation. A decision follows within 72 hours.
+
+  This is an automated message.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-10@mail.immigration-portal.example.invalid>

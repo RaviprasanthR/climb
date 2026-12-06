@@ -1,0 +1,16 @@
+id: look-bulk_recruiter-04
+group: lookalike
+system: lookalike
+sender: HireFast Consultants <openings@hirefast.example.invalid>
+subject: New requirements in your domain
+date: Thu, 26 Nov 2026 13:47:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  We are hiring across roles. Share your profile and we will schedule an interview if shortlisted.
+lookalike_group: bulk_recruiter
+expected:
+  kind: alert
+  job: null
+message_id: <look-bulk_recruiter-04@mail.hirefast.example.invalid>

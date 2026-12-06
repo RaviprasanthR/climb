@@ -1,0 +1,21 @@
+id: look-alerts-03
+group: lookalike
+system: lookalike
+sender: Naukri.com <noreply@naukri.com>
+subject: Jobs you may be interested in
+date: Thu, 26 Nov 2026 16:30:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Based on your profile, here are jobs for you:
+
+  Frontend Developer - Wonka Digital
+  Product Designer - Vandelay Systems
+
+  Unsubscribe | Privacy policy
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-03@mail.naukri.com>

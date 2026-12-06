@@ -1,0 +1,24 @@
+id: app-interview-10
+group: application
+system: company
+sender: Hiring Team at Initech <recruiting@initech.example.invalid>
+subject: Video interview scheduled
+date: Fri, 20 Nov 2026 11:30:00 +0530
+format: html
+body: |-
+  Your video interview for iOS Engineer at Initech is set for 2026-11-24 09:15. Please join five minutes early.
+
+  Warm wishes,
+  People Operations, Initech
+expected:
+  kind: job
+  event: interview
+  company: Initech
+  role: iOS Engineer
+  interview_at: '2026-11-24T09:15:00+05:30'
+  round_kind: null
+  round_number: null
+  job:
+    company: Initech
+    title: iOS Engineer - Platform
+message_id: <app-interview-10@mail.initech.example.invalid>

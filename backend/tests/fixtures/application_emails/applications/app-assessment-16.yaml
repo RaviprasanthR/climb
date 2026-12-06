@@ -1,0 +1,25 @@
+id: app-assessment-16
+group: application
+system: company
+sender: Monarch Media Talent Acquisition <talent@monarch-media.example.invalid>
+subject: Your skills assessment link
+date: Mon, 02 Nov 2026 10:30:00 -0500
+format: text
+body: |-
+  Hi Jane,
+
+  Here is the link to your skills assessment for Monarch Media: https://assess.monarch-media.example.invalid/t/171901
+
+  The link expires in 72 hours.
+
+  Best regards,
+  Monarch Media Talent Team
+expected:
+  kind: job
+  event: assessment
+  company: Monarch Media
+  role: null
+  job:
+    company: Monarch Media
+    title: Data Engineer II
+message_id: <app-assessment-16@mail.monarch-media.example.invalid>

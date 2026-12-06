@@ -1,0 +1,18 @@
+id: look-admission-07
+group: lookalike
+system: lookalike
+sender: Admissions Office <admissions@northfield-university.example.invalid>
+subject: Update on your grant application
+date: Mon, 16 Nov 2026 08:47:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  Unfortunately the panel could not fund your grant application. Thank you for applying.
+
+  Unsubscribe | Privacy policy
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-07@mail.northfield-university.example.invalid>

@@ -11,7 +11,7 @@ Runnable checks that prove the feature works end to end. Details live in [data-m
 ## A. Automated journey (scripted AI, synthetic companies, no network)
 
 ```bash
-docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d
+docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d
 cd frontend && npx playwright test e2e/job-search.spec.ts
 ```
 

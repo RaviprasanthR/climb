@@ -2,12 +2,19 @@ import { Building2, CircleCheck, ListFilter, Mail, Search, Sparkles } from 'luci
 import { Donut } from '@/components/Donut'
 import { FlowChart } from '@/components/FlowChart'
 
-/** Colours for the three outcomes: new jobs carry the accent, the rest are neutral steps. They are
- * not pipeline stages, so no stage colour is used here (FR-004). */
+/** Vivid colours for the three outcomes and the flow's steps. They are not pipeline stages, so no
+ * stage colour is used here (FR-004). Each is told apart by its label and count too. */
 const OUTCOME_COLOURS = {
-  added: 'var(--ht-accent)',
-  merged: 'var(--ht-text-secondary)',
-  leftOut: 'var(--ht-text-muted)',
+  added: 'var(--ht-flow-added)',
+  merged: 'var(--ht-flow-merged)',
+  leftOut: 'var(--ht-flow-left-out)',
+} as const
+const TONE = {
+  read: 'var(--ht-flow-read)',
+  found: 'var(--ht-flow-found)',
+  rules: 'var(--ht-flow-rules)',
+  ai: 'var(--ht-flow-ai)',
+  new: OUTCOME_COLOURS.added,
 } as const
 
 export type FlowCounts = {
@@ -30,15 +37,17 @@ export function SearchFlow({ counts: c }: { counts: FlowCounts }) {
       steps={[
         {
           key: 'companies',
+          tone: TONE.read,
           icon: Building2,
           title: 'Companies read',
           value: `${c.companiesRead} of ${c.companiesTotal}`,
           note: c.toCheck > 0 ? `${c.toCheck} to check by hand` : undefined,
         },
-        { key: 'found', icon: Search, title: 'Jobs found', value: String(c.jobsFound) },
-        { key: 'rules', icon: ListFilter, title: 'Your rules', value: `${c.byRules} left out` },
+        { key: 'found', tone: TONE.found, icon: Search, title: 'Jobs found', value: String(c.jobsFound) },
+        { key: 'rules', tone: TONE.rules, icon: ListFilter, title: 'Your rules', value: `${c.byRules} left out` },
         {
           key: 'ai',
+          tone: TONE.ai,
           icon: Sparkles,
           title: 'AI check',
           value: `${c.judgedByAi} checked`,
@@ -46,6 +55,7 @@ export function SearchFlow({ counts: c }: { counts: FlowCounts }) {
         },
         {
           key: 'new',
+          tone: TONE.new,
           icon: CircleCheck,
           title: 'New jobs',
           value: String(c.added),
@@ -75,6 +85,7 @@ export function MailFlow({ counts: c }: { counts: MailFlowCounts }) {
       steps={[
         {
           key: 'emails',
+          tone: TONE.read,
           icon: Mail,
           title: 'Emails read',
           value: `${c.emailsRead} of ${c.emailsNew}`,
@@ -85,10 +96,11 @@ export function MailFlow({ counts: c }: { counts: MailFlowCounts }) {
                 ? `${c.alreadyRead} read before`
                 : undefined,
         },
-        { key: 'found', icon: Search, title: 'Jobs found', value: String(c.jobsFound) },
-        { key: 'rules', icon: ListFilter, title: 'Your rules', value: `${c.byRules} left out` },
+        { key: 'found', tone: TONE.found, icon: Search, title: 'Jobs found', value: String(c.jobsFound) },
+        { key: 'rules', tone: TONE.rules, icon: ListFilter, title: 'Your rules', value: `${c.byRules} left out` },
         {
           key: 'new',
+          tone: TONE.new,
           icon: CircleCheck,
           title: 'New jobs',
           value: String(c.added),

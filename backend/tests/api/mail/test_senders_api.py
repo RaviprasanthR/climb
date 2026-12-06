@@ -11,10 +11,10 @@ import httpx
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from hiretitan.api_main import create_app
-from hiretitan.mail.api.senders import MailSendersApiDeps, create_senders_router
-from hiretitan.mail_wiring import seed_mail_senders
-from hiretitan.platform.config.settings import Settings
+from climb.api_main import create_app
+from climb.mail.api.senders import MailSendersApiDeps, create_senders_router
+from climb.mail_wiring import seed_mail_senders
+from climb.platform.config.settings import Settings
 
 SEED = Path(__file__).resolve().parents[3] / "seed" / "mail_senders.yaml"
 SITES = {"linkedin", "naukri", "indeed", "foundit", "instahyre", "cutshort"}
@@ -183,6 +183,8 @@ async def test_004_FR002_confirmation_senders_are_built_in_and_can_be_switched_o
         "jobs-noreply@linkedin.com": "linkedin",
         "team@hi.wellfound.com": "wellfound",
         "noreply@candidates.workablemail.com": "workable",
+        "no-reply@us.greenhouse-mail.io": "greenhouse",
+        "no-reply@ashbyhq.com": "ashby",
     }
     one = confirmations["team@hi.wellfound.com"]
     switched = await env.client.patch(f"/api/v1/mail/senders/{one['id']}", json={"enabled": False})

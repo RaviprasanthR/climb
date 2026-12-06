@@ -1,0 +1,25 @@
+id: app-under-review-05
+group: application
+system: workday
+sender: Blue Sun Logistics Talent <donotreply@myworkday.com>
+subject: Your application status has changed
+date: Fri, 27 Nov 2026 13:12:00 -0500
+format: text
+body: |-
+  Hello Jane Doe,
+
+  Your application for DevOps Engineer has moved to the review stage.
+
+  Warm wishes,
+  People Operations, Blue Sun Logistics
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: under_review
+  company: Blue Sun Logistics
+  role: DevOps Engineer
+  job:
+    company: Blue Sun Logistics
+    title: DevOps Engineer II
+message_id: <app-under-review-05@mail.myworkday.com>

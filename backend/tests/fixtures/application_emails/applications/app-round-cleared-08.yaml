@@ -1,0 +1,28 @@
+id: app-round-cleared-08
+group: application
+system: personio
+sender: Oscorp Biotech <no-reply@personio.de>
+subject: You passed! What's next
+date: Wed, 25 Nov 2026 13:30:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  Good news from Oscorp Biotech: you passed the final round for Business Analyst.
+
+  Next, we will meet Wednesday 2 Dec, 12:00 PM SGT.
+
+  Regards,
+  Oscorp Biotech HR
+expected:
+  kind: job
+  event: round_cleared
+  company: Oscorp Biotech
+  role: Business Analyst
+  interview_at: '2026-12-02T12:00:00+08:00'
+  round_kind: other
+  round_number: null
+  job:
+    company: Oscorp Biotech
+    title: Business Analyst
+message_id: <app-round-cleared-08@mail.personio.de>

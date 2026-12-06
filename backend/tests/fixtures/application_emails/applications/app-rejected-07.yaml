@@ -1,0 +1,21 @@
+id: app-rejected-07
+group: application
+system: taleo
+sender: Globex Careers <donotreply@taleo.net>
+subject: Your Globex application
+date: Wed, 04 Nov 2026 09:00:00 -0500
+format: html
+body: |-
+  We appreciate your interest in Globex. We've decided not to proceed with your application for Machine Learning Engineer.
+
+  Thank you,
+  Globex
+expected:
+  kind: job
+  event: rejected
+  company: Globex
+  role: Machine Learning Engineer
+  job:
+    company: Globex
+    title: Machine Learning Engineer (Remote)
+message_id: <app-rejected-07@mail.taleo.net>

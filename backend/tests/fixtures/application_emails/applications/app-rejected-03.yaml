@@ -1,0 +1,27 @@
+id: app-rejected-03
+group: application
+system: lever
+sender: Sterling Insure Recruiting <no-reply@hire.lever.co>
+subject: Regarding your application for Business Analyst
+date: Tue, 17 Nov 2026 13:47:00 +0530
+format: text
+body: |-
+  Hello Jane Doe,
+
+  We regret to inform you that you have not been selected for this position.
+
+  We wish you every success.
+
+  Sincerely,
+  Sterling Insure Recruiting
+
+  © 2026 Sterling Insure. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Sterling Insure
+  role: Business Analyst
+  job:
+    company: Sterling Insure
+    title: Business Analyst
+message_id: <app-rejected-03@mail.hire.lever.co>

@@ -1,0 +1,22 @@
+id: app-closed-03
+group: application
+system: keka
+sender: Bluth Homes Tech Careers <noreply@keka.com>
+subject: Your withdrawal is confirmed
+date: Mon, 02 Nov 2026 11:12:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  As requested, we have withdrawn your application for Technical Writer. Thank you for letting us know.
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: closed
+  company: Bluth Homes Tech
+  role: Technical Writer
+  job:
+    company: Bluth Homes Tech
+    title: Technical Writer
+message_id: <app-closed-03@mail.keka.com>

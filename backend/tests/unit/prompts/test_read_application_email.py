@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from hiretitan.platform.llm.prompts import PromptRegistry
-from hiretitan.prompts.read_application_email.v1.checks import rule_errors
-from hiretitan.prompts.read_application_email.v1.schema import Output
+from climb.platform.llm.prompts import PromptRegistry
+from climb.prompts.read_application_email.v1.checks import rule_errors
+from climb.prompts.read_application_email.v1.schema import Output
 
-PROMPTS = Path(__file__).resolve().parents[3] / "src" / "hiretitan" / "prompts"
+PROMPTS = Path(__file__).resolve().parents[3] / "src" / "climb" / "prompts"
 EMAIL = (
     "Subject: Your application to Umbrella\n"
     "Hello, we received your application for Data Analyst in Pune on 2026-11-25."
@@ -20,8 +20,13 @@ EMAIL = (
 
 
 def test_registry_loads_the_agreed_settings() -> None:
-    version = PromptRegistry(PROMPTS).load("read_application_email").version
+    version = PromptRegistry(PROMPTS).load("read_application_email", 1).version
     assert (version.name, version.version, version.tier) == ("read_application_email", 1, "fast")
+
+
+def test_007_the_latest_version_is_the_updates_reader() -> None:
+    version = PromptRegistry(PROMPTS).load("read_application_email").version
+    assert (version.version, version.tier) == (2, "fast")
 
 
 def test_FR007_schema_is_strict() -> None:

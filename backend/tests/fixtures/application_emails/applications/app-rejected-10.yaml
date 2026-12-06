@@ -1,0 +1,22 @@
+id: app-rejected-10
+group: application
+system: freshteam
+sender: Kwik Commerce HR <no-reply@freshteam.com>
+subject: Thanks for interviewing with Kwik Commerce
+date: Tue, 03 Nov 2026 09:47:00 -0500
+format: text
+body: |-
+  Dear Candidate,
+
+  Thank you for meeting our team. We have decided to go in a different direction and will not be extending an offer.
+
+  © 2026 Kwik Commerce. All rights reserved.
+expected:
+  kind: job
+  event: rejected
+  company: Kwik Commerce
+  role: null
+  job:
+    company: Kwik Commerce
+    title: Data Engineer (Remote)
+message_id: <app-rejected-10@mail.freshteam.com>

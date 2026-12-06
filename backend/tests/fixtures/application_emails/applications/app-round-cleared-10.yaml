@@ -1,0 +1,28 @@
+id: app-round-cleared-10
+group: application
+system: workable
+sender: Umbrella Health <no-reply@workablemail.com>
+subject: Moving you to the next round
+date: Thu, 05 Nov 2026 11:47:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  We are moving your application for Backend Engineer forward to the next round.
+
+  Please be available next Wednesday at 10:15 CET.
+
+  Best regards,
+  Umbrella Health Talent Team
+expected:
+  kind: job
+  event: round_cleared
+  company: Umbrella Health
+  role: Backend Engineer
+  interview_at: '2026-11-11T10:15:00+01:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Umbrella Health
+    title: Backend Engineer
+message_id: <app-round-cleared-10@mail.workablemail.com>

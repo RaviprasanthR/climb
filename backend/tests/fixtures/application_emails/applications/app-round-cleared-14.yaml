@@ -1,0 +1,25 @@
+id: app-round-cleared-14
+group: application
+system: wellfound
+sender: Cyberdyne Analytics via Wellfound <no-reply@wellfound.com>
+subject: 'Update: you''re through to round 3'
+date: Thu, 19 Nov 2026 09:12:00 +0530
+format: html
+body: |-
+  Dear Candidate,
+
+  Thanks for your time on round 2. You are through to round 3 for the Technical Writer role.
+
+  Time: 26 November 2026, 10:45
+expected:
+  kind: job
+  event: round_cleared
+  company: Cyberdyne Analytics
+  role: Technical Writer
+  interview_at: '2026-11-26T10:45:00+05:30'
+  round_kind: null
+  round_number: 3
+  job:
+    company: Cyberdyne Analytics
+    title: Technical Writer - Platform
+message_id: <app-round-cleared-14@mail.wellfound.com>

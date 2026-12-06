@@ -1,0 +1,25 @@
+id: app-rejected-33
+group: application
+system: lever
+sender: Blue Sun Logistics Recruiting <no-reply@hire.lever.co>
+subject: Update on your application to Blue Sun Logistics
+date: Mon, 23 Nov 2026 13:30:00 +0100
+format: text
+body: |-
+  Dear Jane,
+
+  Thank you for your interest in the DevOps Engineer role.
+
+  Unfortunately, we will not be moving forward with your application at this time.
+
+  Thank you,
+  Blue Sun Logistics
+expected:
+  kind: job
+  event: rejected
+  company: Blue Sun Logistics
+  role: DevOps Engineer
+  job:
+    company: Blue Sun Logistics
+    title: DevOps Engineer II
+message_id: <app-rejected-33@mail.hire.lever.co>

@@ -1,0 +1,16 @@
+id: look-insurance-05
+group: lookalike
+system: lookalike
+sender: SafeHarbor Insurance <claims@safeharbor-insure.example.invalid>
+subject: Renewal offer for your policy
+date: Mon, 16 Nov 2026 18:47:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  We are pleased to offer you a renewal discount of 12%.
+lookalike_group: insurance
+expected:
+  kind: not_job
+  job: null
+message_id: <look-insurance-05@mail.safeharbor-insure.example.invalid>

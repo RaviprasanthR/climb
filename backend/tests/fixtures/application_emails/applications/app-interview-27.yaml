@@ -1,0 +1,30 @@
+id: app-interview-27
+group: application
+system: indeed
+sender: Indeed Apply <no-reply@indeed.com>
+subject: Your interview with Kwik Commerce is confirmed
+date: Wed, 04 Nov 2026 18:12:00 +0530
+format: html
+body: |-
+  Hello,
+
+  Your HR discussion interview for Full Stack Developer is confirmed for 13th November at 12:45.
+
+  Joining details are in the calendar invite.
+
+  Thanks,
+  The Kwik Commerce Hiring Team
+
+  © 2026 Kwik Commerce. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Kwik Commerce
+  role: Full Stack Developer
+  interview_at: '2026-11-13T12:45:00+05:30'
+  round_kind: hr
+  round_number: null
+  job:
+    company: Kwik Commerce
+    title: Full Stack Developer
+message_id: <app-interview-27@mail.indeed.com>

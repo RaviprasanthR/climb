@@ -13,13 +13,13 @@ import pytest
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from hiretitan.api_main import create_app
-from hiretitan.drafts.api.drafts import DraftsApiDeps, create_drafts_router
-from hiretitan.drafts.infra.models import OutreachDraftRow
-from hiretitan.drafts_wiring import SqlContacts, SqlJobs, SqlProfileFacts, SqlSentStore
-from hiretitan.platform.clock import FakeClock
-from hiretitan.platform.config.settings import Settings
-from hiretitan.search.infra.repos import JobsRepo
+from climb.api_main import create_app
+from climb.drafts.api.drafts import DraftsApiDeps, create_drafts_router
+from climb.drafts.infra.models import OutreachDraftRow
+from climb.drafts_wiring import SqlContacts, SqlJobs, SqlProfileFacts, SqlSentStore
+from climb.platform.clock import FakeClock
+from climb.platform.config.settings import Settings
+from climb.search.infra.repos import JobsRepo
 
 NOW = datetime(2026, 11, 28, 9, tzinfo=UTC)
 
@@ -146,3 +146,32 @@ async def test_FR025_undo_over_the_api(env: Env) -> None:
     assert missing.status_code == 404
     [draft] = await drafts(env)
     assert draft["sent_on"] is None
+
+
+async def test_R5_a_linkedin_message_is_recorded_by_hand_with_no_draft(env: Env) -> None:
+    done = await env.client.post(
+        f"/api/v1/jobs/{env.job_id}/outreach",
+        json={"channel": "linkedin_message", "sent_on": "2026-11-27"},
+    )
+
+    assert done.status_code == 201
+    assert set(done.json()) == {"record_id", "job_state", "undo_until"}
+    outreach = (await env.client.get(f"/api/v1/jobs/{env.job_id}/outreach")).json()["items"]
+    assert [(o["channel"], o["draft_id"], o["sent_on"]) for o in outreach] == [
+        ("linkedin_message", None, "2026-11-27")
+    ]
+
+
+async def test_R5_only_a_linkedin_message_can_be_recorded_this_way(env: Env) -> None:
+    done = await env.client.post(
+        f"/api/v1/jobs/{env.job_id}/outreach", json={"channel": "email", "sent_on": "2026-11-27"}
+    )
+    assert done.status_code == 422
+
+
+async def test_R5_a_future_date_is_refused(env: Env) -> None:
+    done = await env.client.post(
+        f"/api/v1/jobs/{env.job_id}/outreach",
+        json={"channel": "linkedin_message", "sent_on": "2026-12-25"},
+    )
+    assert done.status_code == 422

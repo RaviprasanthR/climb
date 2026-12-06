@@ -1,0 +1,30 @@
+id: app-interview-15
+group: application
+system: icims
+sender: Pied Pipeline Careers <noreply@icims.com>
+subject: Your interview with Pied Pipeline is confirmed
+date: Tue, 17 Nov 2026 13:30:00 +0800
+format: html
+body: |-
+  Hello,
+
+  Your managerial interview for Customer Success Manager is confirmed for Friday, 20 November 2026 at 12:00 PM SGT.
+
+  Joining details are in the calendar invite.
+
+  Sincerely,
+  Pied Pipeline Recruiting
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: interview
+  company: Pied Pipeline
+  role: Customer Success Manager
+  interview_at: '2026-11-20T12:00:00+08:00'
+  round_kind: managerial
+  round_number: null
+  job:
+    company: Pied Pipeline
+    title: Customer Success Manager
+message_id: <app-interview-15@mail.icims.com>

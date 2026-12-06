@@ -55,6 +55,7 @@ function renderPage(initial?: unknown[], summary: unknown = SUMMARY) {
     }
     if (call.path.startsWith('/jobs?')) return { items: rows, next_cursor: null }
     if (call.path === '/pipeline/summary') return summary
+    if (call.path === '/connections') return []
     return undefined
   })
   render(
@@ -73,6 +74,18 @@ function renderPage(initial?: unknown[], summary: unknown = SUMMARY) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('PipelinePage', () => {
+  it('test_FR018_a_connections_tab_inside_in_pipeline', async () => {
+    const calls = renderPage()
+    expect(await screen.findByRole('table', { name: 'Pipeline jobs' })).toBeVisible()
+    expect(screen.getByRole('tab', { name: 'Jobs', selected: true })).toBeVisible()
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Connections' }))
+
+    expect(await screen.findByText('No connection requests recorded yet.')).toBeVisible()
+    expect(screen.queryByRole('table', { name: 'Pipeline jobs' })).toBeNull()
+    expect(calls.some((c) => c.path === '/connections')).toBe(true)
+  })
+
   it('test_FR023a_pipeline_overview_beside_the_table', async () => {
     renderPage()
 
@@ -183,7 +196,7 @@ describe('PipelinePage', () => {
     const table = await screen.findByRole('table', { name: 'Pipeline jobs' })
     const cells = within(within(table).getAllByRole('row')[1] as HTMLElement).getAllByRole('cell')
     expect(cells[4]).toHaveTextContent('Not set')
-    expect(cells[5]).toHaveTextContent('HireTitan search') // every row has a source tag (004)
+    expect(cells[5]).toHaveTextContent('Climb search') // every row has a source tag (004)
     expect(table).not.toHaveTextContent('—')
     // dates are figures
     expect(within(cells[2] as HTMLElement).getByText('5 Nov 2026')).toHaveClass('ht-figure')
@@ -207,7 +220,7 @@ describe('PipelinePage', () => {
     expect(newest).toHaveTextContent('Applied')
     expect(older).toHaveTextContent('Inquired')
     expect(older).toHaveTextContent('1 Oct 2026')
-    expect(newest).toHaveTextContent('HireTitan search')
+    expect(newest).toHaveTextContent('Climb search')
     expect(calls.some((call) => call.path.includes('list=pipeline'))).toBe(true)
   })
 
@@ -245,9 +258,7 @@ describe('PipelinePage', () => {
         </MemoryRouter>
       </QueryClientProvider>,
     )
-    const toggle = await screen.findByRole('button', {
-      name: 'Details for Newest (Python) - Pune',
-    })
+    const toggle = await screen.findByRole('row', { name: /Newest \(Python\) - Pune at/ })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByText('Build services with Python.')).toBeNull()
 
@@ -311,9 +322,7 @@ describe('PipelinePage', () => {
       </QueryClientProvider>,
     )
     await user.click(
-      await screen.findByRole('button', {
-        name: 'Details for Newest (Python) - Pune',
-      }),
+      await screen.findByRole('row', { name: /Newest \(Python\) - Pune at/ }),
     )
 
     expect(await screen.findByLabelText('Contact name')).toHaveValue('Asha Rao')
@@ -354,9 +363,7 @@ describe('PipelinePage', () => {
     )
 
     await user.click(
-      await screen.findByRole('button', {
-        name: 'Details for Newest (Python) - Pune',
-      }),
+      await screen.findByRole('row', { name: /Newest \(Python\) - Pune at/ }),
     )
 
     const place = await screen.findByLabelText('Location')
@@ -441,6 +448,35 @@ describe('PipelinePage', () => {
     expect(screen.queryByRole('region', { name: /^Edit / })).not.toBeInTheDocument()
   })
 
+  it('test_007_Q1_an_outcome_shows_ahead_of_the_rounds_in_the_status_column', async () => {
+    renderPage([
+      {
+        ...applied('a', 'Rejected one', '2026-11-05'),
+        outcome: 'rejected',
+        outcome_on: '2026-11-07',
+        interview: { state: 'rejected', round: null },
+      },
+      { ...applied('b', 'Offered one', '2026-11-04'), outcome: 'offer', outcome_on: '2026-11-07' },
+      {
+        ...applied('c', 'Open one', '2026-11-03'),
+        outcome: null,
+        interview: { state: 'scheduled', round: 2 },
+      },
+    ])
+
+    const table = await screen.findByRole('table', { name: 'Pipeline jobs' })
+
+    expect(within(table).getByText('Rejected')).toBeVisible()
+    expect(within(table).getByText('Offer')).toBeVisible()
+    expect(within(table).getByText('Round 2 scheduled')).toBeVisible()
+  })
+
+  it('test_007_Q1_ended_applications_are_noted_beside_the_total', async () => {
+    renderPage(undefined, { ...SUMMARY, total: 12, rejected: 2, offer: 1, closed: 0 })
+
+    expect(await screen.findByText('1 failed, 3 ended')).toBeVisible()
+  })
+
   it('shows_the_short_role_with_the_full_title_on_hover', async () => {
     renderPage()
     const link = await screen.findByRole('link', { name: 'Newest' })
@@ -454,7 +490,7 @@ describe('PipelinePage', () => {
     if (!newest) throw new Error('expected a first row')
     expect(within(newest).getByText('Applied')).toHaveAttribute('data-stage', 'applied')
     // a source is a neutral tag: colour on this app means a stage (FR-004)
-    expect(within(newest).getByText('HireTitan search')).toHaveClass('ht-source-search')
+    expect(within(newest).getByText('Climb search')).toHaveClass('ht-source-search')
   })
 
   it('an inquired job shows an Inquired tag in its own colour', async () => {
@@ -654,13 +690,13 @@ describe('PipelinePage unsaved edits', () => {
   it('an opened row only shows the details; changes are made from the edit card', async () => {
     const user = userEvent.setup()
     renderOpenable()
-    await user.click(await screen.findByRole('button', { name: /Details for/ }))
+    await user.click(await screen.findByRole('row', { name: / at / }))
 
     const name = await screen.findByLabelText('Contact name')
     expect(name.hasAttribute('readonly') || name.hasAttribute('disabled')).toBe(true)
     expect(screen.queryByRole('button', { name: /^(Save|Add)/ })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: /Details for/ }))
+    await user.click(screen.getByRole('row', { name: / at / }))
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Contact name')).not.toBeInTheDocument()
   })
@@ -693,7 +729,7 @@ describe('PipelinePage unsaved edits', () => {
         </MemoryRouter>
       </QueryClientProvider>,
     )
-    await user.click(await screen.findByRole('button', { name: /Details for/ }))
+    await user.click(await screen.findByRole('row', { name: / at / }))
 
     expect(await screen.findByText('Nothing yet.')).toBeInTheDocument()
     expect(screen.queryByLabelText('Contact name')).not.toBeInTheDocument()
@@ -810,7 +846,7 @@ describe('PipelinePage unsaved edits', () => {
         </QueryClientProvider>,
       )
 
-      await user.click(await screen.findByRole('button', { name: /Details for/ }))
+      await user.click(await screen.findByRole('row', { name: / at / }))
 
       expect(await screen.findByText('Backend_2025.pdf · added 2 Oct 2026')).toBeInTheDocument()
     })

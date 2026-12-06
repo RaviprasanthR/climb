@@ -1,0 +1,29 @@
+id: app-personal-02
+group: application
+system: greenhouse
+sender: Globex <no-reply@greenhouse.io>
+subject: 'Globex - Application received: Site Reliability Engineer'
+date: Wed, 04 Nov 2026 08:12:00 +0100
+format: html
+body: |-
+  Hi Jane,
+
+  We have received your application for Site Reliability Engineer.
+
+  Your answers
+  Full name: Jane Doe
+  E-mail: jane.doe@example.invalid
+  Mobile: +91 90000 00000
+  Address: 12 Elm Street, Springfield
+  Salary expectation: 18 LPA
+  CV: jane_doe_resume.pdf
+expected:
+  kind: job
+  event: applied
+  company: Globex
+  role: Site Reliability Engineer
+  job:
+    company: Globex
+    title: Site Reliability Engineer
+personal: true
+message_id: <app-personal-02@mail.greenhouse.io>

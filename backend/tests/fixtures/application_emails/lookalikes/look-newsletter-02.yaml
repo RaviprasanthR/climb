@@ -1,0 +1,16 @@
+id: look-newsletter-02
+group: lookalike
+system: lookalike
+sender: The Interview Coach <tips@interviewcoach.example.invalid>
+subject: How to write a resume that gets offers
+date: Fri, 20 Nov 2026 08:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Tips for your application: keep it to one page, use numbers, and tailor it to every role. Read more on our blog.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-02@mail.interviewcoach.example.invalid>

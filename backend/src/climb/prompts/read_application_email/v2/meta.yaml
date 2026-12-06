@@ -1,0 +1,5 @@
+version: 2
+tier: fast
+max_output_tokens: 300
+changelog:
+  - "v2: first version for application updates (007). Says whether an email is about the person's own job application, and which event it states (applied, under review, assessment, interview, round cleared, rejected, offer, closed), with the company, role, round and the interview time as the email writes them. v1 (004) stays for the sender-list confirmation path."

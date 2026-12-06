@@ -1,0 +1,16 @@
+id: look-alerts-04
+group: lookalike
+system: lookalike
+sender: Glassdoor <noreply@glassdoor.com>
+subject: 3 Product Manager jobs in Mumbai
+date: Tue, 10 Nov 2026 13:00:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  New jobs posted today. Apply before they close. Top picks inside.
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-04@mail.glassdoor.com>

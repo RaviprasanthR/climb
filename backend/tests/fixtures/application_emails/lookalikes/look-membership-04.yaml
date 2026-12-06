@@ -1,0 +1,18 @@
+id: look-membership-04
+group: lookalike
+system: lookalike
+sender: Riverside Club <hello@riverside-club.example.invalid>
+subject: Welcome interview with a trainer
+date: Wed, 04 Nov 2026 13:47:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  Book your free assessment interview with a trainer. Next steps inside.
+
+  This is an automated message.
+lookalike_group: membership
+expected:
+  kind: not_job
+  job: null
+message_id: <look-membership-04@mail.riverside-club.example.invalid>

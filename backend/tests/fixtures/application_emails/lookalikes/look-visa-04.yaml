@@ -1,0 +1,16 @@
+id: look-visa-04
+group: lookalike
+system: lookalike
+sender: Immigration Services <no-reply@immigration-portal.example.invalid>
+subject: Unfortunately your visa application needs more documents
+date: Mon, 30 Nov 2026 16:00:00 +0100
+format: text
+body: |-
+  Dear customer,
+
+  Unfortunately we cannot continue with your application until we receive a signed form. Next steps are listed below.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-04@mail.immigration-portal.example.invalid>

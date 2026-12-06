@@ -1,0 +1,25 @@
+id: app-applied-07
+group: application
+system: naukri
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: 'Confirmation: QA Engineer application'
+date: Fri, 20 Nov 2026 18:30:00 -0500
+format: text
+body: |-
+  Dear Candidate,
+
+  Hello, this is to let you know we received your application to Acme Robotics for the QA Engineer role.
+
+  Thank you,
+  Acme Robotics
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: applied
+  company: Acme Robotics
+  role: QA Engineer
+  job:
+    company: Acme Robotics
+    title: QA Engineer - Platform
+message_id: <app-applied-07@mail.naukri.com>

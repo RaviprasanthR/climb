@@ -1,0 +1,30 @@
+id: app-interview-16
+group: application
+system: teamtailor
+sender: Nakatomi Security careers <no-reply@teamtailor.com>
+subject: 'Invitation to interview: Business Analyst'
+date: Thu, 19 Nov 2026 16:47:00 +0800
+format: text
+body: |-
+  Dear Jane,
+
+  Following your application, we invite you to an interview.
+
+  Date and time: Monday 23 Nov, 2:15 PM JST
+
+  Thank you,
+  Nakatomi Security
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: interview
+  company: Nakatomi Security
+  role: Business Analyst
+  interview_at: '2026-11-23T14:15:00+09:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Nakatomi Security
+    title: Business Analyst
+message_id: <app-interview-16@mail.teamtailor.com>

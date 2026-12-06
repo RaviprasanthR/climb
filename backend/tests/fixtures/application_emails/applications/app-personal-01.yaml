@@ -1,0 +1,31 @@
+id: app-personal-01
+group: application
+system: workable
+sender: Monarch Media <no-reply@workablemail.com>
+subject: Thank you for applying to Monarch Media
+date: Fri, 27 Nov 2026 16:00:00 +0800
+format: html
+body: |-
+  Hi Jane,
+
+  Thanks for applying for the Full Stack Developer position at Monarch Media. We have received your application and our team will review it shortly.
+
+  Here's a copy of your application data
+  Personal information
+  Name Jane Doe
+  Email jane.doe@example.invalid
+  Phone +91 90000 00000
+  Resume jane_doe_resume.pdf
+  Answers
+  What is your notice period? 30 days
+  What is your current CTC? 15 LPA
+expected:
+  kind: job
+  event: applied
+  company: Monarch Media
+  role: Full Stack Developer
+  job:
+    company: Monarch Media
+    title: Full Stack Developer
+personal: true
+message_id: <app-personal-01@mail.workablemail.com>

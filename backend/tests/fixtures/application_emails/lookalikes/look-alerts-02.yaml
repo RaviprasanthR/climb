@@ -1,0 +1,20 @@
+id: look-alerts-02
+group: lookalike
+system: lookalike
+sender: Indeed <alert@indeed.com>
+subject: 'Jane, your job alert: Data Analyst'
+date: Thu, 26 Nov 2026 09:00:00 +0530
+format: text
+body: |-
+  8 new jobs match your alert.
+
+  Data Analyst - Acme Robotics - Pune
+  Senior Data Analyst - Hooli Cloud - Hyderabad
+  View all jobs
+
+  Unsubscribe | Privacy policy
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-02@mail.indeed.com>

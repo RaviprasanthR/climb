@@ -1,0 +1,23 @@
+id: app-closed-09
+group: application
+system: linkedin
+sender: LinkedIn <jobs-noreply@linkedin.com>
+subject: The Site Reliability Engineer position is no longer available
+date: Tue, 10 Nov 2026 11:47:00 +0530
+format: text
+body: |-
+  The job you applied for, Site Reliability Engineer, has been closed and we are no longer accepting applications.
+
+  Thanks,
+  The Oscorp Biotech Hiring Team
+
+  © 2026 Oscorp Biotech. All rights reserved.
+expected:
+  kind: job
+  event: closed
+  company: Oscorp Biotech
+  role: Site Reliability Engineer
+  job:
+    company: Oscorp Biotech
+    title: Site Reliability Engineer II
+message_id: <app-closed-09@mail.linkedin.com>

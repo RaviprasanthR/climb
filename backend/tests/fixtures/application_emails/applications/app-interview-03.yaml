@@ -1,0 +1,30 @@
+id: app-interview-03
+group: application
+system: jazzhr
+sender: Kwik Commerce <no-reply@jazzhr.com>
+subject: Your interview with Kwik Commerce is confirmed
+date: Tue, 01 Dec 2026 11:12:00 +0530
+format: html
+body: |-
+  Hi there,
+
+  Your HR discussion interview for Data Engineer is confirmed for this Friday at 12:15 PM CET.
+
+  Joining details are in the calendar invite.
+
+  Sincerely,
+  Kwik Commerce Recruiting
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: interview
+  company: Kwik Commerce
+  role: Data Engineer
+  interview_at: '2026-12-04T12:15:00+01:00'
+  round_kind: hr
+  round_number: null
+  job:
+    company: Kwik Commerce
+    title: Data Engineer
+message_id: <app-interview-03@mail.jazzhr.com>

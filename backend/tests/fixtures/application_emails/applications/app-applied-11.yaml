@@ -1,0 +1,20 @@
+id: app-applied-11
+group: application
+system: lever
+sender: Hooli Cloud Recruiting <no-reply@hire.lever.co>
+subject: Application received
+date: Tue, 24 Nov 2026 13:47:00 +0530
+format: text
+body: |-
+  Dear Candidate,
+
+  Hooli Cloud has received your application for Platform Engineer. We will contact you if there is a match.
+expected:
+  kind: job
+  event: applied
+  company: Hooli Cloud
+  role: Platform Engineer
+  job:
+    company: Hooli Cloud
+    title: Platform Engineer (Remote)
+message_id: <app-applied-11@mail.hire.lever.co>

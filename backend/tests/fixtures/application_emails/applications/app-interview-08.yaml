@@ -1,0 +1,30 @@
+id: app-interview-08
+group: application
+system: workable
+sender: Massive Payments <no-reply@workablemail.com>
+subject: Onsite interview details
+date: Fri, 13 Nov 2026 09:47:00 +0100
+format: text
+body: |-
+  Hello,
+
+  We are glad to invite you to our office for an onsite interview for Site Reliability Engineer.
+
+  Scheduled: 23 November at 11:00 AM IST
+
+  Warm wishes,
+  People Operations, Massive Payments
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: interview
+  company: Massive Payments
+  role: Site Reliability Engineer
+  interview_at: '2026-11-23T11:00:00+05:30'
+  round_kind: null
+  round_number: null
+  job:
+    company: Massive Payments
+    title: Site Reliability Engineer (Remote)
+message_id: <app-interview-08@mail.workablemail.com>

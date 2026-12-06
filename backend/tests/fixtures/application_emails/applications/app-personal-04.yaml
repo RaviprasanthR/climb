@@ -1,0 +1,31 @@
+id: app-personal-04
+group: application
+system: smartrecruiters
+sender: Prestige Games <no-reply@smartrecruiters.com>
+subject: Application viewed
+date: Fri, 06 Nov 2026 13:00:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  Prestige Games viewed your application for Senior Frontend Developer.
+
+  Here's a copy of your application data
+  Personal information
+  Name Jane Doe
+  Email jane.doe@example.invalid
+  Phone +91 90000 00000
+  Resume jane_doe_resume.pdf
+  Answers
+  What is your notice period? 30 days
+  What is your current CTC? 15 LPA
+expected:
+  kind: job
+  event: under_review
+  company: Prestige Games
+  role: Senior Frontend Developer
+  job:
+    company: Prestige Games
+    title: Senior Frontend Developer
+personal: true
+message_id: <app-personal-04@mail.smartrecruiters.com>

@@ -1,4 +1,4 @@
-# HireTitan design system
+# Climb design system
 
 Approved by Ravi on 2026-11-25. This file is the visual source of truth for the app UI. It replaces the
 orange-on-navy look of 2026-11-12 and the gradient brand of 2026-11-15. Built from the Hallmark
@@ -118,7 +118,7 @@ always carry text, never colour alone.
   - Ghost (icon buttons, table actions): no border, `--ht-text-secondary`, hover to `--ht-raised`.
 - **Links:** `--ht-accent`, underline on hover and focus only. A link to another site carries an
   external-link icon and says so to screen readers.
-- **Job title link:** always opens the HireTitan job page. The posting opens from an explicit
+- **Job title link:** always opens the Climb job page. The posting opens from an explicit
   "Open posting" action with the external icon.
 - **Tabs:** text in `--ht-text-secondary`; the selected tab in `--ht-text` with a 2px `--ht-accent` bar.
 - **Tables:** head on `--ht-raised`, 13px secondary sentence case; rows 48px, hairline between rows;
@@ -132,8 +132,9 @@ always carry text, never colour alone.
 - **Nav (desktop):** wordmark left, links right, active link `--ht-text` with the accent bar, no glow.
 - **Nav (below 768px):** a bottom tab bar with Jobs, Companies, Profile, Settings (icon and label, 56px
   tall, in the thumb zone). The Mikasa button sits above it.
-- **Logo:** the existing mark, flat, in `--ht-accent`; the wordmark in solid `--ht-text`. The hover turn
-  of the mark stays (reduced motion respected). No gradient, no drop-shadow glow.
+- **Logo:** the Climb logo (`public/climb-logo-animated.svg`), drawn straight on the page, no badge. The
+  letters are `--ht-text`, the L electric violet and the arrow lime. It animates once on load (reduced
+  motion respected). No gradient, no drop-shadow glow.
 - **Mikasa button:** `--ht-accent-gradient` circle with `--ht-accent-ink` icon; hover steps to
   `--ht-accent-gradient-hover`, press scales to 0.96. Pages reserve bottom padding so it never covers a row action.
 - **Mikasa avatar and button:** her cut-out face (local art, `frontend/public/local/`, gitignored),
@@ -157,7 +158,7 @@ always carry text, never colour alone.
   never animate width, height, top or left (progress fills use `transform: scaleX`).
 - One curve, `cubic-bezier(0.2, 0, 0, 1)`; 120ms for feedback, 200ms for things that enter.
 - Hover is a colour or surface step; press scales to 0.98 on buttons. No hover scale-up, no lift, no glow.
-- The Mikasa panel fades and rises 8px from the button. Progress rings and the logo turn remain.
+- The Mikasa panel fades and rises 8px from the button. Progress rings remain.
 - Everything rests under `prefers-reduced-motion: reduce`.
 
 ## Copy
@@ -168,7 +169,7 @@ always carry text, never colour alone.
 - No exclamation marks; no trailing periods on labels, buttons or headings; status lines may be
   sentences.
 - No em or en dashes in copy. An empty cell reads "Not set" in muted text.
-- Keep the honest lines ("HireTitan never sends anything", the Settings privacy line) word for word.
+- Keep the honest lines ("Climb never sends anything", the Settings privacy line) word for word.
 
 ## Screens (redesign order and intent)
 
@@ -186,7 +187,7 @@ always carry text, never colour alone.
 
 Routes, API calls, data, handlers, test ids, the page order and every user journey. The honest copy, the
 keyboard shortcut for Mikasa, real tables with `scope`, descriptive row labels, Lucide as the only icon
-set, the progress rings, the logo's turn.
+set, the progress rings.
 
 ## Waivers (on the record)
 

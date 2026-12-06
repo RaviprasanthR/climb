@@ -1,0 +1,18 @@
+id: look-promo-07
+group: lookalike
+system: lookalike
+sender: Deals Daily <deals@dealsdaily.example.invalid>
+subject: Next steps for your free trial
+date: Tue, 03 Nov 2026 08:30:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  Your free trial ends in 3 days. Choose a plan to keep your account.
+
+  This is an automated message.
+lookalike_group: promo
+expected:
+  kind: not_job
+  job: null
+message_id: <look-promo-07@mail.dealsdaily.example.invalid>

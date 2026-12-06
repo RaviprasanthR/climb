@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test'
 
 // One ordered journey through quickstart A (setup cards, key pause and recovery, profile
 // review, preferences, re-upload, file deletion, delete-all) against the compose stack with
-// HIRETITAN_LLM=fake. HireTitan has no AI budget, so there is no budget step.
+// CLIMB_LLM=fake. Climb has no AI budget, so there is no budget step.
 
 const resumes = (name: string) =>
   fileURLToPath(new URL(`../../backend/tests/fixtures/resumes/${name}`, import.meta.url))
@@ -17,7 +17,7 @@ const setKey = (state: 'missing' | 'working') => writeFileSync(keyStatusFile, `$
 const restartWorker = () =>
   execSync(
     process.env.E2E_RESTART_WORKER ??
-      'docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart worker',
+      'docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart worker',
     { cwd: fileURLToPath(new URL('../..', import.meta.url)), stdio: 'inherit' },
   )
 
@@ -31,7 +31,7 @@ test('SC001_journey_completes', async ({ page, request }) => {
 
   // A1: a fresh install asks for a name and remembers the step.
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Welcome to HireTitan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Welcome to Climb' })).toBeVisible()
   await page.getByLabel('Your name').fill('Jane')
   await page.getByRole('button', { name: 'Continue' }).click()
   await expect(page.getByRole('heading', { name: 'Hi Jane, add your resume' })).toBeVisible()
@@ -97,7 +97,7 @@ test('SC001_journey_completes', async ({ page, request }) => {
   await expect(confirm).toBeDisabled()
   await page.getByLabel(/type DELETE/).fill('DELETE')
   await confirm.click()
-  await expect(page.getByRole('heading', { name: 'Welcome to HireTitan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Welcome to Climb' })).toBeVisible()
   const onboarding = await (await request.get('/api/v1/onboarding')).json()
   expect(onboarding.step).toBe(1)
   expect((await (await request.get('/api/v1/resumes')).json()).length).toBe(0)

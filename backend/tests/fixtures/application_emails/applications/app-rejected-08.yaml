@@ -1,0 +1,23 @@
+id: app-rejected-08
+group: application
+system: breezy
+sender: Tyrell Software <no-reply@breezy.hr>
+subject: 'Android Developer: application outcome'
+date: Fri, 20 Nov 2026 08:30:00 +0000
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Thank you for your time. After reviewing, we are unable to offer you the Android Developer position.
+
+  Warm wishes,
+  People Operations, Tyrell Software
+expected:
+  kind: job
+  event: rejected
+  company: Tyrell Software
+  role: Android Developer
+  job:
+    company: Tyrell Software
+    title: Android Developer (Remote)
+message_id: <app-rejected-08@mail.breezy.hr>

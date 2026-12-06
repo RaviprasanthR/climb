@@ -1,0 +1,23 @@
+id: app-rejected-18
+group: application
+system: company
+sender: Wonka Digital Careers <hr@wonka-digital.example.invalid>
+subject: Your application to Wonka Digital
+date: Mon, 30 Nov 2026 10:30:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  After careful consideration, we have decided to pursue other candidates whose experience more closely matches our needs for Product Manager.
+
+  Regards,
+  Wonka Digital HR
+expected:
+  kind: job
+  event: rejected
+  company: Wonka Digital
+  role: Product Manager
+  job:
+    company: Wonka Digital
+    title: Product Manager
+message_id: <app-rejected-18@mail.wonka-digital.example.invalid>

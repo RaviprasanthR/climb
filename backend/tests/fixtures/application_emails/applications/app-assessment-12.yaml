@@ -1,0 +1,25 @@
+id: app-assessment-12
+group: application
+system: zohorecruit
+sender: Aperture Cloudworks Recruitment <no-reply@zohorecruit.com>
+subject: Complete your coding challenge
+date: Wed, 18 Nov 2026 16:12:00 -0500
+format: html
+body: |-
+  Hi Jane,
+
+  Aperture Cloudworks invites you to a coding challenge.
+
+  It takes about 90 minutes: https://assess.aperture-cloudworks.example.invalid/t/110018
+
+  Thanks,
+  The Aperture Cloudworks Hiring Team
+expected:
+  kind: job
+  event: assessment
+  company: Aperture Cloudworks
+  role: null
+  job:
+    company: Aperture Cloudworks
+    title: Product Designer (Remote)
+message_id: <app-assessment-12@mail.zohorecruit.com>

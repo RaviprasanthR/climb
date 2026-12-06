@@ -1,0 +1,25 @@
+id: app-under-review-10
+group: application
+system: company
+sender: Hiring Team at Soylent Labs <recruiting@soylent-labs.example.invalid>
+subject: Update on your Soylent Labs application
+date: Thu, 26 Nov 2026 14:30:00 +0800
+format: text
+body: |-
+  Hi there,
+
+  A member of our team is reviewing your profile for the Product Manager position.
+
+  We will update you as soon as there is news.
+
+  Thank you,
+  Soylent Labs
+expected:
+  kind: job
+  event: under_review
+  company: Soylent Labs
+  role: Product Manager
+  job:
+    company: Soylent Labs
+    title: Product Manager II
+message_id: <app-under-review-10@mail.soylent-labs.example.invalid>

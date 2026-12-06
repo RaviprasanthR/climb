@@ -1,0 +1,22 @@
+id: app-closed-04
+group: application
+system: company
+sender: Hiring Team at Soylent Labs <hr@soylent-labs.example.invalid>
+subject: Soylent Labs has put this role on hold
+date: Mon, 02 Nov 2026 08:30:00 +0530
+format: text
+body: |-
+  Dear Jane,
+
+  The hiring for Data Engineer is on hold. We will contact you if it reopens.
+
+  © 2026 Soylent Labs. All rights reserved.
+expected:
+  kind: job
+  event: closed
+  company: Soylent Labs
+  role: Data Engineer
+  job:
+    company: Soylent Labs
+    title: Data Engineer
+message_id: <app-closed-04@mail.soylent-labs.example.invalid>

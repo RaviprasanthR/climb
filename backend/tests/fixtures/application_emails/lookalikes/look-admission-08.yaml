@@ -1,0 +1,16 @@
+id: look-admission-08
+group: lookalike
+system: lookalike
+sender: Scholarships <awards@brightfuture-foundation.example.invalid>
+subject: Your application to the summer school
+date: Wed, 04 Nov 2026 08:00:00 +0800
+format: html
+body: |-
+  Dear customer,
+
+  Thank you for your interest. You have been shortlisted for an interview.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-08@mail.brightfuture-foundation.example.invalid>

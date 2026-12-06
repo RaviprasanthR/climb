@@ -1,0 +1,13 @@
+id: look-platform-06
+group: lookalike
+system: lookalike
+sender: Indeed <noreply@indeed.com>
+subject: Congratulations on your work anniversary
+date: Thu, 26 Nov 2026 13:12:00 +0100
+format: html
+body: Say congratulations to your connections who celebrate work anniversaries this week.
+lookalike_group: platform
+expected:
+  kind: not_job
+  job: null
+message_id: <look-platform-06@mail.indeed.com>

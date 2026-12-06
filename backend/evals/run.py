@@ -21,21 +21,21 @@ from typing import Any, Final
 import yaml
 from pydantic import BaseModel
 
-import hiretitan.prompts as hiretitan_prompts
+import climb.prompts as climb_prompts
+from climb.platform.llm.infra.calls_repo import LlmCallRecord
+from climb.platform.llm.models import ModelCatalog, UnknownModelError
+from climb.platform.llm.port import AiUnavailable, LlmPort, LlmRequest
+from climb.platform.llm.prompts import PromptRegistry
+from climb.platform.llm.validation import ValidatedLlm
+from climb.platform.untrusted.delimit import delimit
+from climb.platform.untrusted.mask_contacts import mask_contacts
+from climb.platform.untrusted.sanitize import sanitize
+from climb.profile.infra.parsing.docx import parse_docx
+from climb.profile.infra.parsing.pdf import parse_pdf
+from climb.profile.workflow.nodes import PROMPT_NAME, extraction_task_spec
 from evals.extract_profile.cases import CASES_DIR, EXPECTED_DIR
 from evals.mail_alerts.runner import evaluate as evaluate_mail_alerts
 from evals.mail_alerts.runner import render_report as render_mail_alerts
-from hiretitan.platform.llm.infra.calls_repo import LlmCallRecord
-from hiretitan.platform.llm.models import ModelCatalog, UnknownModelError
-from hiretitan.platform.llm.port import AiUnavailable, LlmPort, LlmRequest
-from hiretitan.platform.llm.prompts import PromptRegistry
-from hiretitan.platform.llm.validation import ValidatedLlm
-from hiretitan.platform.untrusted.delimit import delimit
-from hiretitan.platform.untrusted.mask_contacts import mask_contacts
-from hiretitan.platform.untrusted.sanitize import sanitize
-from hiretitan.profile.infra.parsing.docx import parse_docx
-from hiretitan.profile.infra.parsing.pdf import parse_pdf
-from hiretitan.profile.workflow.nodes import PROMPT_NAME, extraction_task_spec
 
 REPORTS_DIR: Final = Path(__file__).resolve().parent / "reports"
 FIELDS: Final = ("employers", "titles", "dates", "skills", "education")
@@ -160,7 +160,7 @@ def p95(values: Sequence[int]) -> int:
 
 # ---- running one model --------------------------------------------------------------------
 def _registry() -> PromptRegistry:
-    return PromptRegistry(Path(hiretitan_prompts.__file__).parent)
+    return PromptRegistry(Path(climb_prompts.__file__).parent)
 
 
 @dataclass(frozen=True, slots=True)
@@ -310,8 +310,8 @@ def resolve_model(spec: str, catalog: ModelCatalog) -> tuple[str, str]:
 
 
 def _real_llm_for(catalog: ModelCatalog) -> Callable[[str], LlmPort]:
-    from hiretitan.platform.config.settings import Settings
-    from hiretitan.platform.llm.openai_adapter import OpenAiAdapter
+    from climb.platform.config.settings import Settings
+    from climb.platform.llm.openai_adapter import OpenAiAdapter
 
     def build(model: str) -> LlmPort:
         key = Settings().openai_api_key
@@ -567,6 +567,42 @@ def _main_confirmations(
     return 0 if all(r.passes for r in reports) else 3
 
 
+def _main_application_updates(
+    args: argparse.Namespace,
+    specs: list[tuple[str, str]],
+    catalog: ModelCatalog,
+    llm_for: Callable[[str], LlmPort] | None,
+    today: Callable[[], str],
+) -> int:
+    """007 SC-001: the AI step on 60 hard cases, and the rules plus the AI on the whole corpus."""
+    from evals.application_updates.hard import HARD_IDS
+    from evals.application_updates.runner import evaluate as evaluate_updates
+    from evals.application_updates.runner import render_report as render_updates
+
+    print(
+        f"This run uses your AI credit ({len(HARD_IDS)} emails per model, one call each, "
+        "plus the few the rules cannot place in the whole-corpus run)."
+    )
+    if not args.yes:
+        print("Nothing was sent. Re-run with --yes to run the eval.")
+        return 2
+    build = llm_for or _real_llm_for(catalog)
+    try:
+        reports = [
+            asyncio.run(evaluate_updates(build(model), tier=label, model=model))
+            for label, model in specs
+        ]
+    except AiUnavailable as exc:
+        print(f"Stopped: the AI is unavailable ({exc}). Check OPENAI_API_KEY in .env.")
+        print("No report was written.")
+        return 1
+    args.reports_dir.mkdir(parents=True, exist_ok=True)
+    out = args.reports_dir / f"application_updates-{today()}.md"
+    out.write_text(render_updates(reports, day=today()), encoding="utf-8")
+    print(f"Report written to {out}")
+    return 0 if all(r.passes for r in reports) else 3
+
+
 def _main_posting_identity(
     args: argparse.Namespace,
     specs: list[tuple[str, str]],
@@ -634,6 +670,7 @@ def main(
             "read_job_alert",
             "mikasa",
             "confirmations",
+            "application_updates",
             "posting_identity",
         ],
     )
@@ -682,6 +719,8 @@ def main(
         return _main_mikasa(args, specs, catalog, llm_for, today)
     if args.eval == "confirmations":
         return _main_confirmations(args, specs, catalog, llm_for, today)
+    if args.eval == "application_updates":
+        return _main_application_updates(args, specs, catalog, llm_for, today)
     if args.eval == "posting_identity":
         return _main_posting_identity(args, specs, catalog, llm_for, today)
 

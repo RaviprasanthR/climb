@@ -1,0 +1,16 @@
+id: look-loan-07
+group: lookalike
+system: lookalike
+sender: First Maple Bank <loans@firstmaple-bank.example.invalid>
+subject: Your application for an overdraft
+date: Wed, 04 Nov 2026 14:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  We have received your application. An offer will be sent once the assessment is complete.
+lookalike_group: loan
+expected:
+  kind: not_job
+  job: null
+message_id: <look-loan-07@mail.firstmaple-bank.example.invalid>

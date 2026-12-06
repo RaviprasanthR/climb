@@ -1,0 +1,16 @@
+id: look-alerts-06
+group: lookalike
+system: lookalike
+sender: LinkedIn Job Alerts <jobalerts-noreply@linkedin.com>
+subject: New jobs this week for Machine Learning Engineer
+date: Thu, 05 Nov 2026 09:00:00 -0500
+format: text
+body: |-
+  Hiring now: Machine Learning Engineer at Cyberdyne Analytics. Apply with your profile.
+
+  Unsubscribe | Privacy policy
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-06@mail.linkedin.com>

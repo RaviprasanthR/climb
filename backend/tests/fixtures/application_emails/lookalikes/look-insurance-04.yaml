@@ -1,0 +1,16 @@
+id: look-insurance-04
+group: lookalike
+system: lookalike
+sender: HealthFirst <care@healthfirst.example.invalid>
+subject: Your insurance application is approved
+date: Wed, 25 Nov 2026 18:12:00 +0530
+format: html
+body: |-
+  Congratulations, your application has been approved. Your policy documents are attached.
+
+  Unsubscribe | Privacy policy
+lookalike_group: insurance
+expected:
+  kind: not_job
+  job: null
+message_id: <look-insurance-04@mail.healthfirst.example.invalid>

@@ -1,0 +1,18 @@
+id: look-orders-05
+group: lookalike
+system: lookalike
+sender: KwikShop <orders@kwikshop.example.invalid>
+subject: Delivery attempt failed
+date: Mon, 09 Nov 2026 16:30:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Unfortunately we could not deliver your parcel. We will try again tomorrow.
+
+  This is an automated message.
+lookalike_group: orders
+expected:
+  kind: not_job
+  job: null
+message_id: <look-orders-05@mail.kwikshop.example.invalid>

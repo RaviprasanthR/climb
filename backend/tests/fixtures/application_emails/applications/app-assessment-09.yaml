@@ -1,0 +1,23 @@
+id: app-assessment-09
+group: application
+system: company
+sender: Hiring Team at Nakatomi Security <talent@nakatomi-security.example.invalid>
+subject: Nakatomi Security - Technical test
+date: Tue, 10 Nov 2026 10:47:00 +0530
+format: text
+body: |-
+  Hi Jane,
+
+  We would like you to complete an online test. Details and link: https://assess.nakatomi-security.example.invalid/t/937214
+
+  Regards,
+  Nakatomi Security HR
+expected:
+  kind: job
+  event: assessment
+  company: Nakatomi Security
+  role: null
+  job:
+    company: Nakatomi Security
+    title: Business Analyst - Platform
+message_id: <app-assessment-09@mail.nakatomi-security.example.invalid>

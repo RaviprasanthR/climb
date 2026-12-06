@@ -1,0 +1,25 @@
+id: app-rejected-09
+group: application
+system: company
+sender: Blue Sun Logistics <talent@blue-sun-logistics.example.invalid>
+subject: Decision on your application
+date: Tue, 03 Nov 2026 16:30:00 +0530
+format: html
+body: |-
+  Hello,
+
+  It was a difficult decision, but we will not be taking your application forward at this stage.
+
+  Warm wishes,
+  People Operations, Blue Sun Logistics
+
+  You are receiving this email because you applied for a job. Manage your privacy preferences in your candidate profile.
+expected:
+  kind: job
+  event: rejected
+  company: Blue Sun Logistics
+  role: null
+  job:
+    company: Blue Sun Logistics
+    title: Technical Writer - Platform
+message_id: <app-rejected-09@mail.blue-sun-logistics.example.invalid>

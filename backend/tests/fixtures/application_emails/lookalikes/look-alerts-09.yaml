@@ -1,0 +1,13 @@
+id: look-alerts-09
+group: lookalike
+system: lookalike
+sender: Glassdoor <noreply@glassdoor.com>
+subject: Top job picks for you
+date: Thu, 12 Nov 2026 14:12:00 -0500
+format: html
+body: 'Jobs similar to ones you viewed: Site Reliability Engineer - Stark Mobility. Apply today.'
+lookalike_group: alerts
+expected:
+  kind: alert
+  job: null
+message_id: <look-alerts-09@mail.glassdoor.com>

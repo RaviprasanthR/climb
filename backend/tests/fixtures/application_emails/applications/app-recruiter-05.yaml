@@ -1,0 +1,20 @@
+id: app-recruiter-05
+group: application
+system: recruiter
+sender: Sam Reyes <sam.reyes@mailbox.example.invalid>
+subject: Your Soylent Labs application has been received
+date: Wed, 18 Nov 2026 14:30:00 +0530
+format: html
+body: |-
+  Dear Jane,
+
+  Thank you for applying to Soylent Labs.
+
+  We are excited that you are interested in the Product Manager role.
+expected:
+  kind: job
+  event: applied
+  company: Soylent Labs
+  role: Product Manager
+  job: null
+message_id: <app-recruiter-05@mail.mailbox.example.invalid>

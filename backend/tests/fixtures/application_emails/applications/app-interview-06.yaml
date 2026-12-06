@@ -1,0 +1,27 @@
+id: app-interview-06
+group: application
+system: personio
+sender: Bluth Homes Tech <no-reply@personio.de>
+subject: Interview rescheduled
+date: Thu, 12 Nov 2026 13:12:00 +0530
+format: html
+body: |-
+  Hello,
+
+  Your screening interview for DevOps Engineer has been rescheduled to Thursday, November 19th at 5:15 PM PST.
+
+  Sorry for the inconvenience.
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: interview
+  company: Bluth Homes Tech
+  role: DevOps Engineer
+  interview_at: '2026-11-19T17:15:00-08:00'
+  round_kind: screening
+  round_number: null
+  job:
+    company: Bluth Homes Tech
+    title: DevOps Engineer
+message_id: <app-interview-06@mail.personio.de>

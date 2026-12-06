@@ -1,0 +1,30 @@
+id: app-interview-18
+group: application
+system: bamboohr
+sender: Cyberdyne Analytics <no-reply@bamboohr.com>
+subject: Interview rescheduled
+date: Thu, 12 Nov 2026 14:47:00 +0530
+format: html
+body: |-
+  Hello,
+
+  Your final interview for Backend Engineer has been rescheduled to 16 November 2026, 15:15 SGT.
+
+  Sorry for the inconvenience.
+
+  Best regards,
+  Cyberdyne Analytics Talent Team
+
+  © 2026 Cyberdyne Analytics. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Cyberdyne Analytics
+  role: Backend Engineer
+  interview_at: '2026-11-16T15:15:00+08:00'
+  round_kind: other
+  round_number: null
+  job:
+    company: Cyberdyne Analytics
+    title: Backend Engineer (Remote)
+message_id: <app-interview-18@mail.bamboohr.com>

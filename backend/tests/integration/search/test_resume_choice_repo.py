@@ -16,21 +16,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from tests.fakes.resume_files import add_resume_file
 from tests.integration.search.test_schema import job, rejected, run, uid
 
-from hiretitan.search.application.interviews import (
+from climb.search.application.interviews import (
     InterviewInputError,
     JobNotFoundError,
     NotInPipelineError,
 )
-from hiretitan.search.application.resume_choice import (
+from climb.search.application.resume_choice import (
     choose_for_job,
     clear_for_job,
     record_on_mark,
 )
-from hiretitan.search.domain.resume_choice import choice_from
-from hiretitan.search.infra.interviews_repo import InterviewsRepo
-from hiretitan.search.infra.pipeline_settings_repo import PipelineSettingsRepo
-from hiretitan.search.infra.repos import JobsRepo
-from hiretitan.search_wiring import SqlResumeLookup
+from climb.search.domain.resume_choice import choice_from
+from climb.search.infra.interviews_repo import InterviewsRepo
+from climb.search.infra.pipeline_settings_repo import PipelineSettingsRepo
+from climb.search.infra.repos import JobsRepo
+from climb.search_wiring import SqlResumeLookup
 
 DETAILS = "INSERT INTO app.job_pipeline_details (job_id{cols}) VALUES (:job{vals})"
 SETTINGS = "INSERT INTO app.pipeline_settings (id, last_resume_file_id) VALUES (:id, :file)"
@@ -41,7 +41,11 @@ def details_sql(cols: str = "", vals: str = "") -> str:
 
 
 async def a_job(session: AsyncSession) -> str:
-    return await job(session, "applied_on", "current_date", state="applied")
+    """An applied job with no details yet. The newest-resume default (trigger, migration 0033) is
+    tested in the API tests; here the tests set resumes themselves."""
+    job_id = await job(session, "applied_on", "current_date", state="applied")
+    await run(session, "DELETE FROM app.job_pipeline_details WHERE job_id = :job", job=job_id)
+    return job_id
 
 
 async def a_file(

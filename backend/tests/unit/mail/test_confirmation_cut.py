@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from hiretitan.mail.domain.confirmations.cut import cut
+from climb.mail.domain.confirmations.cut import cut
 
 WORKABLE = [
     "Acme",
@@ -47,3 +47,32 @@ def test_FR011_a_job_title_that_starts_with_a_label_word_is_kept() -> None:
     lines = ["Email Marketing Manager", "Acme · Pune", "Email jane@example.com", "x"]
     assert cut(lines) == ["Email Marketing Manager", "Acme · Pune"]
     assert cut(["Resume Parsing Engineer", "Phone: +91 90000 00000"]) == ["Resume Parsing Engineer"]
+
+
+def test_FR008_more_personal_markers_end_the_job_part() -> None:
+    job = ["Thanks for applying to Initech", "We received your application."]
+    for private in (
+        "Salary expectation: 18 LPA",
+        "Expected CTC: 20",
+        "Current CTC: 15",
+        "Notice period: 30 days",
+        "Date of birth: 01/01/1990",
+        "Home address: 12 Elm Street",
+        "Your address",
+        "Address",
+        "Address:",
+        "LinkedIn profile: linkedin.com/in/jane-doe",
+        "LinkedIn profile",
+    ):
+        assert cut([*job, private, "Jane Doe"]) == job, private
+
+
+def test_FR008_job_wording_that_starts_like_a_marker_is_kept() -> None:
+    lines = [
+        "Notice period handling is part of the role.",
+        "Address your questions to the team.",
+        "Interview address: Initech HQ, 1 Main Street",
+        "Address: Initech HQ, 1 Main Street",
+        "Salary expectations will be discussed on the call.",
+    ]
+    assert cut(lines) == lines

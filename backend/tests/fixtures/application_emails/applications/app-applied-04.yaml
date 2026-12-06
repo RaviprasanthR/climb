@@ -1,0 +1,27 @@
+id: app-applied-04
+group: application
+system: company
+sender: Hiring Team at Umbrella Health <hr@umbrella-health.example.invalid>
+subject: We got your application!
+date: Wed, 25 Nov 2026 18:00:00 +0000
+format: text
+body: |-
+  Dear Candidate,
+
+  Thanks for your interest in Umbrella Health. Your application for iOS Engineer is in.
+
+  A recruiter will take a look and get back to you.
+
+  Warm wishes,
+  People Operations, Umbrella Health
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: applied
+  company: Umbrella Health
+  role: iOS Engineer
+  job:
+    company: Umbrella Health
+    title: iOS Engineer (Remote)
+message_id: <app-applied-04@mail.umbrella-health.example.invalid>

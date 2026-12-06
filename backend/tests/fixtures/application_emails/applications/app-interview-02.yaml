@@ -1,0 +1,27 @@
+id: app-interview-02
+group: application
+system: company
+sender: Hiring Team at Blue Sun Logistics <talent@blue-sun-logistics.example.invalid>
+subject: Let's schedule a call
+date: Thu, 12 Nov 2026 13:00:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  Thanks for applying to Blue Sun Logistics. We would love to speak with you about the Technical Writer role.
+
+  Are you free next Monday at 15:15 AEST?
+
+  © 2026 Blue Sun Logistics. All rights reserved.
+expected:
+  kind: job
+  event: interview
+  company: Blue Sun Logistics
+  role: Technical Writer
+  interview_at: '2026-11-16T15:15:00+10:00'
+  round_kind: null
+  round_number: null
+  job:
+    company: Blue Sun Logistics
+    title: Technical Writer
+message_id: <app-interview-02@mail.blue-sun-logistics.example.invalid>

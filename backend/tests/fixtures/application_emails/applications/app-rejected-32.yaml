@@ -1,0 +1,23 @@
+id: app-rejected-32
+group: application
+system: teamtailor
+sender: Tyrell Software careers <no-reply@teamtailor.com>
+subject: About your interview at Tyrell Software
+date: Wed, 18 Nov 2026 16:30:00 +0800
+format: text
+body: |-
+  Dear Jane,
+
+  We are sorry to let you know that after your interview we've chosen not to proceed.
+
+  Warm wishes,
+  People Operations, Tyrell Software
+expected:
+  kind: job
+  event: rejected
+  company: Tyrell Software
+  role: null
+  job:
+    company: Tyrell Software
+    title: Senior Frontend Developer II
+message_id: <app-rejected-32@mail.teamtailor.com>

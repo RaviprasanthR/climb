@@ -1,0 +1,16 @@
+id: look-newsletter-01
+group: lookalike
+system: lookalike
+sender: Career Weekly <digest@careerweekly.example.invalid>
+subject: 10 interview questions you must prepare
+date: Thu, 05 Nov 2026 10:30:00 +0530
+format: html
+body: |-
+  Hi there,
+
+  Nailing your next interview starts with preparation. Here are 10 common questions and how to answer them. Unsubscribe anytime.
+lookalike_group: newsletter
+expected:
+  kind: not_job
+  job: null
+message_id: <look-newsletter-01@mail.careerweekly.example.invalid>

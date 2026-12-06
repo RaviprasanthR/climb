@@ -1,0 +1,23 @@
+id: app-under-review-07
+group: application
+system: linkedin
+sender: LinkedIn <jobs-noreply@linkedin.com>
+subject: An update on Site Reliability Engineer
+date: Mon, 09 Nov 2026 09:30:00 +0530
+format: text
+body: |-
+  Hi there,
+
+  Your application is being reviewed by the hiring manager.
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: under_review
+  company: null
+  no_company: true
+  role: Site Reliability Engineer
+  job:
+    company: Vandelay Systems
+    title: Site Reliability Engineer
+message_id: <app-under-review-07@mail.linkedin.com>

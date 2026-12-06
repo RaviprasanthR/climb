@@ -1,0 +1,21 @@
+id: app-under-review-13
+group: application
+system: naukri
+sender: Naukri.com <naukri-notifications@naukri.com>
+subject: Your application status has changed
+date: Mon, 02 Nov 2026 13:30:00 +0530
+format: html
+body: |-
+  Hello,
+
+  Your application for Engineering Manager has moved to the review stage.
+expected:
+  kind: job
+  event: under_review
+  company: null
+  no_company: true
+  role: Engineering Manager
+  job:
+    company: Initech
+    title: Engineering Manager
+message_id: <app-under-review-13@mail.naukri.com>

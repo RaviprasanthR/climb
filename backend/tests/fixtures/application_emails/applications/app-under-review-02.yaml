@@ -1,0 +1,23 @@
+id: app-under-review-02
+group: application
+system: company
+sender: Monarch Media <talent@monarch-media.example.invalid>
+subject: Update on your Monarch Media application
+date: Mon, 16 Nov 2026 18:47:00 +0530
+format: html
+body: |-
+  A member of our team is reviewing your profile for the Data Engineer position.
+
+  We will update you as soon as there is news.
+
+  Best regards,
+  Monarch Media Talent Team
+expected:
+  kind: job
+  event: under_review
+  company: Monarch Media
+  role: Data Engineer
+  job:
+    company: Monarch Media
+    title: Data Engineer
+message_id: <app-under-review-02@mail.monarch-media.example.invalid>

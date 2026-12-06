@@ -1,0 +1,13 @@
+id: look-appointment-05
+group: lookalike
+system: lookalike
+sender: Licence Office <no-reply@licence-office.example.invalid>
+subject: Health assessment results
+date: Fri, 06 Nov 2026 08:30:00 +0530
+format: text
+body: Your health assessment results are ready. Log in to view the report.
+lookalike_group: appointment
+expected:
+  kind: not_job
+  job: null
+message_id: <look-appointment-05@mail.licence-office.example.invalid>

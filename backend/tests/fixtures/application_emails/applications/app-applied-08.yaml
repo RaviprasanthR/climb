@@ -1,0 +1,24 @@
+id: app-applied-08
+group: application
+system: company
+sender: Cyberdyne Analytics Talent Acquisition <careers@cyberdyne-analytics.example.invalid>
+subject: Engineering Manager at Cyberdyne Analytics - we received your application
+date: Tue, 24 Nov 2026 18:47:00 +0000
+format: html
+body: |-
+  Hello Jane Doe,
+
+  Your application is now with our recruiting team.
+
+  There is nothing more you need to do right now.
+
+  Powered by our recruiting system. Privacy policy | Terms of use
+expected:
+  kind: job
+  event: applied
+  company: Cyberdyne Analytics
+  role: Engineering Manager
+  job:
+    company: Cyberdyne Analytics
+    title: Engineering Manager
+message_id: <app-applied-08@mail.cyberdyne-analytics.example.invalid>

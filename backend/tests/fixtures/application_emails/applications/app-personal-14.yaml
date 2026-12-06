@@ -1,0 +1,29 @@
+id: app-personal-14
+group: application
+system: greenhouse
+sender: Monarch Media <no-reply@greenhouse.io>
+subject: Update on your Monarch Media application
+date: Tue, 03 Nov 2026 11:47:00 +0530
+format: html
+body: |-
+  Hi Jane,
+
+  A member of our team is reviewing your profile for the Customer Success Manager position.
+
+  Your answers
+  Full name: Jane Doe
+  E-mail: jane.doe@example.invalid
+  Mobile: +91 90000 00000
+  Address: 12 Elm Street, Springfield
+  Salary expectation: 18 LPA
+  CV: jane_doe_resume.pdf
+expected:
+  kind: job
+  event: under_review
+  company: Monarch Media
+  role: Customer Success Manager
+  job:
+    company: Monarch Media
+    title: Customer Success Manager - Platform
+personal: true
+message_id: <app-personal-14@mail.greenhouse.io>

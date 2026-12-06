@@ -1,0 +1,16 @@
+id: look-visa-03
+group: lookalike
+system: lookalike
+sender: Passport Seva Desk <noreply@passport-desk.example.invalid>
+subject: Update on your passport application
+date: Wed, 18 Nov 2026 09:12:00 +0530
+format: text
+body: |-
+  Dear customer,
+
+  Your passport application is under review. Track the status with your file number.
+lookalike_group: visa
+expected:
+  kind: not_job
+  job: null
+message_id: <look-visa-03@mail.passport-desk.example.invalid>

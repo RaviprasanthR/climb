@@ -1,0 +1,22 @@
+id: app-closed-10
+group: application
+system: workable
+sender: Prestige Games <no-reply@workablemail.com>
+subject: 'Update: requisition closed'
+date: Tue, 24 Nov 2026 16:00:00 +0530
+format: text
+body: |-
+  Hi there,
+
+  We have cancelled the requisition for Security Engineer at Prestige Games. Your application will not be processed further.
+
+  This is an automated message. Please do not reply to this email.
+expected:
+  kind: job
+  event: closed
+  company: Prestige Games
+  role: Security Engineer
+  job:
+    company: Prestige Games
+    title: Security Engineer
+message_id: <app-closed-10@mail.workablemail.com>

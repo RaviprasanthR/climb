@@ -1,0 +1,18 @@
+id: app-assessment-15
+group: application
+system: jobvite
+sender: Gringotts Fintech Recruiting <no-reply@jobvite.com>
+subject: Please complete the following assessment
+date: Mon, 30 Nov 2026 18:47:00 +0530
+format: text
+body: 'To move forward with your application for Technical Writer, we need you to complete a short skills
+  assessment: https://assess.gringotts-fintech.example.invalid/t/851578'
+expected:
+  kind: job
+  event: assessment
+  company: Gringotts Fintech
+  role: Technical Writer
+  job:
+    company: Gringotts Fintech
+    title: Technical Writer
+message_id: <app-assessment-15@mail.jobvite.com>

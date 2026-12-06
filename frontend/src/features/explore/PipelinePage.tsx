@@ -1,13 +1,12 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useId, useState } from 'react'
 import { safeHttpUrl } from '@/lib/safeUrl'
 import { PipelineChart } from './PipelineChart'
 import { OverviewLayout } from '@/components/OverviewLayout'
 import { SourceTag } from '@/components/SourceTag'
 import { tagOfSourceKind } from '@/components/sourceTagKinds'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import {
   ArrowUpRight,
-  ChevronRight,
   ExternalLink,
   FileText,
   Laptop,
@@ -18,21 +17,25 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ApplicationsNotice } from '@/features/home/ApplicationsNotice'
+import { WaitingUpdates } from '@/features/home/WaitingUpdates'
+import { ConnectionNotices } from '@/features/home/ConnectionNotices'
 import { ReviewNotice } from '@/features/home/ReviewNotice'
 import { InterviewPanel } from '@/features/jobs/interview/InterviewPanel'
 import { LeaveGuard } from '@/features/jobs/interview/LeaveGuard'
-import { roundStatus } from '@/features/jobs/interview/roundStatus'
+import { outcomeStatus, roundStatus } from '@/features/jobs/interview/roundStatus'
 import { StageChip } from '@/components/StageChip'
 import { useUnsavedRegistry, type UnsavedRegistry } from '@/features/jobs/interview/unsaved'
 import { EditJobDialog } from '@/features/jobs/EditJobDialog'
 import { resumeName } from '@/features/jobs/resume/resumeApi'
+import { CheckForUpdates } from './CheckForUpdates'
+import { ConnectionsTab } from './ConnectionsTab'
 import { HomeTabs } from './HomeTabs'
 import { formatDay, usePipelineJobs, useJob, type JobCard } from './api'
 
 const COLUMNS = ['Company', 'Role', 'Date', 'Status', 'Resume', 'Source'] as const
 
 /** What is known about the job when the row is opened: description, places, where it came from. */
-function Details({ id, colSpan }: { id: string; colSpan: number }) {
+function Details({ id, panelId, colSpan }: { id: string; panelId: string; colSpan: number }) {
   const job = useJob(id)
   let content
   if (job.isPending) content = <p>Loading…</p>
@@ -111,7 +114,7 @@ function Details({ id, colSpan }: { id: string; colSpan: number }) {
   }
   return (
     <tr role="row">
-      <td role="cell" colSpan={colSpan} className="bg-surface px-4 py-3">
+      <td role="cell" id={panelId} colSpan={colSpan} className="bg-surface px-4 py-3">
         {content}
       </td>
     </tr>
@@ -139,16 +142,34 @@ function ResumeCell({ resume }: { resume: JobCard['resume'] }) {
 
 function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
   const [open, setOpen] = useState(false)
+  const toggle = () => setOpen((was) => !was)
+  const panelId = useId()
   const [editing, setEditing] = useState(false)
-  // the latest round when there is one (a failed round wins), else Applied or Inquired (FR-007)
-  const status = job.interview
-    ? roundStatus(job.interview.state as 'scheduled' | 'cleared' | 'failed', job.interview.round)
-    : job.state === 'inquired'
-      ? { label: 'Inquired', stage: 'inquired' as const }
-      : { label: 'Applied', stage: 'applied' as const }
+  // the outcome first, then the latest round (a failed round wins), else Applied or Inquired
+  const status = job.outcome
+    ? outcomeStatus(job.outcome)
+    : job.interview?.round
+      ? roundStatus(job.interview.state as 'scheduled' | 'cleared' | 'failed', job.interview.round)
+      : job.state === 'inquired'
+        ? { label: 'Inquired', stage: 'inquired' as const }
+        : { label: 'Applied', stage: 'applied' as const }
   return (
     <Fragment>
-      <tr role="row" className="ht-row border-t border-divider align-top">
+      <tr
+        role="row"
+        tabIndex={0}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        aria-label={`${job.title} at ${job.company_name}`}
+        className={`ht-row cursor-pointer border-t border-divider align-top ${open ? 'bg-raised' : ''}`}
+        onClick={toggle}
+        onKeyDown={(event) => {
+          if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault()
+            toggle()
+          }
+        }}
+      >
         <td role="cell" className="px-3 py-2">
           {job.company_name}
         </td>
@@ -156,7 +177,8 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
           <Link
             to={`/jobs/${job.id}`}
             title={job.title}
-            className="block font-semibold text-link underline md:max-w-[18rem] md:truncate"
+            onClick={(event) => event.stopPropagation()}
+            className="inline-block max-w-full align-top font-semibold text-link underline md:max-w-[18rem] md:truncate"
           >
             {job.role}
           </Link>
@@ -173,31 +195,16 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
         <td role="cell" data-label="Source" className="px-3 py-2">
           <SourceTag tag={job.source_tag} />
         </td>
-        <td role="cell" className="px-3 py-2">
-          <div className="flex gap-1">
-            <button
-              type="button"
-              className="ht-icon-button"
-              aria-expanded={open}
-              aria-label={`Details for ${job.title}`}
-              title={open ? 'Hide details' : 'Show details'}
-              onClick={() => setOpen(!open)}
-            >
-              <ChevronRight
-                aria-hidden
-                className={`size-4 transition-transform ${open ? 'rotate-90' : ''}`}
-              />
-            </button>
-            <button
-              type="button"
-              className="ht-icon-button"
-              aria-label={`Edit ${job.title}`}
-              title="Edit (change the date, undo, or record the interviews)"
-              onClick={() => setEditing(true)}
-            >
-              <Pencil aria-hidden className="size-4" />
-            </button>
-          </div>
+        <td role="cell" className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            className="ht-icon-button"
+            aria-label={`Edit ${job.title}`}
+            title="Edit (change the date, undo, or record the interviews)"
+            onClick={() => setEditing(true)}
+          >
+            <Pencil aria-hidden className="size-4" />
+          </button>
         </td>
       </tr>
       {editing && (
@@ -209,13 +216,44 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
           onClose={() => setEditing(false)}
         />
       )}
-      {open && <Details id={job.id} colSpan={COLUMNS.length + 1} />}
+      {open && <Details id={job.id} panelId={panelId} colSpan={COLUMNS.length + 1} />}
     </Fragment>
   )
 }
 
-/** Every job marked as applied or inquired, newest first, as a table whose rows open up. */
+const VIEWS = [
+  { key: 'jobs', label: 'Jobs' },
+  { key: 'connections', label: 'Connections' },
+] as const
+
+/** Jobs or Connections inside In pipeline (005 FR-018: no new main navigation item). The choice is
+ * kept in the address so a reload or a link opens the same one. */
+function ViewSwitch({ view, onChange }: { view: string; onChange: (key: string) => void }) {
+  return (
+    <div role="tablist" aria-label="In pipeline views" className="flex gap-1">
+      {VIEWS.map(({ key, label }) => (
+        <button
+          key={key}
+          type="button"
+          role="tab"
+          aria-selected={view === key}
+          className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+            view === key ? 'bg-raised text-foreground' : 'text-muted-small hover:text-link'
+          }`}
+          onClick={() => onChange(key)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Every job marked as applied or inquired, newest first, as a table whose rows open up; or every
+ * connection request recorded, in the Connections view. */
 export function PipelinePage() {
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'connections' ? 'connections' : 'jobs'
   const jobs = usePipelineJobs()
   const registry = useUnsavedRegistry()
   const items = jobs.data?.pages.flatMap((page) => page.items) ?? []
@@ -266,14 +304,27 @@ export function PipelinePage() {
 
   return (
     <section className="ht-fit-page space-y-4">
-      <h1 className="text-2xl font-semibold">Jobs</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Jobs</h1>
+        <CheckForUpdates />
+      </div>
       <ReviewNotice />
       <ApplicationsNotice />
+      <WaitingUpdates />
+      <ConnectionNotices />
       <LeaveGuard when={registry.any} />
       <HomeTabs />
-      <OverviewLayout label="Pipeline overview" overview={<PipelineChart />} overviewFirst>
-        {body}
-      </OverviewLayout>
+      <ViewSwitch
+        view={view}
+        onChange={(key) => setParams(key === 'jobs' ? {} : { view: key })}
+      />
+      {view === 'connections' ? (
+        <ConnectionsTab />
+      ) : (
+        <OverviewLayout label="Pipeline overview" overview={<PipelineChart />} overviewFirst>
+          {body}
+        </OverviewLayout>
+      )}
     </section>
   )
 }

@@ -1,3 +1,4 @@
+import { ApplicationCounts } from './ApplicationCounts'
 import { useState } from 'react'
 import type { components } from '@/api/schema'
 import { Link, useParams } from 'react-router'
@@ -73,7 +74,7 @@ function SkippedJobs({ runId }: { runId: string }) {
 }
 
 const UNREADABLE_WHY: Record<string, string> = {
-  unreadable: 'a layout HireTitan does not know',
+  unreadable: 'a layout Climb does not know',
   needs_ai: 'waiting for the AI to read it',
   no_jobs: 'no jobs in it',
 }
@@ -101,7 +102,7 @@ function MailNote({ mail, jobsFound }: { mail: MailPart; jobsFound: number }) {
   } else if (mail.emails_skipped === mail.emails_listed) {
     text = `All ${mail.emails_listed} emails were already read by an earlier check.`
   } else if (mail.emails_read > 0) {
-    text = `${mail.emails_read} emails were looked at, but none held a job alert HireTitan could read.`
+    text = `${mail.emails_read} emails were looked at, but none held a job alert Climb could read.`
   }
   if (text === null) return null
   return (
@@ -112,6 +113,17 @@ function MailNote({ mail, jobsFound }: { mail: MailPart; jobsFound: number }) {
           Open the sender list
         </Link>
       )}
+    </p>
+  )
+}
+
+/** What a check did with application emails (007 US5): none when it read none. */
+function ApplicationEmails({ mail }: { mail: MailPart }) {
+  const { dropped, updates_applied: applied, updates_waiting: waiting } = mail
+  if (dropped + applied + waiting === 0) return null
+  return (
+    <p role="status" aria-label="Application emails" className="text-sm">
+      <ApplicationCounts counts={{ read: mail.emails_read, applied, waiting, dropped }} />
     </p>
   )
 }
@@ -127,7 +139,9 @@ export function RunSummaryPage() {
   const leftOutByAi = Math.max(0, data.judged_by_ai - data.kept)
   const leftOut = data.skipped_by_rules + leftOutByAi
   const toCheck = data.companies.filter((company) => NEEDS_A_LOOK.has(company.result))
-  const mail = data.mode === 'mail_alerts' ? data.mail : null
+  const isMail = data.mode === 'mail_alerts' || data.mode === 'mail_updates'
+  const mail = isMail ? data.mail : null
+  const alertsRead = data.mode === 'mail_alerts'
   const took = minutesBetween(data.started_at, data.finished_at)
   const outcome = data.outcome ? (OUTCOME_LABELS[data.outcome] ?? data.outcome) : 'Running'
 
@@ -162,7 +176,7 @@ export function RunSummaryPage() {
         </div>
       </header>
 
-      {mail ? (
+      {mail && alertsRead ? (
         <ChartRow>
           <MailFlow
             counts={{
@@ -178,7 +192,7 @@ export function RunSummaryPage() {
           />
           <OutcomeDonut added={data.added} merged={data.merged} leftOut={data.skipped_by_rules} />
         </ChartRow>
-      ) : (
+      ) : mail ? null : (
         <ChartRow>
           <SearchFlow
             counts={{
@@ -197,7 +211,15 @@ export function RunSummaryPage() {
         </ChartRow>
       )}
 
-      {mail && <MailNote mail={mail} jobsFound={data.jobs_found} />}
+      {mail && alertsRead && <MailNote mail={mail} jobsFound={data.jobs_found} />}
+      {mail && <ApplicationEmails mail={mail} />}
+      {mail && !alertsRead && (mail.ended === 'failed' || mail.ended === 'gmail_unavailable') && (
+        <p className="text-sm text-warning">
+          {mail.ended === 'failed'
+            ? 'This check did not finish.'
+            : 'Gmail did not answer, so nothing was read.'}
+        </p>
+      )}
       {mail?.more_remaining && (
         <p className="text-sm text-warning">
           There was more mail than one check reads, so the rest waits for the next check.
@@ -243,7 +265,7 @@ export function RunSummaryPage() {
           )}
           {mail && mail.unreadable.length > 0 && (
             <section className="space-y-2">
-              <h2 className="text-lg font-semibold">Emails HireTitan could not read</h2>
+              <h2 className="text-lg font-semibold">Emails Climb could not read</h2>
               <ul aria-label="Emails that could not be read" className="space-y-1">
                 {mail.unreadable.map((email, index) => (
                   <li

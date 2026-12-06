@@ -1,0 +1,90 @@
+id: m04
+group: multi
+company: Hooli Cloud
+role: DevOps Engineer
+job:
+  company: Hooli Cloud
+  title: DevOps Engineer
+emails:
+- step: 1
+  id: m04-01
+  system: workday
+  sender: Hooli Cloud Talent <donotreply@myworkday.com>
+  subject: Thank you for your application - DevOps Engineer
+  date: Mon, 02 Nov 2026 08:00:00 +0530
+  message_id: <m04-01@mail.myworkday.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Thank you for applying to Hooli Cloud. Your application for DevOps Engineer has been received.
+
+    Best regards,
+    Hooli Cloud Talent Team
+  expected:
+    kind: job
+    event: applied
+- step: 2
+  id: m04-02
+  system: workday
+  sender: Hooli Cloud Talent <donotreply@myworkday.com>
+  subject: 'Interview invitation: DevOps Engineer'
+  date: Thu, 05 Nov 2026 08:00:00 +0530
+  message_id: <m04-02@mail.myworkday.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    We would like to invite you to a technical interview. We will send a calendar link with the time shortly.
+
+    Best regards,
+    Hooli Cloud Talent Team
+  expected:
+    kind: job
+    event: interview
+- step: 3
+  id: m04-03
+  system: workday
+  sender: Hooli Cloud Talent <donotreply@myworkday.com>
+  subject: 'Interview confirmed: DevOps Engineer'
+  date: Fri, 06 Nov 2026 08:00:00 +0530
+  message_id: <m04-03@mail.myworkday.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    Your technical interview is on Monday, 16 November 2026 at 10:00 AM IST.
+
+    Best regards,
+    Hooli Cloud Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-16T10:00:00+05:30'
+- step: 4
+  id: m04-04
+  system: workday
+  sender: Hooli Cloud Talent <donotreply@myworkday.com>
+  subject: 'Reminder: your interview'
+  date: Fri, 13 Nov 2026 08:00:00 +0530
+  message_id: <m04-04@mail.myworkday.com>
+  format: text
+  body: |-
+    Hi Jane,
+
+    A reminder about your interview with Hooli Cloud on Monday, 16 November 2026 at 10:00 AM IST.
+
+    Best regards,
+    Hooli Cloud Talent Team
+  expected:
+    kind: job
+    event: interview
+    interview_at: '2026-11-16T10:00:00+05:30'
+final:
+  jobs: 1
+  outcome: null
+  rounds:
+  - number: 1
+    kind: technical
+    state: scheduled
+    at: '2026-11-16T10:00:00+05:30'

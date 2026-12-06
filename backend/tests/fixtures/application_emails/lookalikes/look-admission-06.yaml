@@ -1,0 +1,16 @@
+id: look-admission-06
+group: lookalike
+system: lookalike
+sender: Graduate School <apply@lakeside-college.example.invalid>
+subject: 'Application received: PhD programme'
+date: Wed, 04 Nov 2026 18:12:00 +0800
+format: text
+body: |-
+  Hi Jane,
+
+  We have received your application. Next steps: referees will be contacted.
+lookalike_group: admission
+expected:
+  kind: not_job
+  job: null
+message_id: <look-admission-06@mail.lakeside-college.example.invalid>

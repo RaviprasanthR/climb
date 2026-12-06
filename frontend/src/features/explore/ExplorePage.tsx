@@ -1,4 +1,4 @@
-import { ChevronRight, CircleCheck } from 'lucide-react'
+import { CircleCheck } from 'lucide-react'
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useStatus } from '@/api/useStatus'
@@ -11,11 +11,12 @@ import { PasteJobDialog } from '@/features/jobs/PasteJobDialog'
 import { firstMissingStep, setupIsDone } from '@/features/home/setup'
 import { DuplicatesPanel } from './DuplicatesPanel'
 import { ApplicationsNotice } from '@/features/home/ApplicationsNotice'
+import { WaitingUpdates } from '@/features/home/WaitingUpdates'
+import { ConnectionNotices } from '@/features/home/ConnectionNotices'
 import { ReviewNotice } from '@/features/home/ReviewNotice'
 import { HomeTabs } from './HomeTabs'
 import { Pill } from './Pill'
 import { SearchOverview, SearchPanel } from './SearchPanel'
-import { OpenPosting } from '@/components/OpenPosting'
 import { OverviewLayout } from '@/components/OverviewLayout'
 import { SourceTag } from '@/components/SourceTag'
 import {
@@ -127,15 +128,19 @@ function postingLink(url: string | undefined): string | null {
   return url && /^https?:\/\//i.test(url) ? url : null
 }
 
+const titleClass =
+  'inline-block max-w-full align-top font-semibold text-link underline md:max-w-[22rem] xl:max-w-[13rem] min-[85rem]:max-w-[18rem] md:truncate'
+
 const COLUMNS = ['Company', 'Role', 'Location', 'Posted', 'Source'] as const
 
 /**
  * One job as a row of the table, like the rows of the Applied list: company, role, where, when and
- * where it was found, with "I applied" and "I inquired" on the right. The arrow opens the row in
+ * where it was found, with "I applied" and "I inquired" on the right. Clicking the row opens it in
  * place to show the job's description and people; the role opens the posting itself in a new tab.
  */
 export function JobCardItem({ job }: { job: JobCard }) {
   const [open, setOpen] = useState(false)
+  const toggle = () => setOpen((was) => !was)
   const panelId = useId()
   const source = job.sources[0]
   const href = postingLink(source?.url)
@@ -144,19 +149,47 @@ export function JobCardItem({ job }: { job: JobCard }) {
 
   return (
     <Fragment>
-      <tr role="row" className="ht-row border-t border-divider align-top">
+      <tr
+        role="row"
+        tabIndex={0}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        aria-label={`${job.title} at ${job.company_name}`}
+        className={`ht-row cursor-pointer border-t border-divider align-top ${open ? 'bg-raised' : ''}`}
+        onClick={toggle}
+        onKeyDown={(event) => {
+          if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault()
+            toggle()
+          }
+        }}
+      >
         <td role="cell" className="px-3 py-2">
           {job.company_name}
         </td>
         <td role="cell" className="px-3 py-2">
-          {/* the title opens the job page; the posting has its own link with the actions (FR-019) */}
-          <Link
-            to={`/jobs/${job.id}`}
-            title={job.title}
-            className="block font-semibold text-link underline md:max-w-[22rem] xl:max-w-[13rem] min-[85rem]:max-w-[18rem] md:truncate"
-          >
-            {job.title}
-          </Link>
+          {/* the title opens the posting itself in a new tab; a job with no link opens its page */}
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer noopener"
+              title={`${job.title} (opens the posting in a new tab)`}
+              onClick={(event) => event.stopPropagation()}
+              className={titleClass}
+            >
+              {job.title}
+            </a>
+          ) : (
+            <Link
+              to={`/jobs/${job.id}`}
+              title={job.title}
+              onClick={(event) => event.stopPropagation()}
+              className={titleClass}
+            >
+              {job.title}
+            </Link>
+          )}
           {job.may_have_closed && (
             <p className="mt-0.5">
               <Pill tone="yellow">May have closed</Pill>
@@ -193,31 +226,14 @@ export function JobCardItem({ job }: { job: JobCard }) {
             <span className="text-muted-small">Not set</span>
           )}
         </td>
-        <td role="cell" className="px-3 py-2">
-          <div className="flex items-start justify-end gap-2">
-            <PipelineControl
-              id={job.id}
-              state={job.state}
-              title={job.title}
-              className="justify-end"
-              compact
-            />
-            {href && <OpenPosting href={href} title={job.title} iconOnly />}
-            <button
-              type="button"
-              className="ht-icon-button"
-              aria-expanded={open}
-              aria-controls={open ? panelId : undefined}
-              aria-label={`${open ? 'Hide' : 'Show'} details of ${job.title}`}
-              title={open ? 'Hide details' : 'Show details'}
-              onClick={() => setOpen((was) => !was)}
-            >
-              <ChevronRight
-                aria-hidden
-                className={`size-4 transition-transform ${open ? 'rotate-90' : ''}`}
-              />
-            </button>
-          </div>
+        <td role="cell" className="px-3 py-2 md:whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+          <PipelineControl
+            id={job.id}
+            state={job.state}
+            title={job.title}
+            className="justify-end"
+            compact
+          />
         </td>
       </tr>
       {open && (
@@ -394,6 +410,8 @@ export function ExplorePage() {
       </div>
       <ReviewNotice />
       <ApplicationsNotice />
+      <WaitingUpdates />
+      <ConnectionNotices />
       <HomeTabs />
       {adding && <PasteJobDialog onClose={() => setAdding(false)} />}
       {setupDone && <SearchPanel />}
