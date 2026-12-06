@@ -7,7 +7,7 @@ Everything below uses synthetic data and the test doubles: no real mail, no real
 - **Dev stack**: `docker compose -p job-agent up --build -d`, then check that `GET http://127.0.0.1:8000/api/v1/health` is ok.
 - **Backend tests**: `cd backend && uv run --frozen pytest -q`.
 - **Corpus score**: `cd backend && uv run --frozen pytest -q tests/unit/mail/updates/test_corpus.py`. It prints recall and precision per event and per hiring system.
-- **E2E**: on the isolated project `hiretitan-e2e`, never against dev. Run `node frontend/e2e/prepare.mjs`, bring up the e2e compose with the port override, then run `npx playwright test` in `frontend/`.
+- **E2E**: on the isolated project `climb-e2e`, never against dev. Run `node frontend/e2e/prepare.mjs`, bring up the e2e compose with the port override, then run `npx playwright test` in `frontend/`.
 
 ## Scenarios
 

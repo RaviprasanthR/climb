@@ -15,7 +15,7 @@ Expected: all green. `lint-imports` fails if the workflows, prompts or LLM port 
 
 ## 2. Try it by hand (synthetic data only)
 
-1. Start the app with the 002 demo stack (`docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`, then open http://127.0.0.1:8000). It runs the scripted AI and a synthetic company list.
+1. Start the app with the 002 demo stack (`docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`, then open http://127.0.0.1:8000). It runs the scripted AI and a synthetic company list.
 2. Companies page → **Import sheet** → choose `backend/tests/fixtures/sheets/product_companies_sample.csv` (synthetic, same shape as the maintainer's sheet: empty rows and columns above the header, contacts with `[High]` tags and links on their own line).
    - The preview lists the columns it used and ignored (the two openings columns appear as ignored).
    - It shows companies matched and to add, contacts to add, notes to set, and the rows it will skip with reasons (one with no company name, one that matches two companies).

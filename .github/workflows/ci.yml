@@ -170,7 +170,7 @@ jobs:
     name: Compose smoke (Linux, .env.example defaults)
     runs-on: ubuntu-24.04
     env:
-      COMPOSE_PROJECT_NAME: hiretitan-smoke
+      COMPOSE_PROJECT_NAME: climb-smoke
     steps:
       - uses: actions/checkout@v5
 
@@ -234,7 +234,7 @@ jobs:
           cp .env.example .env
           sed -i 's/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci-only-password/' .env
           node frontend/e2e/prepare.mjs
-          docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d
+          docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d
 
       - name: Wait for the API
         run: |
@@ -250,7 +250,7 @@ jobs:
       - name: Logs and trace on failure
         if: failure()
         working-directory: .
-        run: docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml logs --no-color --tail 200
+        run: docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml logs --no-color --tail 200
 
       - uses: actions/upload-artifact@v5
         if: failure()
@@ -262,5 +262,5 @@ jobs:
       - name: Stop
         if: always()
         working-directory: .
-        run: docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml down -v
+        run: docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml down -v
 

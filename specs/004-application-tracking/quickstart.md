@@ -6,7 +6,7 @@ Everything below uses synthetic data and the test doubles; no real mail, no real
 
 - Dev stack: `docker compose -p job-agent up --build -d`, then `GET http://127.0.0.1:8000/api/v1/health` is ok.
 - Backend tests: `PYTHONPATH=backend backend/.venv/Scripts/python.exe -m pytest backend/tests -q`.
-- E2E: `node frontend/e2e/prepare.mjs`, `docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`, then `npx playwright test` in `frontend/`.
+- E2E: `node frontend/e2e/prepare.mjs`, `docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`, then `npx playwright test` in `frontend/`.
 
 ## Scenarios
 

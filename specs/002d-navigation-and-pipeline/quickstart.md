@@ -13,7 +13,7 @@ Expected: all green. The `no_cost` tests fail if any API field or LLM wrapper st
 
 ## 2. Try it by hand (synthetic data only)
 
-Start the demo stack as in 002 (`node frontend/e2e/prepare.mjs`, then `docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`; http://127.0.0.1:8000).
+Start the demo stack as in 002 (`node frontend/e2e/prepare.mjs`, then `docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`; http://127.0.0.1:8000).
 
 1. **Menu**: exactly Home, Companies, Profile, Settings.
 2. **Home**: the Explore tab is selected (address `/`). Run a search: the panel shows batches and jobs, no cost. Open the search summary and history: no cost.

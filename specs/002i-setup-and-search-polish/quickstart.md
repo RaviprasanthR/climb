@@ -8,7 +8,7 @@ How to check the feature by hand once it is built. Automated tests are listed in
 
 - Docker Desktop running.
 - Dev stack rebuilt from the branch: `docker compose up --build -d` (project `job-agent`, http://127.0.0.1:8000).
-- For US6 with real data: an OpenAI key in `.env` (the AI check runs). For the scripted run: the e2e stack (`node frontend/e2e/prepare.mjs`, then `docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`).
+- For US6 with real data: an OpenAI key in `.env` (the AI check runs). For the scripted run: the e2e stack (`node frontend/e2e/prepare.mjs`, then `docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml up --build -d`).
 
 ## 1. First rules approved automatically (US1)
 

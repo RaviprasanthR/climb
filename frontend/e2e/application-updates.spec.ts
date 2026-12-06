@@ -16,7 +16,7 @@ const keyStatusFile = `${root}/.e2e/fake_llm/key_status`
 const restartWorker = () =>
   execSync(
     process.env.E2E_RESTART_WORKER ??
-      'docker compose -p hiretitan-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart worker',
+      'docker compose -p climb-e2e -f docker-compose.yml -f docker-compose.e2e.yml restart worker',
     { cwd: root, stdio: 'inherit' },
   )
 
