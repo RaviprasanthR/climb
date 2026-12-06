@@ -35,10 +35,6 @@ class Case:
     expected: dict[str, Any]
     extras: dict[str, Any] = field(default_factory=dict)  # personal, quoted, hidden, needs_ai, ...
 
-    @property
-    def account(self) -> str:
-        return str(self.extras.get("account", "job_search"))
-
     def html(self) -> str:
         paragraphs = [
             "<p>" + "<br>".join(html.escape(line) for line in block.split("\n")) + "</p>"

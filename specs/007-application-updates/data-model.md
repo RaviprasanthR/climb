@@ -29,13 +29,12 @@ One application email that was read and found to be about the person's own appli
 | `change` | values gain `recorded`, `round_added`, `round_updated`, `outcome_set`, `waiting`, `dismissed` | `left_for_person` stays for 004 rows; new rows use `waiting` with a `reason`. |
 | `reason` | NEW text, nullable | Required when `change='waiting'`: `two_jobs`, `no_job`, `no_company`, `not_sure`, `ai_not_job`, `closed_job`. Also set to `earlier_step` on a `recorded` reading, so the job history can say why nothing moved. |
 | `candidates` | NEW jsonb array | `[{job_id, title}]` for `two_jobs`; empty otherwise. The API calls `job_id` `job_ref`. |
-| `message_key` | NEW text, unique, nullable | SHA-256 hex of the `Message-ID` header (or of sender, `Date:` and subject). Null only on 004 rows. Catches the same email read from both accounts (R9). |
+| `message_key` | NEW text, unique, nullable | SHA-256 hex of the `Message-ID` header (or of sender, `Date:` and subject). Null only on 004 rows. Catches the same email read again (R9). |
 | `subject` | NEW text, nullable, at most 200 | The email's subject, cleaned and cut like other stored text, kept only for job-related emails so Home, the waiting list and the job history can show it (FR-013). Never kept for emails the gate drops. |
 | `subject_shape` | NEW text, nullable, at most 200 | The R10 shape, used to find a remembered correction. |
 | `round_number` | NEW integer, nullable | The round the email named or the one it changed. |
 | `interview_at` | NEW timestamptz, nullable | The interview time read by R5. |
 | `after` | NEW jsonb object | What the change set (R8); `before` already exists. |
-| `account` | NEW text, nullable | `job_search` or `linkedin` (005): which account it was read from. |
 
 Rule: only job emails (`kind` `confirmation` or `update`) change a job. An `unsure` or `alert` reading can only be `none`, `waiting` or `dismissed` (an AI "not sure" or "not a job email" waits for the person).
 
@@ -80,6 +79,6 @@ Unique `(sender, subject_shape)`: a newer correction replaces the older one.
 
 ## Reused unchanged
 
-- `mail_read_messages` (002c): one row per Gmail message per account. In a single-scope check, an email of the other kind gets no row, so the other scope still reads it (R12).
+- `mail_read_messages` (002c): one row per Gmail message. In a single-scope check, an email of the other kind gets no row, so the other scope still reads it (R12).
 - `possible_duplicates` (002c FR-023): a job created from a rejection that is close to an existing one.
 - `mail_senders` (002c, 004): the `application_update` senders are part of the updates query (R1).

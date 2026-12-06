@@ -88,7 +88,7 @@ class Flat:
     links: list[Link] = field(default_factory=list)
     hidden: list[str] = field(default_factory=list)
     linkedin_class: str | None = None  # the X-LinkedIn-Class header (005 R1)
-    # 007 R9: the headers that name one email, so the same email is applied once across accounts;
+    # 007 R9: the headers that name one email, so the same email is applied once;
     # never the body and never any other header
     message_id: str | None = None
     subject: str | None = None

@@ -85,13 +85,6 @@ class MailPipelineOut(BaseModel):
     company: str
 
 
-class MailAccountOut(BaseModel):
-    """How one Gmail account's part of a check ended (005 FR-024)."""
-
-    role: Literal["job_search", "linkedin"]
-    ended: str
-
-
 class MailRunOut(BaseModel):
     """What a mail check read (feature 002c): only for runs in the mode ``mail_alerts``."""
 
@@ -105,7 +98,6 @@ class MailRunOut(BaseModel):
     ended: str | None
     unreadable: list[MailUnreadableOut]
     already_in_pipeline: list[MailPipelineOut] = []
-    accounts: list[MailAccountOut] = []  # one entry per account read; empty for older checks
     # 007 FR-020: what the check did with application emails
     scope: str = "all"
     dropped: int = 0  # not about an application

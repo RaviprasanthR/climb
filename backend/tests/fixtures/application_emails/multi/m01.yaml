@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m01-01
   system: linkedin
-  account: linkedin
   sender: LinkedIn <jobs-noreply@linkedin.com>
   subject: Your application to Backend Engineer at Initech
   date: Mon, 09 Nov 2026 10:05:00 +0530
@@ -32,7 +31,6 @@ emails:
 - step: 2
   id: m01-02
   system: greenhouse
-  account: job_search
   sender: Initech <no-reply@greenhouse.io>
   subject: Thank you for applying to Initech
   date: Mon, 09 Nov 2026 10:07:00 +0530
@@ -51,7 +49,6 @@ emails:
 - step: 3
   id: m01-03
   system: greenhouse
-  account: job_search
   sender: Initech <no-reply@greenhouse.io>
   subject: We received your application
   date: Thu, 12 Nov 2026 09:00:00 +0530
@@ -70,7 +67,6 @@ emails:
 - step: 4
   id: m01-04
   system: greenhouse
-  account: job_search
   sender: Initech <no-reply@greenhouse.io>
   subject: Interview invitation - Backend Engineer at Initech
   date: Fri, 13 Nov 2026 11:00:00 +0530
@@ -92,7 +88,6 @@ emails:
 - step: 5
   id: m01-05
   system: greenhouse
-  account: job_search
   sender: Initech <no-reply@greenhouse.io>
   subject: Interview rescheduled
   date: Mon, 16 Nov 2026 12:00:00 +0530
@@ -112,7 +107,6 @@ emails:
 - step: 6
   id: m01-06
   system: greenhouse
-  account: job_search
   sender: Initech <no-reply@greenhouse.io>
   subject: Update on your application to Initech
   date: Tue, 24 Nov 2026 10:00:00 +0530
@@ -131,7 +125,6 @@ emails:
 - step: 7
   id: m01-07
   system: greenhouse
-  account: linkedin
   sender: Initech <no-reply@greenhouse.io>
   subject: Update on your application to Initech
   date: Tue, 24 Nov 2026 10:00:00 +0530

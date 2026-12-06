@@ -14,7 +14,6 @@ x-fake-env: &fake-env
   CLIMB_SEED_DIR: /seed
   CLIMB_MAIL: fake
   CLIMB_FAKE_GMAIL_DIR: /fake-gmail
-  CLIMB_FAKE_LINKEDIN_GMAIL_DIR: /fake-gmail-linkedin
 
 services:
   api:
@@ -24,7 +23,6 @@ services:
       - ./.e2e/fake_career_ops:/fake-career-ops
       - ./.e2e/seed:/seed
       - ./.e2e/fake_gmail:/fake-gmail
-      - ./.e2e/fake_gmail_linkedin:/fake-gmail-linkedin
   worker:
     environment: *fake-env
     volumes:
@@ -32,4 +30,3 @@ services:
       - ./.e2e/fake_career_ops:/fake-career-ops
       - ./.e2e/seed:/seed
       - ./.e2e/fake_gmail:/fake-gmail
-      - ./.e2e/fake_gmail_linkedin:/fake-gmail-linkedin

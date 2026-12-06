@@ -141,7 +141,7 @@ def test_T002_connection_tables_and_rules(
                     "now(), now())"
                 )
             )
-            conn.execute(text("SELECT accounts, acceptances FROM app.mail_checks LIMIT 0"))
+            conn.execute(text("SELECT acceptances FROM app.mail_checks LIMIT 0"))
 
         # FR-003: a second open request to the same person for the same job
         with engine.begin() as conn, pytest.raises(DBAPIError):

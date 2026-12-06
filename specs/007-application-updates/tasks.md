@@ -86,7 +86,7 @@ description: "Task list for 007-application-updates"
   Tests: `tests/workflow/mail/test_ai_update_reader.py` with the fake LLM (FR-007, constitution III/IV).
 - [X] T013 [P] [US1] Write the eval `backend/evals/application_updates/` (runner, 60 synthetic cases taken from the corpus's hard ones, gates of event accuracy ≥ 0.95 and no job event on a look-alike, and a whole-corpus run gated at ≥ 0.98 combined accuracy, SC-001 with AI) and register it in `backend/evals/run.py`. Tests: `tests/unit/evals/test_application_updates_eval.py` covers the case files and the scorer (R11).
 - [X] T014 [US1] Route updates in the check, in `mail/workflow/check.py`.
-  - The `all` scope (the schedule) also lists the updates query per account, known senders first, then the phrase matches, each capped at 200; `more_remaining` shows when more are left (R1).
+  - The `all` scope (the schedule) also lists the updates query, known senders first, then the phrase matches, each capped at 200; `more_remaining` shows when more are left (R1).
   - An email from a sender not on any list is allowed in the updates path, as platform `other`.
   - `not_job` is dropped: there is an already-read record with no subject, and `dropped += 1`.
   - `alert` goes to the alert path as today.
@@ -144,7 +144,7 @@ description: "Task list for 007-application-updates"
 
 **Goal**: one job per application, each email applied once, never backwards; anything uncertain waits. **Independent test**: quickstart scenarios 5 and 6.
 
-- [X] T023 [US3] Apply each email once, in `check.py` and `mail/infra/repos.py`. A reading whose `message_key` already exists, for example from the other account or a later check, changes nothing and counts as already read. Tests: `tests/workflow/mail/test_same_email_twice.py`, covering the same email in both fake accounts and in a later check (FR-014).
+- [X] T023 [US3] Apply each email once, in `check.py` and `mail/infra/repos.py`. A reading whose `message_key` already exists, for example from a later check, changes nothing and counts as already read. Tests: `tests/workflow/mail/test_same_email_twice.py`, covering the same email in both fake accounts and in a later check (FR-014).
 - [X] T024 [US3] Add the stage rank in `search/application/updates.py`.
   - The ranks are applied 0, under_review 1, assessment 2, interview and round_cleared 3, outcome 4.
   - A lower-rank event gives `recorded`, with the reason `earlier_step` shown in the job history (it does not wait, FR-012).
@@ -164,7 +164,7 @@ description: "Task list for 007-application-updates"
   - Add catalogue exclusions and run `npm run gen:api`.
 
   Tests: `tests/integration/search/test_updates_waiting.py` and `tests/api/mail/test_applications_resolve_api.py` (FR-010, FR-015, US3-AS8, EC recruiter cold message).
-- [X] T027 [US3] Write the multi-email order test `tests/workflow/mail/test_multi_email_applications.py`. Every multi-email application of the corpus is read in 5 shuffled orders over two checks and both accounts. It asserts:
+- [X] T027 [US3] Write the multi-email order test `tests/workflow/mail/test_multi_email_applications.py`. Every multi-email application of the corpus is read in 5 shuffled orders over two checks. It asserts:
   - no duplicate job and no duplicate round (SC-003);
   - no backward move and no reopened job (SC-004);
   - the LinkedIn and hiring-system confirmations land on one job (FR-017);

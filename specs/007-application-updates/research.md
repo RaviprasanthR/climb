@@ -102,7 +102,7 @@ No open questions remained in the Technical Context after `/speckit-clarify`. Th
 
 - **Decision**:
   - `application_readings` gains `message_key`: the SHA-256 of the email's `Message-ID` header, or of the sender, `Date:` and subject when the header is missing. It is unique.
-  - Gmail message ids differ between the two connected accounts, so the existing `provider_message_id` cannot catch the same email read twice. `message_key` can. A second reading with the same key changes nothing and is counted as already read (FR-014).
+  - Gmail message ids change when an email is read again, so the existing `provider_message_id` may not catch the same email read twice. `message_key` can. A second reading with the same key changes nothing and is counted as already read (FR-014).
   - Quoted text is cut (R6).
   - Job duplicates: an `applied` email goes through 004's matching, which already resolves the job board's and the hiring system's confirmations to one job (FR-017). Other events never create jobs except `rejected` (Q5), and that path matches first, so a later search finding the same posting is caught by 002c's duplicate check (`possible_duplicates`).
 - **Rationale**: SC-003, FR-014..FR-017.
@@ -136,7 +136,7 @@ No open questions remained in the Technical Context after `/speckit-clarify`. Th
   - **What each scope reads**:
     - `alerts` lists only alert senders.
     - `updates` uses the R1 query.
-    - `all` runs both queries, one after the other, per account.
+    - `all` runs both queries, one after the other.
   - **Emails of the other kind**: in a one-scope check, an email of the other kind is left unread (no already-read record), so the other scope still sees it.
   - **The lock**: an `updates` check is a search run of a new mode `mail_updates`. It is run by the same check workflow, registered a second time under the workflow name `mail_updates`, and gets its own partial unique index `uq_workflow_runs_one_active_mail_updates`, the same shape as the existing `uq_workflow_runs_one_active_mail_check`. The one-active-search lookup (`SearchRunsRepo.active`) skips this mode. So "Check for updates" runs while a search or an alerts check runs, and a second press shows the running one (FR-023).
   - **Approved rules**: an updates check does not need approved search rules, because it never adds to Explore, so `search_runs.rule_set_id` becomes nullable for this mode only.

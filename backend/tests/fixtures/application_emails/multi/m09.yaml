@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m09-01
   system: company
-  account: job_search
   sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
   subject: We got your application!
   date: Mon, 02 Nov 2026 09:00:00 +0530
@@ -28,7 +27,6 @@ emails:
 - step: 2
   id: m09-02
   system: company
-  account: job_search
   sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
   subject: Complete your coding challenge
   date: Wed, 04 Nov 2026 09:00:00 +0530
@@ -47,7 +45,6 @@ emails:
 - step: 3
   id: m09-03
   system: company
-  account: job_search
   sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
   subject: 'Reminder: complete your coding challenge'
   date: Fri, 06 Nov 2026 09:00:00 +0530
@@ -66,7 +63,6 @@ emails:
 - step: 4
   id: m09-04
   system: company
-  account: job_search
   sender: Pied Pipeline Careers <careers@pied-pipeline.example.invalid>
   subject: Your Pied Pipeline application
   date: Thu, 12 Nov 2026 09:00:00 +0530

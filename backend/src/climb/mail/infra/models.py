@@ -64,7 +64,6 @@ READING_REASONS = (
 CHECK_SCOPES = ("all", "alerts", "updates")
 READ_OUTCOMES = ("read", "no_jobs", "unreadable", "needs_ai")
 CHECK_TRIGGERS = ("daily", "button", "search_now", "home")
-ROLES = ("job_search", "linkedin")  # 005 R6: no linkedin row means the same account
 CHECK_ENDINGS = ("finished", "stopped", "access_ended", "gmail_unavailable", "failed")
 
 
@@ -73,20 +72,18 @@ def _in(column: str, values: tuple[str, ...]) -> str:
 
 
 class MailConnectionRow(IdTimestampMixin, Base):
-    """The person's link to a mailbox, one per role (005 R6); no row means not connected."""
+    """The person's link to their mailbox; no row means not connected."""
 
     __tablename__ = "mail_connection"
     __table_args__ = (
-        UniqueConstraint("provider", "role", name="uq_mail_connection_provider_role"),
+        UniqueConstraint("provider"),
         CheckConstraint(_in("provider", ("gmail",)), name="provider_values"),
-        CheckConstraint(_in("role", ROLES), name="role_values"),
         CheckConstraint(_in("state", CONNECTION_STATES), name="state_values"),
         CheckConstraint("char_length(address) BETWEEN 3 AND 320", name="address_length"),
         CheckConstraint("char_length(last_error) <= 300", name="last_error_length"),
     )
 
     provider: Mapped[str] = mapped_column(Text)
-    role: Mapped[str] = mapped_column(Text, server_default=text("'job_search'"))
     address: Mapped[str] = mapped_column(Text)
     state: Mapped[str] = mapped_column(Text)
     connected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -132,7 +129,6 @@ class MailCheckRow(IdTimestampMixin, Base):
             " OR emails_listed = emails_skipped + emails_read + emails_unreadable",
             name="finished_counts_add_up",
         ),
-        CheckConstraint("jsonb_typeof(accounts) = 'array'", name="accounts_array"),
         CheckConstraint("acceptances >= 0", name="acceptances_not_negative"),
         CheckConstraint(_in("scope", CHECK_SCOPES), name="scope_values"),
         CheckConstraint(
@@ -152,10 +148,7 @@ class MailCheckRow(IdTimestampMixin, Base):
     emails_unreadable: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     more_remaining: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     ended: Mapped[str | None] = mapped_column(Text)
-    # 005 FR-024: per account {role, ended}; acceptances read in this check
-    accounts: Mapped[list[dict[str, Any]]] = mapped_column(
-        JSONB, server_default=text("'[]'::jsonb")
-    )
+    # 005 FR-024: acceptances read in this check
     acceptances: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     # 007: which kind of check, and what it dropped, applied or left waiting
     scope: Mapped[str] = mapped_column(Text, server_default=text("'all'"))
@@ -230,7 +223,6 @@ class ApplicationReadingRow(IdTimestampMixin, Base):
         CheckConstraint("char_length(subject) <= 200", name="subject_length"),
         CheckConstraint("char_length(subject_shape) <= 200", name="subject_shape_length"),
         CheckConstraint("round_number IS NULL OR round_number >= 1", name="round_number_positive"),
-        CheckConstraint("account IS NULL OR " + _in("account", ROLES), name="account_values"),
         CheckConstraint("char_length(company) <= 120", name="company_length"),
         CheckConstraint("char_length(title) <= 200", name="title_length"),
         CheckConstraint("char_length(place) <= 200", name="place_length"),
@@ -275,7 +267,6 @@ class ApplicationReadingRow(IdTimestampMixin, Base):
     round_number: Mapped[int | None] = mapped_column(Integer)
     interview_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     after: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
-    account: Mapped[str | None] = mapped_column(Text)
 
 
 class MailCorrectionRow(IdTimestampMixin, Base):

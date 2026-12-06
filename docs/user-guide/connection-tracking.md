@@ -42,27 +42,8 @@ on LinkedIn yourself; Climb only records them and writes the message text for yo
 and days waiting. Filter by status, and use the next action on a row (accept, write the message,
 give up). Every change can be undone for 7 days.
 
-## 5. LinkedIn mail in a second Gmail account
+## 5. LinkedIn mail goes to a different Gmail
 
-If LinkedIn writes to a different Gmail than your job alerts, open **Settings → Gmail** and, under
-*Gmail accounts*, choose **Use a different account** for the LinkedIn account. Follow the two steps
-on the page; the details are in [Connect Gmail](../gmail-setup.md#a-second-gmail-account-for-linkedin).
-
-- All LinkedIn mail (alerts, confirmations and acceptances) is read only from that account, and
-  everything else only from the job-search account. Only mail that arrives after you connect it is
-  read.
-- Each account is connected, disconnected and checked on its own. If one fails, the other is still
-  read, and the check summary says which account needs reconnecting.
-- **Disconnect** on the LinkedIn account returns it to *Same as job-search account*.
-- Connecting the same address in both places is treated as one connection.
-
-### Two ways to avoid a second account
-
-1. **Make the job-search Gmail your LinkedIn primary email.** In LinkedIn, go to Settings, then
-   Sign in & security, then Email addresses. Add the job-search address and make it primary.
-   LinkedIn then writes to it and Climb reads it as before.
-2. **Forward LinkedIn mail with a Gmail filter.** In the account LinkedIn writes to, create a filter
-   for mail from `linkedin.com` and forward it to the job-search address. Caveat: a forwarded email
-   may not keep LinkedIn as its sender (it can show your own address, or a forwarding address), and
-   then Climb does not recognise it as LinkedIn mail. If acceptances are not noticed, use the second
-   account instead.
+Climb reads one Gmail account. If LinkedIn writes to another address, make the Gmail you connected
+your **primary** email in LinkedIn: Settings, then Sign in & security, then Email addresses, add it
+and make it primary. LinkedIn then writes to it and Climb reads it as before.

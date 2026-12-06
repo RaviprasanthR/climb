@@ -54,10 +54,6 @@ class Settings(BaseSettings):
     # environment instead of the secrets file; nothing is shipped (FR-001).
     mail: MailMode = Field(default="gmail", validation_alias="CLIMB_MAIL")
     fake_gmail_dir: Path | None = Field(default=None, validation_alias="CLIMB_FAKE_GMAIL_DIR")
-    # 005: the scripted mailbox of a separate LinkedIn Gmail account (the e2e stack's second inbox)
-    fake_linkedin_gmail_dir: Path | None = Field(
-        default=None, validation_alias="CLIMB_FAKE_LINKEDIN_GMAIL_DIR"
-    )
     google_oauth_client_id: SecretStr | None = Field(
         default=None, validation_alias="GOOGLE_OAUTH_CLIENT_ID"
     )
@@ -81,7 +77,6 @@ class Settings(BaseSettings):
         "fake_career_ops_dir",
         "frontend_dist",
         "fake_gmail_dir",
-        "fake_linkedin_gmail_dir",
         "google_oauth_client_id",
         "google_oauth_client_secret",
         mode="before",

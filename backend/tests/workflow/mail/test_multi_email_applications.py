@@ -3,8 +3,8 @@ order over two checks, make one job with no duplicate round and no wrong outcome
 automatic updates over the whole corpus land on the right job with the right event.
 
 The corpus is synthetic. A check lists mail newest first, so an order is made by dating the emails:
-the email read first gets the newest date. Both Gmail accounts share the one fake mailbox here;
-the second account's copy of an email is its own file with the same Message-ID."""
+the email read first gets the newest date. A second copy of an email is its own file with the same
+Message-ID."""
 
 from __future__ import annotations
 

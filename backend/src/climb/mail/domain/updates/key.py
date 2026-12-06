@@ -1,7 +1,7 @@
 """One key for one email (007 R9, FR-014). Pure.
 
-Gmail message ids differ between the two connected accounts, so the same email read from both
-would look like two. The key is the SHA-256 of the ``Message-ID`` header, which both copies share,
+Gmail message ids change when an email is read again or forwarded, so it could look like two.
+The key is the SHA-256 of the ``Message-ID`` header, which both copies share,
 or, when the header is missing, of the sender, date and subject. Only the hash is kept.
 """
 

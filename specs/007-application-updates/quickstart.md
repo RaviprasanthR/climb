@@ -27,7 +27,7 @@ Until the two buttons exist (US6, T035), "Check for updates" below means the Exp
    - Expected: each job equals its state before.
    - After editing a job by hand, Undo answers "changed since".
    - After 7 days (clock moved), Undo answers "too late".
-5. **No duplicates (US3, SC-003, SC-004)**: for one application, add a LinkedIn confirmation, a Greenhouse confirmation, a received reminder, an interview, a reschedule and the same rejection twice. Read them shuffled over two checks, and the rejection also from the LinkedIn account.
+5. **No duplicates (US3, SC-003, SC-004)**: for one application, add a LinkedIn confirmation, a Greenhouse confirmation, a received reminder, an interview, a reschedule and the same rejection twice. Read them shuffled over two checks.
    - Expected: one job, one round at the rescheduled time, and the outcome rejected once.
    - An older "received" email does not move the job back.
 6. **Waiting (FR-010, Q5)**:

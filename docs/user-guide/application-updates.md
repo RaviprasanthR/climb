@@ -15,7 +15,7 @@ When Gmail is connected, Climb reads the emails you get about your applications 
 - A rejection, an offer or a closed role is an outcome on the job, not a stage. The job keeps its stage and shows the outcome.
 - An interview adds a round. The same interview with a new time moves that round's time. An interview that was already booked is not added twice.
 - A job never moves backwards. An older step (an "under review" email after an interview) is recorded and changes nothing. A job that already has an outcome is never reopened: another email about it waits for you.
-- The same email is applied once, even when it reaches both Gmail accounts or is read again.
+- The same email is applied once, even when it is read again.
 - A rejection for a job Climb has not seen creates it with the outcome rejected. It takes the real role from a later email.
 
 ## Undo

@@ -225,7 +225,6 @@ const MAIL_RUN = {
     ended: 'finished',
     unreadable: [],
     already_in_pipeline: [],
-    accounts: [],
     scope: 'updates',
     dropped: 8,
     updates_applied: 3,

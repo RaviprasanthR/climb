@@ -96,16 +96,13 @@ description: "Task list for 005-connection-tracking"
 
 ---
 
-## Phase 7: User Story 5 - LinkedIn mail from a second Gmail account (P2)
+## Phase 7: User Story 5 - LinkedIn alert readers (P2; the second-account part was removed)
 
-**Goal**: LinkedIn mail read from its own account, correctly. **Independent test**: quickstart scenarios 7–8.
+**Goal**: LinkedIn alerts read correctly. **Independent test**: quickstart scenario 8.
 
-- [X] T026 [US5] Secrets per role: `mail/infra/secrets_file.py` reads and writes `refresh_token` (job search) and `linkedin_refresh_token`, each cleared on its own; the `SecretsStore` port in `mail/application/ports.py` takes a role; an existing file with only `refresh_token` keeps working. Tests `tests/unit/mail/test_secrets_roles.py` (FR-022, FR-025, R6).
-- [X] T027 [US5] Connection per role: `mail/application/consents.py` keeps the role with the one-time state; `mail/application/connection.py` `start_consent(role)`, `finish_callback` (the same address as the job-search account → the token is forgotten and **not revoked**, answer "This is already your job-search account"; `error=access_denied` → the test-user help), `disconnect(role)` revokes and clears only that role, `view()` returns `accounts`; API `POST /mail/connect?role=`, `DELETE /mail/connection?role=`, `GET /mail/connection` per contracts/rest-api.md; `npm run gen:api`. Tests `tests/integration/mail/test_connection_roles.py`, `tests/api/mail/test_connection_roles_api.py` (FR-021..026, US5-AS1, US5-AS4, US5-AS5).
-- [X] T028 [US5] Two-account check: `mail/infra/fake_gmail.py` reads one folder per role; `mail_wiring.py` builds one reader per connected role; `mail/domain/senders.py` builds the job-search query without LinkedIn senders and the `linkedin.com` domain when a LinkedIn account is connected, and the LinkedIn query with only those; `after:` is the later of the 24-hour window and the account's `connected_at`; `mail/workflow/check.py` reads each account in its own try, records `{role, ended}` in `mail_checks.accounts` and marks only the failing connection "reconnect" (LinkedIn mail is then not read until reconnected; a deliberate Disconnect instead returns to "same as job-search account", FR-025). Tests `tests/workflow/mail/test_check_two_accounts.py` (FR-023, FR-024, SC-005, SC-006, US5-AS2, US5-AS3, clarification "only mail after it is connected", EC LinkedIn account without a job-search account).
 - [X] T029 [P] [US5] LinkedIn alert readers (R10): take the masked layouts of the job-alert digest (`X-LinkedIn-Class: SAVEDSEARCH`, template `email_job_alert_digest_01`) and the job suggestions (`JOBS-TO-MBR`, `email_jobs_facet_suggestions`) with `python -m climb.mail_shape --site linkedin`; synthetic fixtures in both layouts in `tests/fixtures/mail/alerts/`; fix `mail/domain/readers/linkedin.py` so each card gives one job with title, company and place and no AI fill-in is needed. Tests `tests/unit/mail/test_linkedin_alert_layouts.py` (R10; two jobs never merged into one).
-- [X] T030 [US5] Frontend `features/settings/MailAccounts.tsx`: the job-search account and the LinkedIn account ("Same as job-search account" by default, "Use a different account", Connect with the one-line test-user note and guide link, Disconnect, "needs reconnecting"); the check summary shows a failed account. Tests `MailAccounts.test.tsx` (FR-021, FR-024..026).
-- [X] T031 [US5] Playwright `frontend/e2e/connections.spec.ts` part 3 with two fake inbox folders: LinkedIn mail read only from the LinkedIn folder, a Naukri alert only from the job-search folder (quickstart 7).
+
+> **Removed 2026-12-06 (Ravi):** T026, T027, T028, T030 and T031 (a second Gmail account for LinkedIn, with roles, a role-keyed secrets file, a two-account check and the Settings accounts card) were taken out. LinkedIn can make the connected Gmail its primary email instead. See `docs/user-guide/connection-tracking.md` section 5.
 
 **Checkpoint**: rebuild; Ravi reviews US5.
 
@@ -113,8 +110,8 @@ description: "Task list for 005-connection-tracking"
 
 ## Phase 8: Polish & cross-cutting
 
-- [x] T032 [P] Docs: `docs/user-guide/connection-tracking.md` (recording, reminders, the second account, adding a Google test user, the two workarounds with the forwarding caveat, FR-027), `docs/architecture.md` section, `specs/005-connection-tracking/success-criteria-map.md`, `docs/CONTEXT.md` entry.
-- [x] T033 [P] The no-outbound architecture test covers the new `connections` package; security test `tests/security/connections/test_no_tokens_leak.py`: no refresh token in the database, logs, API answers or AI requests after connecting two accounts (SC-007, constitution VIII).
+- [x] T032 [P] Docs: `docs/user-guide/connection-tracking.md` (recording, reminders, LinkedIn mail in a different Gmail), `docs/architecture.md` section, `specs/005-connection-tracking/success-criteria-map.md`, `docs/CONTEXT.md` entry.
+- [x] T033 [P] The no-outbound architecture test covers the new `connections` package; security test `tests/security/connections/test_no_tokens_leak.py`: no refresh token in the database, logs, API answers or AI requests after connecting the account (SC-007, constitution VIII).
 - [ ] T034 Ravi runs `mikasa --models fast` with the new action cases on his key; commit the report.
 - [ ] T035 Final review and gates: reviewer agents (Python/FastAPI, security, database, React) over the branch; full backend suite with the coverage gate; all Playwright journeys twice; rebuild the stack; one manual timed recording from the job page under 30 seconds (SC-001); open the PR when Ravi says so.
 

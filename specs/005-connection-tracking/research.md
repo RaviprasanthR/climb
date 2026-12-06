@@ -35,21 +35,9 @@
 - **Decision**: When an outreach record with `channel='linkedin_message'` (a marked `referral_message` draft, or one recorded by hand on the job page) is added for the same job and contact, the open request for that pair becomes Messaged. Undo of that record returns the request to Accepted.
 - **Rationale**: FR-008; the draft kind `referral_message` already maps to `linkedin_message` (`sent.py`), so no new draft kind or prompt is needed. The "send your message?" notice opens Mikasa asking for a `referral_message` draft for that contact and job.
 
-## R6. Two Gmail accounts
+## R6. Two Gmail accounts (removed 2026-12-06)
 
-- **Decision**: `mail_connection` gains a `role` (`job_search`, `linkedin`); the unique key becomes `(provider, role)`. No `linkedin` row means "same as job-search account". The secrets file `secrets/gmail.json` keeps one client id and secret and gains a second token key, `linkedin_refresh_token`; `SecretsFile` reads and writes the token for a given role (the existing `refresh_token` key stays the job-search token, so existing installs need no change). The consent flow carries the role in the one-time `state` entry (`PendingConsents.start(verifier, role)`).
-- **Reading**: one mail check reads both accounts in turn, each with its own `GmailClient`. With a separate LinkedIn account, the job-search query leaves out LinkedIn senders and the `linkedin.com` domain, and the LinkedIn query has only those. Each account is read in its own `try`; a refused or unavailable account is recorded on the check (`mail_checks.accounts` jsonb: role, ended) and marks only that connection "reconnect" (FR-024).
-- **Window**: the query's `after:` is the later of the usual 24-hour window and the account's `connected_at` (clarification: only mail after it is connected).
-- **Same account twice**: after the LinkedIn sign-in, the address is read with the existing `GmailProfile`; when it equals the job-search address, the new token is forgotten and **not revoked** (revoking a token for the same Google user and client can end the job-search grant too), and the role stays "same as job-search account".
-- **Disconnect**: revokes and clears only that role's token.
-- **Message ids**: Gmail message ids are per mailbox; `mail_read_messages` keeps one unique id space. A clash between two mailboxes is not realistic (64-bit ids), so no `role` column is added there.
-- **Rationale**: the same Google app and read-only scope, no new process (Constitution VI, the 2026-12-01 decision against MCP).
-- **Alternatives**: a second secrets file per account (more file locking and paths for no gain); a list of N accounts (not asked for).
-
-## R7. Google testing-mode refusal
-
-- **Finding**: when the Google app is in testing mode and the account is not a listed test user, Google shows its own "access blocked" page and may not redirect back. Climb cannot always detect it.
-- **Decision**: the LinkedIn account's Connect button shows, before sign-in, one line: "If Google blocks the sign-in, add this account as a test user of your Google app", linking the user guide section. A callback that does come back with `error=access_denied` shows the same help (FR-026).
+A second, role-keyed Gmail connection for LinkedIn mail was built (roles, a second token, a check that read each account, a Settings card) and then removed. Ravi: LinkedIn lets the person make another address primary and send all its mail there, so the feature was overhead. Climb reads one Gmail account; the user guide tells the person to make the connected Gmail LinkedIn's primary email. The migration `0035` drops `mail_connection.role`, `mail_checks.accounts` and `application_readings.account`.
 
 ## R8. Home notices
 
@@ -62,7 +50,7 @@ Ravi's LinkedIn mail goes to another account, so the 002c LinkedIn alert reader 
 
 - **Job alert digest** (`jobalerts-noreply@linkedin.com`, `X-LinkedIn-Class: SAVEDSEARCH`, template `email_job_alert_digest_01`): 6 jobs found with the right titles and links, but **company and place empty for every job**, so each one is passed to the AI to fill them in.
 - **Job suggestions** (`jobs-noreply@linkedin.com`, `X-LinkedIn-Class: JOBS-TO-MBR`, template `email_jobs_facet_suggestions`): correctly treated as an alert, not a confirmation (004 FR-006 holds), but the cards are **merged wrongly**: 3 "jobs" each holding two jobs' title, company and place run together (for example a title "<Title A> <Company> · <Place> <Title B> <Company> · <Place>" with company "<Title B>").
-- **Decision**: fix both readers in this feature, because reading all LinkedIn mail from the LinkedIn account (FR-023) is only useful if those emails are read correctly. Take the layouts with `mail_shape` (masked), add synthetic fixtures for both templates, and make the fixed reader return one job per card with title, company and place, so no AI call is needed for them.
+- **Decision**: fix both readers in this feature, because LinkedIn mail is only useful if those emails are read correctly. Take the layouts with `mail_shape` (masked), add synthetic fixtures for both templates, and make the fixed reader return one job per card with title, company and place, so no AI call is needed for them.
 - **Rationale**: wrong jobs in Explore (merged titles) are worse than none, and the AI fill-in costs a call per job.
 
 ## R9. Mikasa

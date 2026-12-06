@@ -3,5 +3,5 @@
 Pure code: no database, no network. The pieces run in this order on one email: ``quoted`` (cut
 earlier messages), ``confirmations.cut`` (cut the person's own details), ``gate`` (is it about the
 person's own application), ``events`` (which step), ``parts`` (company, role, round) and ``when``
-(the interview time). ``key`` names one email so it is applied once, whichever account reads it.
+(the interview time). ``key`` names one email so it is applied once, even when it is read again.
 """

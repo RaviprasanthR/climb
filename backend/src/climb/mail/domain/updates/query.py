@@ -16,7 +16,7 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import Final
 
-from climb.mail.domain.senders import WINDOW, normalize_address, window_start
+from climb.mail.domain.senders import normalize_address, window_start
 
 PHRASES: Final = (
     "your application",
@@ -72,14 +72,10 @@ _UPDATES_QUERY: Final = re.compile(
 )
 
 
-def build_updates_query(
-    addresses: Sequence[str], now: datetime, not_before: datetime | None = None
-) -> str:
-    """The updates search for the last 24 hours (not before ``not_before``, 005 R6)."""
+def build_updates_query(addresses: Sequence[str], now: datetime) -> str:
+    """The updates search for the last 24 hours."""
     clean = sorted({normalize_address(address) for address in addresses})
-    since = window_start(now) + WINDOW - WINDOW
-    if not_before is not None:
-        since = max(since, not_before)
+    since = window_start(now)
     terms = [f"from:({' OR '.join(clean)})"] if clean else []
     terms += [f'"{phrase}"' for phrase in PHRASES]
     return f"{{{' '.join(terms)}}} -from:me -in:chats after:{int(since.timestamp())}"

@@ -19,7 +19,6 @@ def test_FR001_mail_defaults_to_real_gmail_with_no_shipped_credentials(
     for name in (
         "CLIMB_MAIL",
         "CLIMB_FAKE_GMAIL_DIR",
-        "CLIMB_FAKE_LINKEDIN_GMAIL_DIR",
         "GOOGLE_OAUTH_CLIENT_ID",
         "GOOGLE_OAUTH_CLIENT_SECRET",
     ):
@@ -41,17 +40,6 @@ def test_FR001_mail_can_be_scripted_for_the_e2e_stack(monkeypatch: object) -> No
 
     assert s.mail == "fake"
     assert s.fake_gmail_dir == Path("/fake-gmail")
-
-
-def test_FR023_a_second_scripted_mailbox_is_for_the_linkedin_account(monkeypatch: object) -> None:
-    monkeypatch.setenv("CLIMB_MAIL", "fake")  # type: ignore[attr-defined]
-    monkeypatch.setenv("CLIMB_FAKE_GMAIL_DIR", "/fake-gmail")  # type: ignore[attr-defined]
-    monkeypatch.setenv("CLIMB_FAKE_LINKEDIN_GMAIL_DIR", "/fake-gmail-linkedin")  # type: ignore[attr-defined]
-
-    assert settings().fake_linkedin_gmail_dir == Path("/fake-gmail-linkedin")
-
-    monkeypatch.setenv("CLIMB_FAKE_LINKEDIN_GMAIL_DIR", " ")  # type: ignore[attr-defined]
-    assert settings().fake_linkedin_gmail_dir is None  # blank is missing
 
 
 def test_FR003_google_secrets_are_secret_and_blank_is_missing(monkeypatch: object) -> None:

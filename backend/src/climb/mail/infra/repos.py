@@ -12,7 +12,6 @@ from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from climb.mail.application.ports import MailRole
 from climb.mail.domain.senders import SeedSender, normalize_address
 from climb.mail.infra.models import (
     ApplicationReadingRow,
@@ -35,28 +34,20 @@ class BuiltInSenderError(ValueError):
 
 
 class ConnectionRepo:
-    """The mailbox links, one per role (005 R6). No row means not connected; for the LinkedIn role
-    it means "same as the job-search account"."""
+    """The one mailbox link. No row means not connected."""
 
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    async def get(self, role: MailRole = "job_search") -> MailConnectionRow | None:
-        return await self._session.scalar(
-            select(MailConnectionRow).where(MailConnectionRow.role == role)
-        )
+    async def get(self) -> MailConnectionRow | None:
+        return await self._session.scalar(select(MailConnectionRow))
 
-    async def get_for_share(self, role: MailRole | None = None) -> MailConnectionRow | None:
-        """A link (the role's, or any), locked until the transaction ends: a Disconnect or Delete
-        all removing it waits for a batch being stored, and a batch after it finds no link."""
-        query = select(MailConnectionRow).limit(1).with_for_update(read=True)
-        if role is not None:
-            query = query.where(MailConnectionRow.role == role)
-        return await self._session.scalar(query)
+    async def get_for_share(self) -> MailConnectionRow | None:
+        """The link, locked until the transaction ends: a Disconnect or Delete all removing it
+        waits for a batch being stored, and a batch after it finds no link."""
+        return await self._session.scalar(select(MailConnectionRow).with_for_update(read=True))
 
-    async def connect(
-        self, address: str, now: datetime, role: MailRole = "job_search"
-    ) -> MailConnectionRow:
+    async def connect(self, address: str, now: datetime) -> MailConnectionRow:
         """Create the link, or update it (a reconnect): connected, the error cleared."""
         values: dict[str, Any] = {
             "address": address,
@@ -64,37 +55,25 @@ class ConnectionRepo:
             "connected_at": now,
             "last_error": None,
         }
-        # One statement, so a double click cannot hit the unique (provider, role) twice.
+        # One statement, so a double click cannot hit the unique provider twice.
         await self._session.execute(
             pg_insert(MailConnectionRow)
-            .values(provider="gmail", role=role, **values)
-            .on_conflict_do_update(
-                index_elements=[MailConnectionRow.provider, MailConnectionRow.role], set_=values
-            )
+            .values(provider="gmail", **values)
+            .on_conflict_do_update(index_elements=[MailConnectionRow.provider], set_=values)
         )
-        row = await self.get(role)
+        row = await self.get()
         assert row is not None
         await self._session.refresh(row)
         return row
 
-    async def set_state(
-        self, state: str, error: str | None = None, role: MailRole = "job_search"
-    ) -> None:
-        await self._session.execute(
-            update(MailConnectionRow)
-            .where(MailConnectionRow.role == role)
-            .values(state=state, last_error=error)
-        )
+    async def set_state(self, state: str, error: str | None = None) -> None:
+        await self._session.execute(update(MailConnectionRow).values(state=state, last_error=error))
 
     async def mark_check_started(self, now: datetime) -> None:
         await self._session.execute(update(MailConnectionRow).values(last_check_started_at=now))
 
-    async def remove(self, role: MailRole | None = None) -> None:
-        """One account's link, or every link (Delete all my data)."""
-        statement = delete(MailConnectionRow)
-        if role is not None:
-            statement = statement.where(MailConnectionRow.role == role)
-        await self._session.execute(statement)
+    async def remove(self) -> None:
+        await self._session.execute(delete(MailConnectionRow))
 
 
 class SendersRepo:
@@ -331,7 +310,6 @@ class MailChecksRepo:
         dropped: int = 0,
         updates_applied: int = 0,
         updates_waiting: int = 0,
-        accounts: list[dict[str, Any]] | None = None,
     ) -> None:
         await self._session.execute(
             update(MailCheckRow)
@@ -347,7 +325,6 @@ class MailChecksRepo:
                 updates_applied=updates_applied,
                 updates_waiting=updates_waiting,
                 ended=ended,
-                **({} if accounts is None else {"accounts": accounts}),
             )
         )
 

@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m05-01
   system: ashby
-  account: job_search
   sender: Vandelay Systems Careers <no-reply@ashbyhq.com>
   subject: Thank you for applying to Vandelay Systems
   date: Mon, 02 Nov 2026 09:00:00 +0530
@@ -28,7 +27,6 @@ emails:
 - step: 2
   id: m05-02
   system: ashby
-  account: job_search
   sender: Vandelay Systems Careers <no-reply@ashbyhq.com>
   subject: 'Invitation to interview: QA Engineer'
   date: Wed, 04 Nov 2026 09:00:00 +0530
@@ -50,7 +48,6 @@ emails:
 - step: 3
   id: m05-03
   system: ashby
-  account: job_search
   sender: Vandelay Systems Careers <no-reply@ashbyhq.com>
   subject: Regarding your application for QA Engineer
   date: Tue, 10 Nov 2026 09:00:00 +0530

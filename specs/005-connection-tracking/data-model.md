@@ -50,19 +50,10 @@ One acceptance email that was read (Key entity "Acceptance reading"). Never the 
 | `outcome` | text | `matched`, `ambiguous`, `unmatched`, `resolved`, `dismissed` |
 | `candidate_ids` | uuid[] | requests it could match when ambiguous |
 
-## Changed: `mail_connection` (002c)
-
-| Column | Change | Notes |
-|---|---|---|
-| `role` | NEW text, default `job_search` | `job_search` or `linkedin`; unique `(provider, role)` replaces unique `provider` (R6) |
-
-No `linkedin` row means the LinkedIn account is the job-search account.
-
 ## Changed: `mail_checks` (002c)
 
 | Column | Change | Notes |
 |---|---|---|
-| `accounts` | NEW jsonb, default `[]` | per account: `{role, ended}` (`finished`, `access_ended`, `gmail_unavailable`, `not_connected`) (FR-024) |
 | `acceptances` | NEW integer, default 0 | count for the summary |
 
 ## Changed: `mail_senders` (002c, 004)
@@ -73,6 +64,3 @@ No `linkedin` row means the LinkedIn account is the job-search account.
 
 No new columns. `add_record` accepts no draft (R3). `recorded_by` gains `job_page` (recorded by hand without a draft).
 
-## Secrets file `secrets/gmail.json` (not in the database)
-
-Gains `linkedin_refresh_token`. `refresh_token` stays the job-search token (R6).

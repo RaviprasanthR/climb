@@ -201,7 +201,6 @@ async def read_update(env: Env, message_id: str, event: str, job_id: object = No
         update=update,
         subject="Update on your application",
         site="icims",
-        account="job_search",
     )
     async with env.sessions() as session:
         await record_update(session, email, None, NOW)  # type: ignore[arg-type]
@@ -271,11 +270,10 @@ async def test_FR013_the_list_says_what_the_email_said_and_what_it_changed(env: 
         "outcome_set",
         "rejected",
     )
-    assert (reading["sender"], reading["subject"], reading["read_by"], reading["account"]) == (
+    assert (reading["sender"], reading["subject"], reading["read_by"]) == (
         "no-reply@icims.com",
         "Update on your application",
         "rules",
-        "job_search",
     )
     assert (reading["company"], reading["title"], reading["reason"]) == (
         "Initech",

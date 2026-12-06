@@ -46,15 +46,9 @@ async def _last_check_if_connected(deps: ScheduleDeps) -> tuple[bool, datetime |
 async def _last_check(deps: ScheduleDeps) -> tuple[bool, datetime | None, str | None]:
     """(connected and working, when the last check started, how the latest check ended)."""
     async with deps.sessions() as session:
-        links = ConnectionRepo(session)
-        working = [
-            c
-            for c in (await links.get(), await links.get("linkedin"))
-            if c is not None and c.state == "connected"
-        ]
-        if not working:
+        connection = await ConnectionRepo(session).get()
+        if connection is None or connection.state != "connected":
             return False, None, None
-        connection = working[0]
         latest = await MailChecksRepo(session).latest_of("alerts")  # not an updates-only check
     return True, connection.last_check_started_at, latest.ended if latest else None
 

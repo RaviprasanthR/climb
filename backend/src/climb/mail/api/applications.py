@@ -62,7 +62,6 @@ class ApplicationOut(BaseModel):
     subject: str | None = None
     subject_shape: str | None = None
     read_by: str | None = None
-    account: str | None = None
 
     @classmethod
     def of(cls, row: ApplicationReadingRow) -> ApplicationOut:
@@ -89,7 +88,6 @@ class ApplicationOut(BaseModel):
             subject=row.subject,
             subject_shape=row.subject_shape,
             read_by=row.read_by,
-            account=row.account,
         )
 
 

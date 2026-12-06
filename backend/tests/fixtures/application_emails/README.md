@@ -50,9 +50,8 @@ message is quoted below the new one), `hidden` (text a person cannot see; instru
 `injection`, `needs_ai` (not English: for the AI step, not the fixed rules), `layout` (1 to 3, the
 same site written three ways: SC-006), `lookalike_group`.
 
-A `multi/` file holds `emails` (with `step`, `account` as `job_search` or `linkedin`, and a
-`message_id` shared with an earlier step when it is the same email read again or from the other
-account) and `final`: the jobs, the rounds and the outcome the application must end with, in any
+A `multi/` file holds `emails` (with `step` and a
+`message_id` shared with an earlier step when it is the same email read again) and `final`: the jobs, the rounds and the outcome the application must end with, in any
 reading order. `rounds_optional` means the rounds may be missing: an older invitation that arrives
 after a rejection is not allowed to reopen the job, so whether it is recorded first depends on
 the order.

@@ -17,6 +17,5 @@ Everything below uses synthetic data and the test doubles (fake Gmail with two i
 4. **Ambiguous and unmatched (US2, SC-003)**: two Pending requests to two contacts named "Priya Sharma" with no profile links, one acceptance for "Priya Sharma". Expected: neither changes; the notice asks which. An acceptance for an unknown person: one notice offering to record it for a job; Dismiss means it never comes back.
 5. **Send your message (US2-4)**: open the accepted notice. Expected: Mikasa opens with a LinkedIn message draft for Priya and the job; Mark as sent makes the request Messaged.
 6. **Waiting (US3, SC-004)**: move the clock to day 8. Expected: the waiting notice; Keep waiting hides it until day 15; Gave up closes the request. At day 7 exactly, no notice.
-7. **Two accounts (US5, SC-005, SC-006)**: connect a second fake account as the LinkedIn account. Expected: LinkedIn alert, confirmation and acceptance read only from it; a Naukri alert only from the job-search inbox; LinkedIn mail in the job-search inbox ignored; mail older than the connection time not read. Make the LinkedIn account refuse access: the job-search inbox is still read, and Settings and the summary say "reconnect the LinkedIn account". Connect the same account in both roles: one connection kept.
-8. **LinkedIn alerts (R10)**: synthetic digest and job-suggestion emails in the two real layouts. Expected: one job per card with title, company and place; no AI call.
-9. **No sending (SC-007)**: the no-outbound architecture test passes.
+7. **LinkedIn alerts (R10)**: synthetic digest and job-suggestion emails in the two real layouts. Expected: one job per card with title, company and place; no AI call.
+8. **No sending (SC-007)**: the no-outbound architecture test passes.

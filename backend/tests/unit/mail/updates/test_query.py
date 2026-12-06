@@ -40,15 +40,6 @@ def test_FR001_the_phrase_list_is_fixed_plain_and_about_forty() -> None:
         assert all(ch.isalpha() or ch in " -" for ch in phrase), phrase
 
 
-def test_R1_a_recent_connection_limits_the_window() -> None:
-    since = NOW - timedelta(hours=2)
-    assert build_updates_query([], NOW, not_before=since).endswith(
-        f"after:{int(since.timestamp())}"
-    )
-    older = NOW - timedelta(days=9)
-    assert build_updates_query([], NOW, not_before=older).endswith(f"after:{AFTER}")
-
-
 @pytest.mark.parametrize(
     "bad",
     [

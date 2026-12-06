@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m03-01
   system: lever
-  account: job_search
   sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
   subject: 'Acme Robotics - Application received: Data Analyst'
   date: Tue, 03 Nov 2026 10:00:00 +0530
@@ -28,7 +27,6 @@ emails:
 - step: 2
   id: m03-02
   system: lever
-  account: job_search
   sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
   subject: Application received
   date: Wed, 04 Nov 2026 10:00:00 +0530
@@ -47,7 +45,6 @@ emails:
 - step: 3
   id: m03-03
   system: lever
-  account: job_search
   sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
   subject: Your interview with Acme Robotics is confirmed
   date: Fri, 06 Nov 2026 10:00:00 +0530
@@ -67,7 +64,6 @@ emails:
 - step: 4
   id: m03-04
   system: lever
-  account: job_search
   sender: Acme Robotics Recruiting <no-reply@hire.lever.co>
   subject: Your application to Acme Robotics
   date: Fri, 13 Nov 2026 10:00:00 +0530

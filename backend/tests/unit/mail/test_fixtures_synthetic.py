@@ -145,10 +145,9 @@ def test_SC003_ten_multi_email_applications_with_a_final_state() -> None:
         assert len(app.emails) >= 3, app.id
         assert {"jobs", "outcome", "rounds"} <= set(app.final), app.id
         assert [e.extras["step"] for e in app.emails] == list(range(1, len(app.emails) + 1))
-    # the same email read again, and from the other account, shares its Message-ID (FR-014)
+    # the same email read again shares its Message-ID (FR-014)
     all_emails = [e for app in multi for e in app.emails]
     assert len({e.message_id for e in all_emails}) < len(all_emails)
-    assert {e.account for e in all_emails} == {"job_search", "linkedin"}
     # two senders confirm one application (FR-017)
     assert {e.system for e in multi[0].emails} >= {"linkedin", "greenhouse"}
 

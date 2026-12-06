@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m07-01
   system: lever
-  account: job_search
   sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
   subject: 'Application submitted: Security Engineer | Tyrell Software'
   date: Mon, 02 Nov 2026 10:00:00 +0530
@@ -31,7 +30,6 @@ emails:
 - step: 2
   id: m07-02
   system: lever
-  account: linkedin
   sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
   subject: 'Application submitted: Security Engineer | Tyrell Software'
   date: Mon, 02 Nov 2026 10:00:00 +0530
@@ -53,7 +51,6 @@ emails:
 - step: 3
   id: m07-03
   system: lever
-  account: job_search
   sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
   subject: Interview invitation - Security Engineer at Tyrell Software
   date: Mon, 09 Nov 2026 10:00:00 +0530
@@ -75,7 +72,6 @@ emails:
 - step: 4
   id: m07-04
   system: lever
-  account: linkedin
   sender: Tyrell Software Recruiting <no-reply@hire.lever.co>
   subject: Interview invitation - Security Engineer at Tyrell Software
   date: Mon, 09 Nov 2026 10:00:00 +0530

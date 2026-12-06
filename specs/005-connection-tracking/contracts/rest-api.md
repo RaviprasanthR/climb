@@ -28,13 +28,6 @@ All under `/api/v1`. Errors use the existing problem format (`reason` codes belo
 
 - `POST /jobs/{id}/outreach` body `{channel: "linkedin_message", contact_ref, sent_on?}` → `201` records a LinkedIn message by hand with no draft; an open Accepted request for that contact and job becomes Messaged (R5).
 
-## Mail connection (changed, 002c)
-
-- `GET /mail/connection` gains `accounts: [{role: "job_search" | "linkedin", state, address, connected_at, last_error}]`; the LinkedIn entry is `{role: "linkedin", state: "same_as_job_search"}` when not separate. The existing top-level fields stay the job-search account's.
-- `POST /mail/connect?role=job_search|linkedin` → `200 {url}` (default `job_search`).
-- `GET /mail/google/callback`: the role comes from the one-time state. Same address as the job-search account: the token is forgotten, not revoked, and the page says "This is already your job-search account". `error=access_denied` shows the test-user help (FR-026).
-- `DELETE /mail/connection?role=linkedin` → `204`; revokes and clears only that token, role back to "same as job-search account" (FR-025).
-
 ## Mail checks (changed, 002c)
 
-- The check summary gains `accounts: [{role, ended}]` and `acceptances` (count).
+- The check summary gains `acceptances` (count).

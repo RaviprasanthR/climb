@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Literal, Protocol
+from typing import Any, Protocol
 from uuid import UUID
 
 from climb.mail.domain.acceptances import Acceptance
@@ -102,14 +102,12 @@ class ReadEmail:
     connection: bool = False
     # 007: an application email read by its wording. ``update`` is what it says; ``subject`` is
     # the cleaned, cut subject of a job email (never of a dropped one); ``reason`` is why an
-    # unsure one waits for the person; ``site`` is the sender's site, if any; ``account`` is the
-    # Gmail account it came from
+    # unsure one waits for the person; ``site`` is the sender's site, if any
     update: ReadUpdate | None = None
     subject: str | None = None
     reason: str | None = None
     site: str | None = None
-    account: str | None = None
-    # 007 R9: one key for one email across accounts, so it is applied once (FR-014)
+    # 007 R9: one key for one email, so it is applied once even when it is read again (FR-014)
     message_key: str | None = None
 
 
@@ -186,13 +184,9 @@ class CredentialsFromEnvironmentError(ValueError):
     """The client id and secret come from the environment, so they cannot be saved here."""
 
 
-MailRole = Literal["job_search", "linkedin"]  # which Gmail account (005 FR-021)
-
-
 @dataclass(frozen=True, slots=True)
 class GoogleSecrets:
-    """What is known, with the refresh token of the role that was asked for. The values stay out
-    of ``repr`` so a stray log line cannot show them."""
+    """What is known. The values stay out of ``repr`` so a stray log line cannot show them."""
 
     client_id: str | None = field(default=None, repr=False)
     client_secret: str | None = field(default=None, repr=False)
@@ -205,13 +199,13 @@ class SecretsStore(Protocol):
     @property
     def credentials_from_environment(self) -> bool: ...
 
-    def read(self, role: MailRole = "job_search") -> GoogleSecrets: ...
+    def read(self) -> GoogleSecrets: ...
 
     def save_credentials(self, client_id: str, client_secret: str) -> None: ...
 
-    def save_refresh_token(self, token: str, role: MailRole = "job_search") -> None: ...
+    def save_refresh_token(self, token: str) -> None: ...
 
-    def clear_token(self, role: MailRole = "job_search") -> None: ...
+    def clear_token(self) -> None: ...
 
     def clear_all(self) -> None: ...
 
@@ -266,24 +260,19 @@ class ConnectionRecord:
     address: str
     last_check_started_at: datetime | None
     last_error: str | None
-    connected_at: datetime | None = None
 
 
 class MailStore(Protocol):
-    """The connection rows and the records kept about mail read. Each call is its own
-    transaction. ``role`` says which Gmail account (005): the job-search one by default."""
+    """The connection row and the records kept about mail read. Each call is its own transaction."""
 
-    async def connection(self, role: MailRole = "job_search") -> ConnectionRecord | None: ...
+    async def connection(self) -> ConnectionRecord | None: ...
 
-    async def connect(self, address: str, now: datetime, role: MailRole = "job_search") -> None: ...
+    async def connect(self, address: str, now: datetime) -> None: ...
 
-    async def set_state(
-        self, state: str, error: str | None, role: MailRole = "job_search"
-    ) -> None: ...
+    async def set_state(self, state: str, error: str | None) -> None: ...
 
-    async def erase(self, role: MailRole = "job_search") -> None:
-        """Disconnect one account. The job-search account also loses the records of email read and
-        of checks; the LinkedIn account is only its link (nothing else is kept for it)."""
+    async def erase_all(self) -> None:
+        """Remove the connection and the records of email read and of checks (Disconnect)."""
         ...
 
 

@@ -29,7 +29,6 @@ from climb.mail.application.ports import (
     GoogleAuth,
     MailboxProfile,
     MailReader,
-    MailRole,
     NotACandidateError,
     ReadEmail,
     ReadingChangedSinceError,
@@ -65,12 +64,7 @@ from climb.platform.config.settings import Settings
 from climb.platform.runtime.domain.run_state import RunStatus
 from climb.platform.runtime.infra.runs_repo import Run, RunsRepo
 from climb.platform.runtime.runner import Notify
-from climb.search.api.runs import (
-    MailAccountOut,
-    MailPipelineOut,
-    MailRunOut,
-    MailUnreadableOut,
-)
+from climb.search.api.runs import MailPipelineOut, MailRunOut, MailUnreadableOut
 from climb.search.application.alerts import AlertPosting, store_alert_postings
 from climb.search.application.applications import (
     ApplicationInput,
@@ -132,42 +126,18 @@ def build_reader(
         if settings.fake_gmail_dir is None:
             raise ValueError("CLIMB_MAIL=fake needs CLIMB_FAKE_GMAIL_DIR.")
         return FakeGmail(settings.fake_gmail_dir)
-    return _gmail_client(settings, sessions, publish, "job_search")
-
-
-def _gmail_client(
-    settings: Settings,
-    sessions: async_sessionmaker[AsyncSession],
-    publish: Publish,
-    role: MailRole,
-) -> GmailClient:
     store = SqlMailStore(sessions)
 
     async def access_ended(message: str) -> None:
-        await store.set_state("needs_reconnect", message[:300], role)
+        await store.set_state("needs_reconnect", message[:300])
         try:
             await publish("mail.connection_changed", {"state": "needs_reconnect"})
         except Exception:  # an event only refreshes the page
             return
 
     return GmailClient(
-        auth=GoogleOAuth(),
-        secrets=_secrets_file(settings),
-        on_access_ended=access_ended,
-        role=role,
+        auth=GoogleOAuth(), secrets=_secrets_file(settings), on_access_ended=access_ended
     )
-
-
-def build_linkedin_reader(
-    settings: Settings,
-    sessions: async_sessionmaker[AsyncSession],
-    publish: Publish,
-) -> MailReader | None:
-    """The LinkedIn account's mailbox: the e2e stack's second scripted folder, if it has one."""
-    if settings.mail == "fake":
-        folder = settings.fake_linkedin_gmail_dir
-        return None if folder is None else FakeGmail(folder)
-    return _gmail_client(settings, sessions, publish, "linkedin")
 
 
 def build_check_deps(
@@ -184,7 +154,6 @@ def build_check_deps(
     return CheckDeps(
         sessions=sessions,
         reader=build_reader(settings, sessions, publish),
-        linkedin_reader=build_linkedin_reader(settings, sessions, publish),
         sink=SqlAlertSink(sessions, synonyms, tech_names, SqlAcceptanceSink()),
         runs=SqlCheckRuns(sessions, enqueue),
         clock=clock,
@@ -299,7 +268,7 @@ class SqlAlertSink:
     ) -> SinkCounts:
         async with self._sessions() as session:
             run = await SearchRunsRepo(session).get(search_run_id)
-            if run is None or await ConnectionRepo(session).get_for_share() is None:  # any account
+            if run is None or await ConnectionRepo(session).get_for_share() is None:
                 # Delete all my data or Disconnect happened while this check was running: nothing
                 # may be written back (the read-email records, the jobs) after the person said no
                 raise CheckAbandonedError
@@ -429,7 +398,7 @@ class MailUpdatesStore(SqlUpdatesStore):
 
 
 async def _already_applied(session: AsyncSession, email: ReadEmail) -> bool:
-    """The same email read before, by its Gmail id or by its key from the other account (FR-014)."""
+    """The same email read before, by its Gmail id or by its key (FR-014)."""
     same = ApplicationReadingRow.provider_message_id == email.message_id
     if email.message_key:
         same = or_(same, ApplicationReadingRow.message_key == email.message_key)
@@ -548,7 +517,6 @@ async def record_update(
         interview_at=update.interview_at,
         subject=email.subject or None,
         subject_shape=update.subject_shape,
-        account=email.account,
         change="waiting",
         reason=email.reason or "not_sure",
         undo_until=now + timedelta(days=UNDO_DAYS),
@@ -748,7 +716,6 @@ async def _apply_correction(
         interview_at=old.interview_at if timed else None,
         subject=old.subject,
         subject_shape=old.subject_shape,
-        account=old.account,
         change="waiting",
         reason="not_sure",
         undo_until=now + timedelta(days=UNDO_DAYS),
@@ -792,11 +759,10 @@ class SqlCheckRuns:
         self, *, trigger: str, now: datetime, reread: bool = False, scope: str = "all"
     ) -> StartedCheck:
         async with self._sessions() as session:
-            links = ConnectionRepo(session)
-            found = [c for c in (await links.get(), await links.get("linkedin")) if c]
-            if not found:
+            connection = await ConnectionRepo(session).get()
+            if connection is None:
                 raise CheckNotReadyError("not_connected")
-            if not any(c.state == "connected" for c in found):  # one working account is enough
+            if connection.state != "connected":
                 raise CheckNotReadyError("needs_reconnect")
             if scope == "updates":
                 started = await self._create_updates_run(session, now)
@@ -965,7 +931,6 @@ async def mail_run_details(session: AsyncSession, search_run_id: UUID) -> MailRu
         already_in_pipeline=[
             MailPipelineOut(job_id=r.id, title=r.title, company=r.company_name) for r in pipeline
         ],
-        accounts=[MailAccountOut(role=a["role"], ended=a["ended"]) for a in check.accounts],
         scope=check.scope,
         dropped=check.dropped,
         updates_applied=check.updates_applied,

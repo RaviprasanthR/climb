@@ -69,7 +69,6 @@ async def test_FR001_an_application_email_from_an_unknown_sender_is_read_as_an_u
     assert row.company == "Cyberdyne Analytics"
     assert row.title == "Engineering Manager"
     assert row.subject == case.subject
-    assert row.account == "job_search"
     check = await the_check(env, run_id)
     assert (check.emails_listed, check.emails_read, check.dropped, check.ended) == (
         1,

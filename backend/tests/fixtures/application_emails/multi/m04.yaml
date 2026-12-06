@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m04-01
   system: workday
-  account: job_search
   sender: Hooli Cloud Talent <donotreply@myworkday.com>
   subject: Thank you for your application - DevOps Engineer
   date: Mon, 02 Nov 2026 08:00:00 +0530
@@ -28,7 +27,6 @@ emails:
 - step: 2
   id: m04-02
   system: workday
-  account: job_search
   sender: Hooli Cloud Talent <donotreply@myworkday.com>
   subject: 'Interview invitation: DevOps Engineer'
   date: Thu, 05 Nov 2026 08:00:00 +0530
@@ -47,7 +45,6 @@ emails:
 - step: 3
   id: m04-03
   system: workday
-  account: job_search
   sender: Hooli Cloud Talent <donotreply@myworkday.com>
   subject: 'Interview confirmed: DevOps Engineer'
   date: Fri, 06 Nov 2026 08:00:00 +0530
@@ -67,7 +64,6 @@ emails:
 - step: 4
   id: m04-04
   system: workday
-  account: job_search
   sender: Hooli Cloud Talent <donotreply@myworkday.com>
   subject: 'Reminder: your interview'
   date: Fri, 13 Nov 2026 08:00:00 +0530

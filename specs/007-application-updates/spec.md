@@ -79,7 +79,7 @@ One application produces many emails (the job board's confirmation, the hiring s
 4. **Given** a job with an interview round, **When** a reschedule or a reminder for the same interview arrives, **Then** the existing round is updated (or left alone), and no second round is added.
 5. **Given** a job already at an interview stage, **When** an older "we received your application" email is read, **Then** the job does not move back to Applied.
 6. **Given** a job whose outcome is already rejected or closed, **When** an older interview invitation is read, **Then** the job is not reopened; the email is listed for the person instead.
-7. **Given** the same email read again by a later check, or read from both connected Gmail accounts, **Then** it changes nothing the second time.
+7. **Given** the same email read again by a later check, **Then** it changes nothing the second time.
 8. **Given** two jobs could match an email (two openings at the same company with similar titles), **When** the check runs, **Then** neither is changed and Home asks which job it was, listing both.
 
 ---
@@ -174,7 +174,7 @@ Today the only way to check mail on demand is the button in Explore, and it read
 
 **No duplicates**
 
-- **FR-014**: The same email MUST never be applied twice: not by a later check, not when read from both connected accounts, not when quoted inside a reply.
+- **FR-014**: The same email MUST never be applied twice: not by a later check, not when quoted inside a reply.
 - **FR-015**: A new job MUST be created from an email only when no existing job (in Explore, the pipeline or the history) matches it, and only for an applied or rejection email; an unmatched interview, assessment, offer, under review or closed email MUST wait on Home, where the person links it to a job or dismisses it (recruiter outreach reads like these); any later email for the same application MUST update that job.
 - **FR-016**: Two emails about the same interview (an invitation and its reschedule, a reminder, a calendar confirmation) MUST update one round, never add a second one; a new round is added only for a new step of the process.
 - **FR-017**: Emails about one application from different senders (the job board and the company's hiring system) MUST resolve to the same job.
@@ -193,7 +193,7 @@ Today the only way to check mail on demand is the button in Explore, and it read
 
 ### Key Entities
 
-- **Application email**: one email understood as an application event: sender, subject (cleaned and cut like the rest of the text), date, which connected account, the event, company, role, interview details, and how it was understood (fixed rules, a remembered correction, or the AI). Kept only for job-related emails.
+- **Application email**: one email understood as an application event: sender, subject (cleaned and cut like the rest of the text), date, the event, company, role, interview details, and how it was understood (fixed rules, a remembered correction, or the AI). Kept only for job-related emails.
 - **Application event**: a step in one application's history (applied, under review, assessment, interview round, round cleared, rejection, offer, withdrawn or closed), tied to one job and the email it came from, with what it changed and how to undo it.
 - **Application outcome**: rejected, offer or closed, with its date and the email it came from; none while the application is open. Shown in the status column ahead of the rounds.
 - **Interview round** (existing): one step of the interview process of a job, now also created and updated from emails.

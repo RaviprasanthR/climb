@@ -19,9 +19,9 @@ JOB = (
 READING = (
     "INSERT INTO app.application_readings (id, provider_message_id, sender, received_at, "
     "platform, read_by, kind, change, undo_until, created_at, updated_at, event, reason, "
-    "message_key, subject, subject_shape, round_number, account) VALUES (gen_random_uuid(), "
+    "message_key, subject, subject_shape, round_number) VALUES (gen_random_uuid(), "
     ":mid, 'jobs@initech.example', now(), 'other', :read_by, :kind, :change, now(), now(), now(), "
-    ":event, :reason, :key, :subject, :shape, :round, :account) RETURNING id"
+    ":event, :reason, :key, :subject, :shape, :round) RETURNING id"
 )
 ROUND = (
     "INSERT INTO app.interview_rounds (id, job_id, number, kind, state, from_reading_id, "
@@ -43,7 +43,6 @@ GOOD: dict[str, Any] = {
     "subject": "Your application to Initech",
     "shape": "your application to <company>",
     "round": None,
-    "account": "job_search",
 }
 
 
@@ -127,7 +126,6 @@ def test_T002_readings_hold_any_event_and_reject_bad_values(
                 event=None,
                 subject=None,
                 shape=None,
-                account=None,
             )
             # a recorded reading says why nothing moved
             _reading(
@@ -148,13 +146,12 @@ def test_T002_readings_hold_any_event_and_reject_bad_values(
             {"kind": "newsletter"},
             {"change": "exploded"},
             {"reason": "because"},
-            {"account": "work"},
             {"round": 0},
             {"subject": "s" * 201},
             {"shape": "s" * 201},
             {"change": "waiting", "reason": None},  # a waiting email always says why
             {"kind": "alert", "change": "moved"},  # only job emails change a job
-            {"key": "k2"},  # the same email twice, from two accounts
+            {"key": "k2"},  # the same email twice
         ):
             _rejects_reading(engine, **over)
     finally:

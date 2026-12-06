@@ -9,7 +9,6 @@ emails:
 - step: 1
   id: m10-01
   system: indeed
-  account: job_search
   sender: Indeed Apply <no-reply@indeed.com>
   subject: 'Indeed Application: Android Developer'
   date: Mon, 02 Nov 2026 09:00:00 +0530
@@ -28,7 +27,6 @@ emails:
 - step: 2
   id: m10-02
   system: company
-  account: job_search
   sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
   subject: Interview invitation - Android Developer at Stark Mobility
   date: Mon, 09 Nov 2026 09:00:00 +0530
@@ -50,7 +48,6 @@ emails:
 - step: 3
   id: m10-03
   system: company
-  account: job_search
   sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
   subject: 'Reminder: your interview'
   date: Sun, 15 Nov 2026 09:00:00 +0530
@@ -70,7 +67,6 @@ emails:
 - step: 4
   id: m10-04
   system: company
-  account: job_search
   sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
   subject: 'Update: you''re through to round 2'
   date: Tue, 17 Nov 2026 09:00:00 +0530
@@ -91,7 +87,6 @@ emails:
 - step: 5
   id: m10-05
   system: company
-  account: job_search
   sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
   subject: Interview rescheduled
   date: Mon, 23 Nov 2026 09:00:00 +0530
@@ -112,7 +107,6 @@ emails:
 - step: 6
   id: m10-06
   system: company
-  account: job_search
   sender: Stark Mobility Careers <careers@stark-mobility.example.invalid>
   subject: Your offer of employment
   date: Mon, 30 Nov 2026 09:00:00 +0530

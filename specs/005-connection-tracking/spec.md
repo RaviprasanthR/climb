@@ -12,7 +12,7 @@
 
 Without LinkedIn Premium, a person can add a note to only a few connection requests a month. After that they send requests with no note and plan to message the person once the request is accepted. Climb records outreach only when Mikasa drafted it (004 FR-020 to FR-026). A request sent without a note has no draft, so it is never recorded and the follow-up is easy to forget. This feature records such requests against a job, notices when they are accepted (from LinkedIn's own emails) and reminds the person, in the app only, to send their message or to give up on a request that has waited too long.
 
-LinkedIn notification emails often go to a different Gmail account from the one used for job search (the maintainer's case). Climb reads one Gmail account today (002c), so LinkedIn job alerts, LinkedIn application confirmations (004) and acceptance emails are missed in that case. This feature adds an optional second, read-only Gmail connection for LinkedIn mail.
+LinkedIn notification emails often go to a different Gmail account from the one used for job search (the maintainer's case). Climb reads one Gmail account today (002c), so LinkedIn job alerts, LinkedIn application confirmations (004) and acceptance emails are missed in that case. Climb stays with one Gmail account: a person whose LinkedIn mail goes elsewhere makes the connected Gmail their primary email in LinkedIn (user guide). A second Gmail connection was built and removed on 2026-12-06 (Ravi: the primary-email setting does the same with no code).
 
 ## Clarifications
 
@@ -21,7 +21,6 @@ LinkedIn notification emails often go to a different Gmail account from the one 
 - Q: When an acceptance email matches no recorded request, what happens? → A: One Home notice offers to record it as Accepted against a job the person picks, or to dismiss it.
 - Q: Does recording a request for a job in Explore move it to In pipeline? → A: Yes, always, as Inquired via connection request (same as 004); an applied or inquired job keeps its state.
 - Q: Where does the Connections list live? → A: A "Connections" tab inside In pipeline (no new main navigation item).
-- Q: How far back is a newly connected LinkedIn account read? → A: Only mail received after it is connected; older acceptances can be marked by hand.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -98,21 +97,11 @@ A Connections tab in In pipeline lists every recorded request: person, role, com
 
 ---
 
-### User Story 5 - LinkedIn mail from a second Gmail account (Priority: P2)
+### User Story 5 - LinkedIn alerts read correctly (Priority: P2)
 
-The person's LinkedIn notifications go to a personal Gmail, while job alerts from other sites go to their job-search Gmail. In Settings they see two mail roles: "Job-search account" (connected) and "LinkedIn account" (default: same as job search). They choose "A different account" and connect the personal Gmail with the same read-only access. From then on, all LinkedIn mail (job alerts, application confirmations and acceptances) is read from that account, and everything else from the job-search account.
+LinkedIn's real job-alert digest and job-suggestion emails are read with their company and place (research R10). The earlier plan for a second Gmail account for LinkedIn mail was removed (2026-12-06): the person makes the connected Gmail LinkedIn's primary email instead (FR-021).
 
-**Why this priority**: Without it, acceptances are never seen for people whose LinkedIn mail goes elsewhere, but people whose LinkedIn mail already reaches the job-search account do not need it.
-
-**Independent Test**: With two test-double inboxes, set the LinkedIn account to the second one. A mail check reads a LinkedIn alert, a LinkedIn confirmation and an acceptance from the second inbox, reads a Naukri alert from the first, and ignores LinkedIn mail in the first.
-
-**Acceptance Scenarios**:
-
-1. **Given** only the job-search account is connected, **When** the person opens Settings, **Then** the LinkedIn account shows "Same as job-search account" and all mail is read as today.
-2. **Given** the person connects a second Google account as the LinkedIn account, **When** a mail check runs, **Then** LinkedIn senders are read only from that account and all other senders only from the job-search account, with the same limits and no email read twice.
-3. **Given** the second account's access is revoked or refused (it needs reconnecting), **When** a mail check runs, **Then** the job-search account is still read, LinkedIn mail is not read until the person reconnects, and the check summary and Settings say that the LinkedIn account needs reconnecting. (Disconnecting it on purpose instead returns the role to "same as job-search account", FR-025.)
-4. **Given** the person connects the same Google account in both roles, **Then** Climb treats it as "same as job search" and keeps one connection.
-5. **Given** the Google sign-in fails because the account is not allowed on the person's Google app (a testing-mode app accepts only listed test users), **Then** Settings explains in plain words how to add the account as a test user, linking the user guide.
+**Independent Test**: The synthetic digest and suggestion fixtures give each job its company and place.
 
 ---
 
@@ -126,8 +115,6 @@ The person's LinkedIn notifications go to a personal Gmail, while job alerts fro
 - **A job moves to Rejected or Closed** while its requests are Pending: the requests stay as they are; the waiting notice still shows (the person may still want the contact).
 - **Text in the acceptance email that looks like instructions**: the email is read by a fixed reader with no AI; the name and headline are treated as untrusted text and screened like other mail (002c).
 - **Other LinkedIn notification emails** (profile views, "people you may know", messages, endorsements): not read and not stored.
-- **Second account connected but the job-search account is not**: LinkedIn mail is read; other senders are not, and Settings says so.
-- **The person forwards LinkedIn mail from one account to the other with a Gmail filter**: whether the forwarded email keeps LinkedIn as the sender is unverified; the user guide describes the workaround with that caveat.
 
 ## Requirements *(mandatory)*
 
@@ -168,21 +155,14 @@ The person's LinkedIn notifications go to a personal Gmail, while job alerts fro
 - **FR-019**: The job page MUST show the job's requests with their status and the same actions.
 - **FR-020**: Deleting a job MUST delete its requests; deleting a contact MUST keep the request with the name it had.
 
-**Mail accounts**
+**Mail**
 
-- **FR-021**: Settings MUST show two mail roles: the job-search account and the LinkedIn account. The LinkedIn account MUST default to "same as job-search account".
-- **FR-022**: The person MUST be able to connect a different Google account as the LinkedIn account through the same Google app and the same read-only access as the job-search account; no new permission and no other kind of mail connector MAY be added.
-- **FR-023**: When a separate LinkedIn account is connected, all LinkedIn senders (job alerts, application confirmations and acceptances) MUST be read only from it and all other senders only from the job-search account. Connecting the same Google account in both roles MUST keep one connection. A newly connected LinkedIn account MUST be read only from the moment it is connected; older mail in it MUST NOT be read.
-- **FR-024**: Each account MUST be connected, disconnected and checked on its own; a failure in one MUST NOT stop the other from being read, and MUST be shown in the check summary and Settings.
-- **FR-025**: Disconnecting an account MUST delete its stored access; disconnecting the LinkedIn account MUST return the role to "same as job-search account".
-- **FR-026**: When Google refuses the sign-in because the account is not a test user of the person's Google app, Settings MUST explain how to add it, linking the user guide.
-- **FR-027**: The user guide MUST describe two ways to avoid a second account: making the job-search Gmail LinkedIn's primary email, or forwarding LinkedIn mail with a Gmail filter (with the caveat that a forwarded email may not keep LinkedIn as its sender).
+- **FR-021**: The user guide MUST tell a person whose LinkedIn mail goes to another address to make the connected Gmail their primary email in LinkedIn. Climb reads one Gmail account.
 
 ### Key Entities
 
 - **Connection request**: a LinkedIn invitation the person sent and recorded: job, contact (with the contact's name kept in case the contact is deleted), date sent, status with the date of each change, how it was recorded (by hand, Mikasa, or a marked draft), the draft (optional), the acceptance email it was matched from (optional), and when the next waiting reminder is due.
 - **Acceptance reading**: one acceptance email that was read: email identifier, date, the name, headline and profile link taken out, and the request it matched (or the requests it could match).
-- **Mail account**: a connected Google account with its role (job search, LinkedIn), connection state and last check. Its access is stored as a local secret, never in the database.
 - **Outreach record** (existing, 004): a recorded connection request and the later LinkedIn message are outreach on the job; the request's status history extends it.
 - **Contact** (existing, 002b): gains a profile link from an acceptance email when it had none.
 
@@ -194,8 +174,6 @@ The person's LinkedIn notifications go to a personal Gmail, while job alerts fro
 - **SC-002**: 100% of the synthetic acceptance emails in the test set whose profile link matches exactly one Pending request mark it Accepted, with no AI call.
 - **SC-003**: 0 requests are marked Accepted when two or more requests match an acceptance in the test set; each such case asks the person.
 - **SC-004**: 100% of requests Pending for more than 7 days show a waiting notice, and none Pending for 7 days or fewer do.
-- **SC-005**: With a separate LinkedIn account, 100% of LinkedIn emails in the test set are read from it and 0 from the job-search account, and 0 non-LinkedIn emails are read from it.
-- **SC-006**: When one account fails, 100% of the other account's mail in the test set is still read.
 - **SC-007**: 0 messages, emails, notifications or connection requests are sent by Climb (the existing no-outbound architecture test still passes).
 - **SC-008**: Every recording and status change can be undone in one action within 7 days.
 
@@ -205,6 +183,5 @@ The person's LinkedIn notifications go to a personal Gmail, while job alerts fro
 - The sender and layout of LinkedIn's acceptance emails are not yet verified; the plan checks real ones with the local mail-shape tool, and only synthetic fixtures are committed.
 - 7 days is the waiting period (Ravi, 2026-12-01) and is fixed, not a setting.
 - LinkedIn only: requests on other networks and messages without a request (InMail) are out of scope.
-- The OAuth app is the person's own Google app (002c). While it is in testing mode, each Google account must be listed as a test user; the user guide covers this.
-- Mail is read with read-only access from both accounts; an MCP mail connector is not used (decided 2026-12-01).
+- Mail is read with read-only access from the one account; an MCP mail connector is not used (decided 2026-12-01).
 - Out of scope: reading LinkedIn messages or replies, any automatic follow-up, recording requests sent outside a job search.
