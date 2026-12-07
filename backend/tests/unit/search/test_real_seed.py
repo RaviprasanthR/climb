@@ -18,7 +18,14 @@ from climb.search.domain.vendors import ENABLED_VENDORS
 SEED = Path(__file__).resolve().parents[3] / "seed" / "companies.yaml"
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 # sites Climb never reads (constitution VII); their companies are checked by hand
-NEVER_READ_HOSTS = ("linkedin.com", "wellfound.com", "naukri.com", "indeed.com", "glassdoor.com")
+NEVER_READ_HOSTS = (
+    "linkedin.com",
+    "wellfound.com",
+    "naukri.com",
+    "indeed.com",
+    "glassdoor.com",
+    "instahyre.com",
+)
 
 
 @pytest.fixture(scope="module")
@@ -42,21 +49,36 @@ def test_seed_keys_are_unique_slugs(rows: list[dict[str, object]]) -> None:
 
 
 def test_seed_has_the_whole_sheet(rows: list[dict[str, object]]) -> None:
-    # the 2026-11-29 sheet (84 companies; Gallabox was listed twice) and the two companies of the
-    # first sheet's second tab, which the new sheet does not list
-    assert len(rows) == 86
+    # the 2026-12-07 sheet (158 rows; Gallabox is listed twice) and the two companies of the
+    # first sheet's second tab, which the newer sheets do not list
+    assert len(rows) == 159
     names = {str(row["name"]) for row in rows}
-    assert {"Quivly AI", "Drivetrain", "Oracle", "IBM", "Kathaipetti"} <= names
+    assert {"Quivly AI", "Drivetrain", "Oracle", "IBM", "Kathaipetti", "Cyrino"} <= names
     by_key = {str(row["key"]): row for row in rows}
     assert by_key["metropolis"]["ats_vendor"] == "greenhouse"
     assert by_key["contentstack"]["resolution"] == "careers_page"
+    assert (by_key["sprinto"]["ats_vendor"], by_key["sprinto"]["board_id"]) == ("lever", "Sprinto")
+
+
+def test_seed_keeps_every_place_of_a_company(rows: list[dict[str, object]]) -> None:
+    by_key = {str(row["key"]): row for row in rows}
+    assert by_key["yavar-ai"]["city"] == "Chennai, Bengaluru, Remote"
+    assert by_key["parsewave"]["city"] == "Remote"
+
+
+def test_seed_a_careers_email_becomes_no_link(rows: list[dict[str, object]]) -> None:
+    # the sheet gives an email address instead of a careers page for these; the address is dropped
+    by_key = {str(row["key"]): row for row in rows}
+    for key in ("seewise-ai", "odyssey-technologies-ltd"):
+        assert "careers_url" not in by_key[key]
+        assert by_key[key]["resolution"] == "unresolved"
 
 
 def test_seed_links_carry_no_tracking(rows: list[dict[str, object]]) -> None:
     for row in rows:
         for name in ("website", "careers_url"):
             query = urlsplit(str(row.get(name) or "")).query
-            assert not re.search(r"(^|&)(gclid|gbraid|_gl|utm_[a-z]+)=", query), row["key"]
+            assert not re.search(r"(^|&)(gclid|gbraid|_gl|srsltid|utm_[a-z]+)=", query), row["key"]
 
 
 def test_seed_boards_use_only_enabled_providers(rows: list[dict[str, object]]) -> None:

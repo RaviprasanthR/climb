@@ -10,6 +10,16 @@ The Companies page keeps, for each company, the people you know there and one pr
 - Click a column title to sort (click again to reverse it). Sorting by **Pipeline** puts Applied first, then Inquired. Use the search box to find a company by name or city.
 - On a job's page, the people you know at that company are shown with the job.
 
+## 1a. Import your LinkedIn connections
+
+**Profile → Connections → Import LinkedIn connections** takes LinkedIn's own `Connections.csv`, unchanged:
+
+1. On LinkedIn, open **Me → Settings & Privacy → Data privacy → Get a copy of your data**.
+2. Choose **Connections** only and request the archive. LinkedIn emails a download link, usually within minutes.
+3. Download and unzip it, and choose `Connections.csv`. Don't open and re-save it in a spreadsheet first.
+
+People who work at a company on your list become its contacts (name, profile link, position); everyone else is left out. Email addresses and connection dates in the file are not kept. Importing the same file again adds nobody twice. The file is read in your own install and never sent to AI.
+
 ## 2. What is never sent anywhere
 
 - Contacts and notes are **never sent to an AI**. The search, the relevance check and every other AI step cannot read them; an automated test fails the build if that ever changes.

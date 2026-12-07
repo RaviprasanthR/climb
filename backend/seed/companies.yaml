@@ -1,6 +1,8 @@
 # Shipped company list. Company-level facts only: no HR contacts, notes or other personal data
 # (constitution VIII). Built from the maintainer's sheets (company, city, website, careers link);
-# seed_version 2 = added or changed from the 2026-11-29 sheet.
+# seed_version 2 = added or changed from the 2026-11-29 sheet; 3 = from the 2026-12-07 sheet.
+# city lists every place the sheet gives ("Chennai, Remote"); an email in the sheet's careers
+# column is dropped, so that company has no careers link.
 # resolution: verified = a job board Climb reads; careers_page = the careers page is read;
 # check_manually = Climb does not read it, the person opens it; unresolved = no careers link.
 - key: superops
@@ -333,8 +335,9 @@
   name: 'Paperflite'
   city: 'Chennai'
   website: 'https://www.paperflite.com/'
-  resolution: unresolved
-  seed_version: 1
+  careers_url: 'https://www.instahyre.com/paperflite-careers/'
+  resolution: check_manually
+  seed_version: 3
 - key: surveysparrow
   name: 'SurveySparrow'
   city: 'Chennai'
@@ -398,8 +401,9 @@
 - key: enqos
   name: 'Enqos'
   city: 'Chennai'
-  resolution: unresolved
-  seed_version: 1
+  careers_url: 'https://www.enqos.com/careers'
+  resolution: careers_page
+  seed_version: 3
 - key: gocharting
   name: 'Gocharting'
   city: 'Chennai'
@@ -411,8 +415,9 @@
   name: 'Entropik'
   city: 'Chennai'
   website: 'https://www.entropik.io/'
-  resolution: unresolved
-  seed_version: 1
+  careers_url: 'https://www.entropiklabs.com/careers'
+  resolution: careers_page
+  seed_version: 3
 - key: expertusone
   name: 'Expertusone'
   city: 'Chennai'
@@ -424,14 +429,16 @@
   name: 'Moneyforward'
   city: 'Chennai'
   website: 'https://corp.moneyforward.in/'
-  resolution: unresolved
-  seed_version: 1
+  careers_url: 'https://moneyforward.zohorecruit.in/jobs'
+  resolution: check_manually
+  seed_version: 3
 - key: remitbee
   name: 'Remitbee'
   city: 'Chennai'
   website: 'https://www.remitbee.com/about'
-  resolution: unresolved
-  seed_version: 1
+  careers_url: 'https://www.remitbee.com/careers'
+  resolution: careers_page
+  seed_version: 3
 - key: contentstack
   name: 'ContentStack'
   city: 'Chennai'
@@ -543,17 +550,18 @@
   seed_version: 2
 - key: exaful
   name: 'Exaful'
-  city: 'Chennai'
+  city: 'Chennai, Remote'
   website: 'https://www.exaful.com/'
   careers_url: 'https://www.exaful.com/career'
   resolution: careers_page
-  seed_version: 2
+  seed_version: 3
 - key: parsewave
   name: 'Parsewave'
+  city: 'Remote'
   website: 'https://parsewave.ai/'
   careers_url: 'https://tally.so/r/wLReJG'
   resolution: check_manually
-  seed_version: 2
+  seed_version: 3
 - key: metropolis
   name: 'Metropolis'
   city: 'Chennai'
@@ -595,3 +603,526 @@
   website: 'https://www.kathaipetti.com/'
   resolution: unresolved
   seed_version: 2
+# Added from the maintainer's 2026-12-07 sheet.
+- key: genworx
+  name: 'Genworx'
+  city: 'Chennai'
+  website: 'https://genworx.ai/'
+  careers_url: 'https://genworx.zohorecruit.com/jobs/Careers'
+  ats_vendor: zoho_recruit
+  board_id: 'genworx'
+  resolution: verified
+  seed_version: 3
+- key: cyces-innovation-labs
+  name: 'Cyces Innovation Labs'
+  city: 'Chennai'
+  website: 'https://cyces.co/'
+  careers_url: 'https://cyces.zohorecruit.com/jobs/Careers'
+  ats_vendor: zoho_recruit
+  board_id: 'cyces'
+  resolution: verified
+  seed_version: 3
+- key: arcadia
+  name: 'Arcadia'
+  city: 'Chennai'
+  website: 'https://www.arcadia.com/'
+  careers_url: 'https://www.arcadia.com/careers#job-openings'
+  resolution: careers_page
+  seed_version: 3
+- key: dhl
+  name: 'DHL'
+  city: 'Chennai'
+  website: 'https://www.dhl.com/in-en/home.html'
+  careers_url: 'https://careers.dhl.com/global/en/dhl-chennai'
+  resolution: careers_page
+  seed_version: 3
+- key: guidehouse
+  name: 'Guidehouse'
+  city: 'Chennai'
+  website: 'https://guidehouse.com/en'
+  careers_url: 'https://guidehouse.wd1.myworkdayjobs.com/External'
+  ats_vendor: workday
+  board_id: 'guidehouse.wd1/External'
+  resolution: verified
+  seed_version: 3
+- key: xoriant
+  name: 'Xoriant'
+  city: 'Chennai'
+  website: 'https://www.xoriant.com/'
+  careers_url: 'https://careers.xoriant.com/in/en/search-results'
+  resolution: careers_page
+  seed_version: 3
+- key: gofluent
+  name: 'goFluent'
+  city: 'Chennai'
+  website: 'https://www.gofluent.com/us-en/contact-us/'
+  careers_url: 'https://careers.gofluent.com/#jobs'
+  resolution: careers_page
+  seed_version: 3
+- key: akku
+  name: 'Akku'
+  city: 'Chennai'
+  website: 'https://www.akku.work/'
+  careers_url: 'https://www.akku.work/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: fujitsu
+  name: 'Fujitsu'
+  city: 'Chennai'
+  website: 'https://global.fujitsu/en-global'
+  careers_url: 'https://www.jobs.global.fujitsu.com/search?searchResultView=LIST'
+  resolution: careers_page
+  seed_version: 3
+- key: ford-motor-company
+  name: 'Ford Motor Company'
+  city: 'Chennai'
+  website: 'https://www.ford.com/'
+  careers_url: 'https://www.careers.ford.com/en/location/chennai-jobs/48560/1269750-1255053-1264527/4'
+  resolution: careers_page
+  seed_version: 3
+- key: threatxintel
+  name: 'ThreatXIntel'
+  city: 'Chennai'
+  website: 'https://threatxintel.com/'
+  resolution: unresolved
+  seed_version: 3
+- key: mx
+  name: 'MX'
+  city: 'Chennai'
+  website: 'https://www.mx.com/'
+  careers_url: 'https://www.mx.com/careers/'
+  resolution: careers_page
+  seed_version: 3
+- key: genesys
+  name: 'Genesys'
+  city: 'Chennai'
+  website: 'https://www.genesys.com/en-sg'
+  careers_url: 'https://genesys.wd1.myworkdayjobs.com/Genesys?locationCountry=c4f78be1a8f14da0ab49ce1162348a5e'
+  ats_vendor: workday
+  board_id: 'genesys.wd1/Genesys'
+  resolution: verified
+  seed_version: 3
+- key: american-express
+  name: 'American Express'
+  city: 'Chennai'
+  website: 'https://www.americanexpress.com/en-in/'
+  careers_url: 'https://careers.americanexpress.com/en/sites/CX_1/jobs?intlink=us-amex-career-en-us-search&lastSelectedFacet=LOCATIONS&location=chennai&selectedLocationsFacet=300000000228786'
+  resolution: careers_page
+  seed_version: 3
+- key: fidelity-investments
+  name: 'Fidelity Investments'
+  city: 'Chennai'
+  website: 'https://jobs.fidelity.com/en/'
+  careers_url: 'https://jobs.fidelity.com/in/jobs/?location=Chennai&search=&origin=global&lat=&lng='
+  resolution: careers_page
+  seed_version: 3
+- key: shell
+  name: 'Shell'
+  city: 'Chennai'
+  website: 'https://www.shell.in/'
+  careers_url: 'https://shell.wd3.myworkdayjobs.com/en-GB/shellcareers?source=APPLICANT_SOURCE_India_Local_Page&locationCountry=c4f78be1a8f14da0ab49ce1162348a5e'
+  ats_vendor: workday
+  board_id: 'shell.wd3/shellcareers'
+  resolution: verified
+  seed_version: 3
+- key: vestas
+  name: 'Vestas'
+  city: 'Chennai'
+  website: 'https://www.vestas.com/en'
+  careers_url: 'https://careers.vestas.com/search/?q=&locationsearch=&searchResultView=LIST&markerViewed=&carouselIndex=&facetFilters=%7B%22jobLocationCountryAbbreviation%22%3A%5B%22IN%22%5D%7D&pageNumber=0'
+  resolution: careers_page
+  seed_version: 3
+- key: caterpillar
+  name: 'Caterpillar'
+  city: 'Chennai'
+  website: 'https://www.caterpillar.com/'
+  careers_url: 'https://careers.caterpillar.com/en/jobs/'
+  resolution: careers_page
+  seed_version: 3
+- key: boeing
+  name: 'Boeing'
+  city: 'Chennai'
+  website: 'https://jobs.boeing.com/'
+  careers_url: 'https://jobs.boeing.com/engineering-careers'
+  resolution: careers_page
+  seed_version: 3
+- key: bny
+  name: 'BNY'
+  city: 'Chennai'
+  website: 'https://www.bny.com/corporate/apac/en.html'
+  careers_url: 'https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/jobs?location=Chennai%2C+Tamil+Nadu%2C+India&locationId=300000028468020&locationLevel=city&mode=location&radius=25&radiusUnit=MI'
+  resolution: careers_page
+  seed_version: 3
+- key: verizon
+  name: 'Verizon'
+  city: 'Chennai'
+  website: 'https://www.verizon.com/about'
+  careers_url: 'https://mycareer.verizon.com/jobs/?country=India&regions=India'
+  resolution: careers_page
+  seed_version: 3
+- key: hpe
+  name: 'HPE'
+  city: 'Chennai'
+  website: 'https://www.hpe.com/in/en/home.html'
+  careers_url: 'https://careers.hpe.com/us/en'
+  resolution: careers_page
+  seed_version: 3
+- key: sprinto
+  name: 'Sprinto'
+  city: 'Bengaluru, Remote'
+  website: 'https://sprinto.com/'
+  careers_url: 'https://jobs.lever.co/Sprinto'
+  ats_vendor: lever
+  board_id: 'Sprinto'
+  resolution: verified
+  seed_version: 3
+- key: maersk
+  name: 'Maersk'
+  city: 'Chennai'
+  website: 'https://www.maersk.com/local-information/imea/india'
+  careers_url: 'https://www.maersk.com/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: msc-technology
+  name: 'MSC Technology'
+  city: 'Chennai'
+  website: 'https://www.msc-technology.com/'
+  careers_url: 'https://www.msc-technology.com/jobs-india.html'
+  resolution: careers_page
+  seed_version: 3
+- key: pwc
+  name: 'PwC'
+  city: 'Chennai'
+  website: 'https://www.pwc.in/'
+  careers_url: 'https://www.pwc.in/careers/experienced-jobs.html'
+  resolution: careers_page
+  seed_version: 3
+- key: deloitte
+  name: 'Deloitte'
+  city: 'Chennai'
+  website: 'https://www.deloitte.com/in/en.html'
+  careers_url: 'https://www.deloitte.com/in/en/careers.html'
+  resolution: careers_page
+  seed_version: 3
+- key: idfc-first-bank
+  name: 'IDFC First Bank'
+  city: 'Chennai'
+  website: 'https://www.idfcfirst.bank.in/'
+  careers_url: 'https://careers.idfcfirst.bank.in/in/en/search-results?qcity=Chennai&qstate=Tamil+Nadu&qcountry=India'
+  resolution: careers_page
+  seed_version: 3
+- key: standard-chartered
+  name: 'Standard Chartered'
+  city: 'Chennai'
+  website: 'https://www.sc.com/en/'
+  careers_url: 'https://jobs.standardchartered.com/go/Experienced-Professional-jobs/9783657/?feedid=363857'
+  resolution: careers_page
+  seed_version: 3
+- key: bmw-techworks
+  name: 'BMW TechWorks'
+  city: 'Chennai'
+  website: 'https://www.bmwtechworks.in/'
+  careers_url: 'https://careers-bmwtechworks.peoplestrong.com/job/joblist'
+  resolution: careers_page
+  seed_version: 3
+- key: kpmg
+  name: 'KPMG'
+  city: 'Chennai'
+  website: 'https://kpmg.com/in/en.html'
+  careers_url: 'https://kpmg.com/in/en/careers.html'
+  resolution: careers_page
+  seed_version: 3
+- key: ideas2it
+  name: 'Ideas2It'
+  city: 'Chennai'
+  website: 'https://www.ideas2it.com/'
+  careers_url: 'https://www.ideas2it.com/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: cisco
+  name: 'Cisco'
+  city: 'Chennai'
+  website: 'https://www.cisco.com/site/in/en/index.html'
+  careers_url: 'https://careers.cisco.com/global/en/c/product-and-engineering-jobs'
+  resolution: careers_page
+  seed_version: 3
+- key: cloudbees
+  name: 'CloudBees'
+  city: 'Chennai'
+  website: 'https://www.cloudbees.com/'
+  careers_url: 'https://www.cloudbees.com/careers#open-roles'
+  resolution: careers_page
+  seed_version: 3
+- key: seewise-ai
+  name: 'Seewise AI'
+  city: 'Chennai'
+  website: 'https://www.seewise.ai/'
+  resolution: unresolved
+  seed_version: 3
+- key: primefort
+  name: 'PrimeFort'
+  city: 'Chennai'
+  website: 'https://www.primefort.net/'
+  careers_url: 'https://www.primefort.net/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: elevenlabs
+  name: 'ElevenLabs'
+  city: 'Remote'
+  website: 'https://elevenlabs.io/'
+  careers_url: 'https://elevenlabs.io/careers/positions?location=India'
+  resolution: careers_page
+  seed_version: 3
+- key: inferact
+  name: 'Inferact'
+  city: 'Remote'
+  website: 'https://inferact.ai/'
+  careers_url: 'https://inferact.ai/careers#open-positions'
+  resolution: careers_page
+  seed_version: 3
+- key: fal
+  name: 'fal'
+  city: 'Remote'
+  website: 'https://fal.ai/'
+  careers_url: 'https://fal.ai/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: alphasense
+  name: 'AlphaSense'
+  city: 'Remote'
+  website: 'https://www.alpha-sense.com/'
+  careers_url: 'https://www.alpha-sense.com/careers/#openroles'
+  resolution: careers_page
+  seed_version: 3
+- key: atlassian
+  name: 'Atlassian'
+  city: 'Bengaluru, Remote'
+  website: 'https://www.atlassian.com/'
+  careers_url: 'https://www.atlassian.com/company/careers/all-jobs'
+  resolution: careers_page
+  seed_version: 3
+- key: state-street
+  name: 'State Street'
+  city: 'Chennai'
+  website: 'https://www.statestreet.com/in/en'
+  careers_url: 'https://careers.statestreet.com/global/en/search-results?m=3&cityStateCountry=Chennai%2C+Tamil+N%C4%81du%2C+India'
+  resolution: careers_page
+  seed_version: 3
+- key: ey
+  name: 'EY'
+  city: 'Chennai'
+  website: 'https://www.ey.com/en_in'
+  careers_url: 'https://careers.ey.com/ey/search/?q=&q2=&alertId=&title=&location=chennai#searchresults'
+  resolution: careers_page
+  seed_version: 3
+- key: manageartworks
+  name: 'ManageArtworks'
+  city: 'Chennai'
+  website: 'https://www.manageartworks.com/'
+  careers_url: 'https://karomi.zohorecruit.in/jobs/Careers'
+  resolution: check_manually
+  seed_version: 3
+- key: inextlabs-ai
+  name: 'iNextLabs AI'
+  city: 'Chennai'
+  website: 'https://inextlabs.ai/'
+  careers_url: 'https://inextlabs.ai/career'
+  resolution: careers_page
+  seed_version: 3
+- key: cond-nast
+  name: 'Condé Nast'
+  city: 'Chennai'
+  website: 'https://www.condenast.com/'
+  careers_url: 'https://condenast.wd115.myworkdayjobs.com/CondeCareers?locationCountry=c4f78be1a8f14da0ab49ce1162348a5e'
+  resolution: careers_page
+  seed_version: 3
+- key: tiger-analytics
+  name: 'Tiger Analytics'
+  city: 'Chennai'
+  website: 'https://www.tigeranalytics.com/'
+  careers_url: 'https://www.tigeranalytics.com/about-us/current-openings/'
+  resolution: careers_page
+  seed_version: 3
+- key: fractal-analytics
+  name: 'Fractal Analytics'
+  city: 'Chennai'
+  website: 'https://fractal.ai/'
+  careers_url: 'https://fractal.wd1.myworkdayjobs.com/Careers?locations=7edfb62955d310014b634f88574d0000'
+  ats_vendor: workday
+  board_id: 'fractal.wd1/Careers'
+  resolution: verified
+  seed_version: 3
+- key: amura
+  name: 'Amura'
+  city: 'Chennai'
+  website: 'https://amura.ai/'
+  careers_url: 'https://www.instahyre.com/jobs-at-amura/'
+  resolution: check_manually
+  seed_version: 3
+- key: publicis-sapient
+  name: 'Publicis Sapient'
+  city: 'Chennai'
+  website: 'https://www.publicissapient.com/'
+  careers_url: 'https://careers.publicissapient.com/job-search?q=&location_q=Chennai&skipLocation=true&city=Chennai&region=Tamil+Nadu&country=India'
+  resolution: careers_page
+  seed_version: 3
+- key: us-bank
+  name: 'US Bank'
+  city: 'Chennai'
+  website: 'https://careers.usbank.com/global/en/home'
+  careers_url: 'https://careers.usbank.com/global/en/india-jobs'
+  resolution: careers_page
+  seed_version: 3
+- key: agilisium-consulting
+  name: 'Agilisium Consulting'
+  city: 'Chennai'
+  website: 'https://www.agilisium.com/'
+  careers_url: 'https://agilisium.zohorecruit.com/jobs/Careers'
+  ats_vendor: zoho_recruit
+  board_id: 'agilisium'
+  resolution: verified
+  seed_version: 3
+- key: thoughtworks
+  name: 'Thoughtworks'
+  city: 'Chennai'
+  website: 'https://www.thoughtworks.com/en-in'
+  careers_url: 'https://www.thoughtworks.com/en-in/careers/jobs'
+  resolution: careers_page
+  seed_version: 3
+- key: multiplier
+  name: 'Multiplier'
+  city: 'Chennai'
+  website: 'https://www.usemultiplier.com/'
+  careers_url: 'https://careers.kula.ai/usemultiplier'
+  resolution: careers_page
+  seed_version: 3
+- key: hapag-lloyd
+  name: 'Hapag-Lloyd'
+  city: 'Chennai'
+  website: 'https://www.hapag-lloyd.com/en/home.html'
+  careers_url: 'https://www.hapag-lloyd.com/en/company/career/vacancies/jobsearch.html'
+  resolution: careers_page
+  seed_version: 3
+- key: skyflow
+  name: 'Skyflow'
+  city: 'Remote'
+  website: 'https://www.skyflow.com/'
+  careers_url: 'https://www.skyflow.com/careers#open-roles'
+  resolution: careers_page
+  seed_version: 3
+- key: ge-vernova
+  name: 'GE Vernova'
+  city: 'Chennai'
+  website: 'https://www.gevernova.com/regions/asia/in'
+  careers_url: 'https://careers.gevernova.com/jobs?filter%5Bcountry%5D%5B0%5D=India'
+  resolution: careers_page
+  seed_version: 3
+- key: roche
+  name: 'Roche'
+  city: 'Chennai'
+  website: 'https://www.roche.com/'
+  careers_url: 'https://careers.roche.com/global/en/search-results?keywords=chennai'
+  resolution: careers_page
+  seed_version: 3
+- key: bank-of-america
+  name: 'Bank of America'
+  city: 'Chennai'
+  website: 'https://business.bofa.com/in/en/about-us.html'
+  careers_url: 'https://careers.bankofamerica.com/en-us/job-search?ref=search&search=jobsByLocation&rows=10&start=0&searchstring=Chennai%2C+India'
+  resolution: careers_page
+  seed_version: 3
+- key: five9
+  name: 'Five9'
+  city: 'Chennai'
+  website: 'https://www.five9.com/'
+  careers_url: 'https://www.five9.com/about/careers/jobs#grnhse_app'
+  resolution: careers_page
+  seed_version: 3
+- key: nokia
+  name: 'Nokia'
+  city: 'Chennai'
+  website: 'https://www.nokia.com/'
+  careers_url: 'https://jobs.nokia.com/en/sites/CX_1/jobs?mode=location'
+  resolution: careers_page
+  seed_version: 3
+- key: symbionic
+  name: 'Symbionic'
+  city: 'Chennai'
+  website: 'https://www.symbionic.co/'
+  careers_url: 'https://www.symbionic.co/careers#roles'
+  resolution: careers_page
+  seed_version: 3
+- key: yavar-ai
+  name: 'Yavar AI'
+  city: 'Chennai, Bengaluru, Remote'
+  website: 'https://yavar.ai/'
+  careers_url: 'https://yavar.ai/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: nesh
+  name: 'Nesh'
+  city: 'Chennai'
+  website: 'https://nesh.live/'
+  careers_url: 'https://nesh.live/career/'
+  resolution: careers_page
+  seed_version: 3
+- key: uniphore
+  name: 'Uniphore'
+  city: 'Chennai'
+  website: 'https://www.uniphore.com/'
+  careers_url: 'https://uniphore.wd503.myworkdayjobs.com/Uniphore'
+  resolution: careers_page
+  seed_version: 3
+- key: synamen
+  name: 'Synamen'
+  city: 'Chennai'
+  website: 'https://www.synamen.com/'
+  careers_url: 'https://www.synamen.com/careers'
+  resolution: careers_page
+  seed_version: 3
+- key: synamedia
+  name: 'Synamedia'
+  city: 'Chennai'
+  website: 'https://www.synamedia.com/'
+  careers_url: 'https://synamedia.darwinbox.com/ms/candidatev2/main/careers/allJobs'
+  resolution: careers_page
+  seed_version: 3
+- key: slate
+  name: 'Slate'
+  city: 'Chennai, Remote'
+  website: 'https://slatehq.com/'
+  resolution: unresolved
+  seed_version: 3
+- key: skcript
+  name: 'Skcript'
+  city: 'Chennai'
+  website: 'https://www.skcript.com/'
+  careers_url: 'https://www.skcript.com/careers#open-roles'
+  resolution: careers_page
+  seed_version: 3
+- key: vendasta
+  name: 'Vendasta'
+  city: 'Chennai'
+  website: 'https://www.vendasta.com/'
+  careers_url: 'https://www.vendasta.com/company/careers/'
+  resolution: careers_page
+  seed_version: 3
+- key: truxt-ai
+  name: 'Truxt AI'
+  city: 'Remote'
+  website: 'https://www.truxt.ai/'
+  resolution: unresolved
+  seed_version: 3
+- key: trieon
+  name: 'Trieon'
+  city: 'Remote'
+  website: 'https://www.trieon.in/'
+  careers_url: 'https://www.trieon.in/career'
+  resolution: careers_page
+  seed_version: 3
+- key: cyrino
+  name: 'Cyrino'
+  city: 'Chennai'
+  website: 'https://www.cyrino.com/about-us'
+  resolution: unresolved
+  seed_version: 3
