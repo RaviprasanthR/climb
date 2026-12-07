@@ -460,3 +460,26 @@ async def test_FR027_removes_gmail_connection_secrets_and_mail_records(env: Env)
         assert (await session.scalars(select(MailCheckRow))).all() == []
         addresses = [row.address for row in await SendersRepo(session).list_all()]
         assert "alerts@jobs.example.test" not in addresses
+
+
+async def test_008_FR018_removes_connection_requests_that_have_no_job(env: Env) -> None:
+    from climb.connections.infra.models import ConnectionRequestRow
+
+    async with env.sessions() as session:
+        session.add(
+            ConnectionRequestRow(
+                reason="post",
+                contact_name="Priya Rao",
+                source_link="https://www.linkedin.com/posts/p-1",
+                recipient_key="priya rao",
+                source_key="linkedin.com/posts/p-1",
+                status="pending",
+                sent_on=datetime(2026, 11, 23, tzinfo=UTC).date(),
+                remind_on=datetime(2026, 11, 30, tzinfo=UTC).date(),
+            )
+        )
+        await session.commit()
+
+    assert (await env.client.post(URL, json={"confirm": "DELETE"})).status_code == 204
+    async with env.sessions() as session:
+        assert (await session.scalars(select(ConnectionRequestRow))).all() == []

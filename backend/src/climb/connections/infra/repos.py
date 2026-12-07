@@ -8,6 +8,7 @@ from uuid import UUID
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from climb.connections.domain.reasons import OutsideRequest
 from climb.connections.domain.status import RequestDates, change_status, first_reminder
 from climb.connections.infra.models import ConnectionRequestRow
 
@@ -65,6 +66,48 @@ class ConnectionRequestsRepo:
         self._session.add(row)
         await self._session.flush()
         return row
+
+    async def open_outside(
+        self, recipient_key: str, source_key: str
+    ) -> ConnectionRequestRow | None:
+        return await self._session.scalar(
+            select(ConnectionRequestRow).where(
+                ConnectionRequestRow.reason != "job",
+                ConnectionRequestRow.recipient_key == recipient_key,
+                ConnectionRequestRow.source_key == source_key,
+                ConnectionRequestRow.status.in_(OPEN),
+            )
+        )
+
+    async def add_outside(
+        self, request: OutsideRequest, undo_until: datetime
+    ) -> ConnectionRequestRow:
+        """A Pending request for a post or a posting: no job, outreach record or contact (008)."""
+        row = ConnectionRequestRow(
+            reason=request.reason,
+            contact_name=request.recipient_name,
+            sent_on=request.sent_on,
+            status="pending",
+            remind_on=first_reminder(request.sent_on),
+            recipient_role=request.recipient_role,
+            recipient_profile_link=request.recipient_profile_link,
+            source_link=request.source_link,
+            source_title=request.source_title,
+            source_company=request.source_company,
+            note=request.note,
+            recipient_key=request.recipient_key,
+            source_key=request.source_key,
+            recording_undo_until=undo_until,
+        )
+        self._session.add(row)
+        await self._session.flush()
+        return row
+
+    async def remove(self, request_id: UUID) -> None:
+        await self._session.execute(
+            delete(ConnectionRequestRow).where(ConnectionRequestRow.id == request_id)
+        )
+        await self._session.flush()
 
     async def message_accepted(
         self, job_id: UUID, contact_id: UUID, sent_on: date, undo_until: datetime

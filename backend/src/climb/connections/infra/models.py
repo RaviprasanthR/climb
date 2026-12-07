@@ -27,6 +27,15 @@ from sqlalchemy.orm import Mapped, mapped_column
 from climb.platform.db import APP_SCHEMA, Base, IdTimestampMixin
 
 STATUSES = ("pending", "accepted", "messaged", "gave_up")
+REASONS = ("job", "post", "posting")
+LENGTHS = {  # 008 data-model.md
+    "recipient_role": 120,
+    "recipient_profile_link": 500,
+    "source_link": 2000,
+    "source_title": 200,
+    "source_company": 120,
+    "note": 500,
+}
 OUTCOMES = ("matched", "ambiguous", "unmatched", "resolved", "dismissed")
 STATUS_DATES = (
     "(status <> 'accepted' OR accepted_on IS NOT NULL)"
@@ -65,7 +74,8 @@ class ConnectionAcceptanceRow(IdTimestampMixin, Base):
 
 
 class ConnectionRequestRow(IdTimestampMixin, Base):
-    """A LinkedIn invitation the person sent for a job and recorded (FR-001, FR-007)."""
+    """A LinkedIn invitation the person sent and recorded: for a listed job (005), or for a post or
+    a job posting outside the list (008 FR-001)."""
 
     __tablename__ = "connection_requests"
     __table_args__ = (
@@ -74,7 +84,29 @@ class ConnectionRequestRow(IdTimestampMixin, Base):
         CheckConstraint(_in("status", STATUSES), name="status_values"),
         CheckConstraint(STATUS_DATES, name="status_dates"),
         CheckConstraint("jsonb_typeof(previous) = 'object'", name="previous_object"),
+        # 008: each reason is tied to its fields
+        CheckConstraint(_in("reason", REASONS), name="reason_values"),
+        CheckConstraint("(reason = 'job') = (job_id IS NOT NULL)", name="job_iff_listed"),
+        CheckConstraint(
+            "reason = 'job' OR (source_link IS NOT NULL AND recipient_key IS NOT NULL"
+            " AND source_key IS NOT NULL)",
+            name="outside_has_link",
+        ),
+        CheckConstraint(
+            "reason <> 'posting' OR (source_title IS NOT NULL AND source_company IS NOT NULL)",
+            name="posting_has_title_company",
+        ),
+        CheckConstraint(
+            "reason <> 'job' OR (source_link IS NULL AND source_title IS NULL"
+            " AND source_company IS NULL AND recipient_key IS NULL AND source_key IS NULL)",
+            name="listed_has_no_source",
+        ),
+        *(
+            CheckConstraint(f"char_length({column}) <= {limit}", name=f"{column}_length")
+            for column, limit in LENGTHS.items()
+        ),
         Index("ix_connection_requests_job_id", "job_id"),
+        Index("ix_connection_requests_reason", "reason"),
         # FR-003: one open request per person per job
         Index(
             "uq_connection_requests_open",
@@ -83,16 +115,37 @@ class ConnectionRequestRow(IdTimestampMixin, Base):
             unique=True,
             postgresql_where=text("status IN ('pending', 'accepted')"),
         ),
+        # 008 FR-005: one open request per person and link when there is no job
+        Index(
+            "uq_connection_requests_open_outside",
+            "recipient_key",
+            "source_key",
+            unique=True,
+            postgresql_where=text("reason <> 'job' AND status IN ('pending', 'accepted')"),
+        ),
     )
 
-    job_id: Mapped[UUID] = mapped_column(ForeignKey(f"{APP_SCHEMA}.jobs.id", ondelete="CASCADE"))
+    reason: Mapped[str] = mapped_column(Text, server_default="job")
+    job_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey(f"{APP_SCHEMA}.jobs.id", ondelete="CASCADE")
+    )
     contact_id: Mapped[UUID | None] = mapped_column(
         ForeignKey(f"{APP_SCHEMA}.company_contacts.id", ondelete="SET NULL")
     )
     contact_name: Mapped[str] = mapped_column(Text)
-    outreach_record_id: Mapped[UUID] = mapped_column(
+    outreach_record_id: Mapped[UUID | None] = mapped_column(
         ForeignKey(f"{APP_SCHEMA}.outreach_records.id", ondelete="CASCADE")
     )
+    # 008: a request for a post or a posting keeps its details here; no job, company or contact
+    recipient_role: Mapped[str | None] = mapped_column(Text)
+    recipient_profile_link: Mapped[str | None] = mapped_column(Text)
+    source_link: Mapped[str | None] = mapped_column(Text)
+    source_title: Mapped[str | None] = mapped_column(Text)
+    source_company: Mapped[str | None] = mapped_column(Text)
+    note: Mapped[str | None] = mapped_column(Text)
+    recipient_key: Mapped[str | None] = mapped_column(Text)
+    source_key: Mapped[str | None] = mapped_column(Text)
+    recording_undo_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     sent_on: Mapped[date] = mapped_column(Date)
     status: Mapped[str] = mapped_column(Text)
     accepted_on: Mapped[date | None] = mapped_column(Date)

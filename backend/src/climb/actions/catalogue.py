@@ -51,6 +51,9 @@ EXCLUDED: Final[Mapping[str, Excluded]] = {
     "POST /connections/{request_id}/notice-answered": Excluded(
         "/", "A connection notice is answered on Home."
     ),
+    "POST /connections/{request_id}/attach": Excluded(
+        "/", "A request is put on a job from the Connections tab."
+    ),
     "POST /connections/{request_id}/keep-waiting": Excluded(
         "/", "Keep waiting is answered on the waiting notice on Home."
     ),

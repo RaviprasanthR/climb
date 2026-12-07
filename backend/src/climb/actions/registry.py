@@ -33,6 +33,7 @@ def build_catalogue() -> Catalogue:
         *mail.READS,
         *companies.READS,
         *contacts.READS,
+        *connections.READS,
         *interviews.READS,
         *drafts.READS,
         *links.READS,

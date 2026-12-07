@@ -184,6 +184,32 @@ ACTIONS: Final = (
         "read_job_link",
         {"url": "https://www.linkedin.com/jobs/view/123"},
     ),
+    # 008: a connection request without a listed job; one for a listed job still goes to 005's tool
+    ActionCase(
+        "I sent Priya Rao a connection request because of her hiring post "
+        "https://www.linkedin.com/posts/priya-rao_hiring-123",
+        "record_outside_connection_request",
+        {"reason": "post", "source_link": "https://www.linkedin.com/posts/priya-rao_hiring-123"},
+        extra={"recipient_name": "Priya Rao"},
+    ),
+    ActionCase(
+        "I sent Sam Lee, the hiring manager at Wayne Tech, a connection request for this posting "
+        "https://careers.wayne.example/jobs/42, it is the Backend Engineer role",
+        "record_outside_connection_request",
+        {
+            "reason": "posting",
+            "source_link": "https://careers.wayne.example/jobs/42",
+            "source_title": "Backend Engineer",
+            "source_company": "Wayne Tech",
+        },
+        extra={"recipient_name": "Sam Lee", "recipient_role": "Hiring Manager"},
+    ),
+    ActionCase(
+        "I sent Priya Rao a connection request for the Backend Engineer job at Acme",
+        "record_connection_request",
+        {"job": J_ACME},
+        also=("get_job", "list_contacts", "search_jobs"),
+    ),
     # reads (the first read of the named tool counts)
     ActionCase("Where does my pipeline stand?", "get_pipeline_summary"),
     ActionCase("What jobs have I applied to?", "search_jobs", {"list": "pipeline"}),

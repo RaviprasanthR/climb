@@ -11,10 +11,11 @@ from uuid import UUID
 
 from climb.connections.application.acceptances import AcceptanceStore, change_to
 from climb.connections.application.requests import (
-    ChangeStore,
+    AttachStore,
     ConnectionView,
     RequestError,
     RequestStore,
+    record_outside_request,
     record_request,
 )
 from climb.drafts.application.sent import NewContact, SentStore
@@ -47,7 +48,7 @@ class Notice:
     acceptance: OpenAcceptance | None = None
 
 
-class NoticeStore(AcceptanceStore, ChangeStore, Protocol):
+class NoticeStore(AcceptanceStore, AttachStore, Protocol):
     async def accepted_unasked(self, today: date) -> list[ConnectionView]:
         """Accepted 7 days ago or less, the message not yet asked about (FR-014)."""
         ...
@@ -152,6 +153,42 @@ async def resolve_for_job(
     return await _accept(store, found, done.id, now)
 
 
+async def resolve_for_outside(
+    store: NoticeStore,
+    requests: RequestStore,
+    acceptance_id: UUID,
+    *,
+    reason: str,
+    source_link: str | None,
+    now: datetime,
+    source_title: str | None = None,
+    source_company: str | None = None,
+    recipient_role: str | None = None,
+    note: str | None = None,
+) -> ConnectionView:
+    """ "Record it for a post or a posting" (008 FR-011): a request that was never recorded, made
+    now from the email (its name and profile link) and Accepted on the email's date. No job,
+    company or contact is made."""
+    found = await _open(store, acceptance_id)
+    done = await record_outside_request(
+        requests,
+        reason=reason,
+        recipient_name=found.name,
+        source_link=source_link,
+        today=now.date(),
+        now=now,
+        source_title=source_title,
+        source_company=source_company,
+        recipient_role=recipient_role,
+        recipient_profile_link=None
+        if found.profile_slug is None
+        else _profile_url(found.profile_slug),
+        note=note,
+        sent_on=min(found.received_at.date(), now.date()),
+    )
+    return await _accept(store, found, done.id, now)
+
+
 async def dismiss(store: NoticeStore, acceptance_id: UUID) -> None:
     found = await _open(store, acceptance_id)
     await store.set_outcome(found.id, "dismissed")
@@ -171,5 +208,6 @@ __all__ = [
     "dismiss",
     "list_notices",
     "resolve_for_job",
+    "resolve_for_outside",
     "resolve_with_candidate",
 ]

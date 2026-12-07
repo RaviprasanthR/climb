@@ -156,6 +156,7 @@ def test_T039_tool_schemas_carry_no_noise() -> None:
     assert '"title": "' not in text.replace('"title": {', "")  # a title string, not a field
     assert '"default": null' not in text
     assert '{"type": "null"}' not in text
-    # 005 raised it from 22_500 for the two connection actions
-    assert len(text) + sum(len(t.description) for t in tools) < 24_000
+    # 005 raised it from 22_500 for the two connection actions; 008 from 24_000 for the request
+    # without a job and the connection list
+    assert len(text) + sum(len(t.description) for t in tools) < 27_000
     assert tools[0].parameters["type"] == "object"
