@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Loader2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, apiFetch } from '@/api/client'
 import type { components } from '@/api/schema'
@@ -53,6 +54,7 @@ export function CheckForUpdates() {
         type="button"
         variant="outline"
         disabled={running}
+        aria-busy={running}
         onClick={() =>
           start.mutate(undefined, {
             // a second press: show the check that runs, not an error
@@ -60,6 +62,7 @@ export function CheckForUpdates() {
           })
         }
       >
+        {running && <Loader2 aria-hidden className="motion-safe:animate-spin" />}
         Check for updates
       </Button>
       <p role="status" aria-live="polite" className="text-sm empty:hidden">

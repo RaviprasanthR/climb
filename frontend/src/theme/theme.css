@@ -938,17 +938,29 @@ body {
     /* the table's box ends above the chat button */
     padding-bottom: 3.5rem;
   }
+  /* the job lists may use a wide window: the page column grows past the usual 1440px */
+  .ht-page-column:has(.ht-fit-page) {
+    max-width: 105rem;
+  }
   .ht-fit-page .ht-table-scroll {
     flex: 0 1 auto;
     /* never squeezed so small that an opened row hides the rows after it */
     min-height: 28rem;
     overflow: auto;
+    /* the scrollbar runs beside the head row too: its strip takes the head's colour, so the head
+       reaches the box's rounded corner */
+    box-shadow: inset 0 var(--ht-thead-height) 0 0 var(--ht-raised);
   }
   .ht-fit-page .ht-table-scroll thead th {
     position: sticky;
     top: 0;
     z-index: 1;
+    box-sizing: border-box;
+    height: var(--ht-thead-height);
   }
+}
+:root {
+  --ht-thead-height: 2.75rem;
 }
 
 /* The Mikasa button: her face floats a few pixels and tilts hello under the pointer. Only the face

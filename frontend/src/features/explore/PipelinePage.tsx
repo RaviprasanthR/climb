@@ -123,12 +123,12 @@ function ResumeCell({ resume }: { resume: JobCard['resume'] }) {
   if (name === '') return <span className="text-muted-small">Not set</span>
   if (resume?.state !== 'removed')
     return (
-      <span title={name} className="block max-w-[12rem] truncate">
+      <span title={name} className="block max-w-[10rem] truncate">
         {name}
       </span>
     )
   return (
-    <span title={name} className="flex max-w-[14rem] items-baseline gap-1">
+    <span title={name} className="flex max-w-[12rem] items-baseline gap-1">
       <span className="min-w-0 truncate">{resume.name}</span>{' '}
       <span className="shrink-0 text-muted-small">(removed)</span>
     </span>
@@ -176,12 +176,12 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
             to={`/jobs/${job.id}`}
             title={job.title}
             onClick={(event) => event.stopPropagation()}
-            className="inline-block max-w-full align-top font-semibold text-link underline md:max-w-[18rem] md:truncate"
+            className="inline-block max-w-full align-top font-semibold text-link underline md:max-w-[18rem] xl:max-w-[14rem] min-[100rem]:max-w-[18rem] md:truncate"
           >
             {job.role}
           </Link>
         </td>
-        <td role="cell" data-label="Date" className="px-3 py-2">
+        <td role="cell" data-label="Date" className="whitespace-nowrap px-3 py-2">
           <span className="ht-figure">{formatDay(job.applied_on ?? job.inquired_on)}</span>
         </td>
         <td role="cell" data-label="Status" className="px-3 py-2">

@@ -70,10 +70,19 @@ describe('CheckForUpdates (007 US6)', () => {
     expect(screen.getByRole('button', { name: 'Check for updates' })).toBeDisabled()
   })
 
+  it('spins while a check runs, so it is plain that something is happening', async () => {
+    renderIt({ latest: { ...DONE, ended: null, started_at: new Date().toISOString() } })
+    const button = await screen.findByRole('button', { name: 'Check for updates' })
+    await waitFor(() => expect(button).toHaveAttribute('aria-busy', 'true'))
+    expect(button.querySelector('svg.motion-safe\\:animate-spin')).not.toBeNull()
+  })
+
   it('a check the server never closed does not lock the button for good', async () => {
     renderIt({ latest: { ...DONE, ended: null, started_at: '2026-01-01T00:00:00Z' } })
     expect((await screen.findByRole('status')).textContent).toMatch(/did not finish/)
-    expect(screen.getByRole('button', { name: 'Check for updates' })).toBeEnabled()
+    const button = screen.getByRole('button', { name: 'Check for updates' })
+    expect(button).toBeEnabled()
+    expect(button).not.toHaveAttribute('aria-busy', 'true')
   })
 
   it('says what the last check did in plain words', async () => {
