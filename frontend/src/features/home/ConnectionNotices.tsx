@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check, X } from "lucide-react";
 import { useState } from "react";
 import { ApiError, apiFetch } from "@/api/client";
 import type { components } from "@/api/schema";
@@ -6,9 +7,11 @@ import { useJobChoices } from "@/features/assistant/api";
 import { prepareMikasa } from "@/features/assistant/prepared";
 import { Button } from "@/components/ui/button";
 import { messageRequest } from "@/features/jobs/connectionsApi";
+import { forLabel } from "@/features/jobs/forLabel";
+import { localToday } from "@/features/jobs/connectionsApi";
+import { RecordOutsideRequestDialog } from "@/features/jobs/RecordOutsideRequestDialog";
 
 type Notice = components["schemas"]["NoticeOut"];
-type Connection = components["schemas"]["ConnectionOut"];
 type Acceptance = components["schemas"]["AcceptanceOut"];
 
 const KEY = ["connections", "notices"] as const;
@@ -19,12 +22,42 @@ function problem(error: unknown): string {
     : "That did not work. Please try again.";
 }
 
-const forJob = (c: Connection) => `${c.job.title} at ${c.job.company}`;
-
+const forJob = forLabel;
 
 function Unmatched({ acceptance, act }: { acceptance: Acceptance; act: Act }) {
   const jobs = useJobChoices(true);
   const [job, setJob] = useState("");
+  const [mode, setMode] = useState<"" | "job" | "outside">("");
+  if (mode === "outside")
+    return (
+      <RecordOutsideRequestDialog
+        today={localToday()}
+        acceptance={{ id: acceptance.id, name: acceptance.name }}
+        onDone={() => setMode("")}
+        onCancel={() => setMode("")}
+      />
+    );
+  if (mode === "")
+    return (
+      <span className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => setMode("job")}
+        >
+          A job in my list
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => setMode("outside")}
+        >
+          A post or posting
+        </Button>
+      </span>
+    );
   return (
     <span className="flex flex-wrap items-center gap-2">
       <select
@@ -43,7 +76,8 @@ function Unmatched({ acceptance, act }: { acceptance: Acceptance; act: Act }) {
       <Button
         type="button"
         size="sm"
-        variant="outline"
+        aria-label="Record"
+        title="Record"
         disabled={job === ""}
         onClick={() =>
           act({
@@ -52,7 +86,17 @@ function Unmatched({ acceptance, act }: { acceptance: Acceptance; act: Act }) {
           })
         }
       >
-        Record it
+        <Check aria-hidden="true" />
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="ghost"
+        aria-label="Cancel"
+        title="Cancel"
+        onClick={() => setMode("")}
+      >
+        <X aria-hidden="true" />
       </Button>
     </span>
   );
@@ -229,7 +273,7 @@ export function ConnectionNotices() {
                 {a.headline ? ` (${a.headline})` : ""}:{" "}
                 {a.outcome === "ambiguous"
                   ? "which request was it?"
-                  : "record it for a job?"}
+                  : "record it for a job, a post or a posting?"}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 {a.outcome === "ambiguous" ? (

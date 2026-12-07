@@ -120,7 +120,7 @@ test('SC001_gmail_alerts_journey', async ({ page, request }) => {
   await page.getByRole('button', { name: 'Check job-alert mail' }).click()
   await expect(page.getByText('Mail check finished.')).toBeVisible({ timeout: 120_000 })
   await expect.poll(async () => (await pipeline()).length).toBe(3)
-  await page.goto('/')
+  await page.goto('/actions') // notices live in the Actions tab
   await page.getByRole('button', { name: '3 updates from email' }).click()
   await expect(page.getByText('Acme, Software Engineer: added to In pipeline')).toBeVisible()
   await page.getByRole('button', { name: 'Undo' }).first().click()

@@ -74,16 +74,11 @@ function renderPage(initial?: unknown[], summary: unknown = SUMMARY) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('PipelinePage', () => {
-  it('test_FR018_a_connections_tab_inside_in_pipeline', async () => {
-    const calls = renderPage()
+  it('test_FR018_connection_requests_moved_to_the_actions_tab', async () => {
+    renderPage()
     expect(await screen.findByRole('table', { name: 'Pipeline jobs' })).toBeVisible()
-    expect(screen.getByRole('tab', { name: 'Jobs', selected: true })).toBeVisible()
-
-    await userEvent.click(screen.getByRole('tab', { name: 'Connections' }))
-
-    expect(await screen.findByText('No connection requests recorded yet.')).toBeVisible()
-    expect(screen.queryByRole('table', { name: 'Pipeline jobs' })).toBeNull()
-    expect(calls.some((c) => c.path === '/connections')).toBe(true)
+    expect(screen.queryByRole('tab', { name: 'Connections' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Actions' })).toHaveAttribute('href', '/actions')
   })
 
   it('test_FR023a_pipeline_overview_beside_the_table', async () => {
@@ -533,7 +528,7 @@ describe('PipelinePage', () => {
     expect(pipeline).toHaveAttribute('aria-current', 'page')
   })
 
-  it('the tabs read In pipeline first, then Explore', async () => {
+  it('the tabs read In pipeline first, then Explore, then Actions', async () => {
     renderPage()
 
     const tabs = await screen.findByRole('navigation', { name: 'Jobs tabs' })
@@ -542,7 +537,7 @@ describe('PipelinePage', () => {
       within(tabs)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['In pipeline', 'Explore'])
+    ).toEqual(['In pipeline', 'Explore', 'Actions'])
   })
 
   it('US1 AS5 empty pipeline message', async () => {

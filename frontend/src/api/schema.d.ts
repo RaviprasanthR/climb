@@ -533,11 +533,17 @@ export interface paths {
         };
         /**
          * All Connections
-         * @description Every recorded request across jobs, newest first, for the Connections tab (FR-018).
+         * @description Every recorded request, newest first, for the Connections tab (FR-018). ``kind`` is its
+         *     reason: a listed job, a post or a posting (008 FR-015).
          */
         get: operations["all_connections_api_v1_connections_get"];
         put?: never;
-        post?: never;
+        /**
+         * Record Outside
+         * @description The person sent a request because of a LinkedIn post or a job posting outside the
+         *     list; record it (008 FR-001). No job, company or contact is created.
+         */
+        post: operations["record_outside_api_v1_connections_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -593,6 +599,27 @@ export interface paths {
         get: operations["notices_api_v1_connections_notices_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connections/{request_id}/attach": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Attach
+         * @description Put a request for a post or posting on a listed job later (008 FR-017); Undo for 7
+         *     days returns it.
+         */
+        post: operations["attach_api_v1_connections__request_id__attach_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -667,7 +694,8 @@ export interface paths {
         put?: never;
         /**
          * Undo Change
-         * @description Undo the request's last status change (FR-006).
+         * @description Undo the request's last status change (FR-006). A request without a job that has no
+         *     status change left is removed with its recording: 204 (008 FR-008).
          */
         post: operations["undo_change_api_v1_connections__request_id__undo_post"];
         delete?: never;
@@ -2406,6 +2434,11 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** AttachIn */
+        AttachIn: {
+            /** Job Ref */
+            job_ref: string;
+        };
         /** AuthorizeModel */
         AuthorizeModel: {
             /** Authorize Url */
@@ -2668,7 +2701,7 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            job: components["schemas"]["JobOut"];
+            job: components["schemas"]["JobOut"] | null;
             /**
              * Last Change On
              * Format: date
@@ -2676,16 +2709,25 @@ export interface components {
             last_change_on: string;
             /** Messaged On */
             messaged_on: string | null;
+            /** Note */
+            note: string | null;
+            /** Outreach Record Id */
+            outreach_record_id: string | null;
             /**
-             * Outreach Record Id
-             * Format: uuid
+             * Reason
+             * @enum {string}
              */
-            outreach_record_id: string;
+            reason: "job" | "post" | "posting";
+            /** Recipient Profile Link */
+            recipient_profile_link: string | null;
+            /** Recipient Role */
+            recipient_role: string | null;
             /**
              * Sent On
              * Format: date
              */
             sent_on: string;
+            source: components["schemas"]["climb__connections__api__connections__SourceOut"] | null;
             /**
              * Status
              * @enum {string}
@@ -3737,6 +3779,48 @@ export interface components {
             /** Undone */
             undone: boolean;
         };
+        /**
+         * OutsideIn
+         * @description A request for a post or a posting; the rules (and the limits) are in ``reasons.py``.
+         */
+        OutsideIn: {
+            /** Note */
+            note?: string | null;
+            /** Reason */
+            reason: string;
+            /** Recipient Name */
+            recipient_name?: string | null;
+            /** Recipient Profile Link */
+            recipient_profile_link?: string | null;
+            /** Recipient Role */
+            recipient_role?: string | null;
+            /** Sent On */
+            sent_on?: string | null;
+            /** Source Company */
+            source_company?: string | null;
+            /** Source Link */
+            source_link?: string | null;
+            /** Source Title */
+            source_title?: string | null;
+        };
+        /**
+         * OutsideResolveIn
+         * @description The rest of a request without a job; the name and profile link come from the email.
+         */
+        OutsideResolveIn: {
+            /** Note */
+            note?: string | null;
+            /** Reason */
+            reason: string;
+            /** Recipient Role */
+            recipient_role?: string | null;
+            /** Source Company */
+            source_company?: string | null;
+            /** Source Link */
+            source_link?: string | null;
+            /** Source Title */
+            source_title?: string | null;
+        };
         /** PasteOut */
         PasteOut: {
             /** Applied On */
@@ -4229,6 +4313,7 @@ export interface components {
             /** Job Ref */
             job_ref?: string | null;
             new_contact?: components["schemas"]["ConnectionNewContactIn"] | null;
+            outside?: components["schemas"]["OutsideResolveIn"] | null;
         };
         /** Resolved */
         Resolved: {
@@ -5037,13 +5122,22 @@ export interface components {
             /** Sent */
             sent: boolean;
         };
+        /** SourceOut */
+        climb__connections__api__connections__SourceOut: {
+            /** Company */
+            company: string | null;
+            /** Link */
+            link: string;
+            /** Title */
+            title: string | null;
+        };
         /** StatusIn */
         climb__connections__api__connections__StatusIn: {
             /**
              * Status
              * @enum {string}
              */
-            status: "accepted" | "gave_up";
+            status: "accepted" | "messaged" | "gave_up";
         };
         /** SentIn */
         climb__drafts__api__drafts__SentIn: {
@@ -6273,6 +6367,7 @@ export interface operations {
         parameters: {
             query?: {
                 status?: ("pending" | "accepted" | "messaged" | "gave_up") | null;
+                kind?: ("job" | "post" | "posting") | null;
             };
             header?: never;
             path?: never;
@@ -6287,6 +6382,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ConnectionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_outside_api_v1_connections_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutsideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"];
                 };
             };
             /** @description Validation Error */
@@ -6380,6 +6508,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NoticeOut"][];
+                };
+            };
+        };
+    };
+    attach_api_v1_connections__request_id__attach_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -6502,6 +6665,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ConnectionOut"];
                 };
+            };
+            /** @description The request was removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

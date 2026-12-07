@@ -136,7 +136,7 @@ test('US2_acceptance_email_to_messaged', async ({ page, request }) => {
   await expect(page.getByText('Mail check finished.')).toBeVisible({ timeout: 120_000 })
 
   // The request is Accepted and Home asks about the message.
-  await page.goto('/')
+  await page.goto('/actions')
   const notices = page.getByRole('region', { name: 'Connection requests' })
   await expect(notices).toContainText('Dana Fernandes accepted your connection request')
   await notices.getByRole('button', { name: 'Write the message' }).click()

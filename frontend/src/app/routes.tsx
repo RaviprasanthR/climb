@@ -1,5 +1,6 @@
 import { Navigate, type RouteObject } from 'react-router'
 import {
+  ActionsPage,
   CompaniesPage,
   ExplorePage,
   JobDetailPage,
@@ -32,6 +33,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: '/', element: <PipelinePage /> },
           { path: '/explore', element: <ExplorePage /> },
+          { path: '/actions', element: <ActionsPage /> },
           { path: '/pipeline', element: <Navigate to="/" replace /> },
           { path: '/applied', element: <Navigate to="/" replace /> },
           {

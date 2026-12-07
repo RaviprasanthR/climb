@@ -7,7 +7,7 @@ import { AppName } from '@/components/AppName'
 import { cn } from '@/lib/utils'
 
 const sections = [
-  { to: '/', label: 'Jobs', end: true, Icon: Briefcase, also: ['/explore'] },
+  { to: '/', label: 'Jobs', end: true, Icon: Briefcase, also: ['/explore', '/actions'] },
   { to: '/companies', label: 'Companies', end: false, Icon: Building2 },
   { to: '/profile', label: 'Profile', end: false, Icon: User },
   { to: '/settings', label: 'Settings', end: false, Icon: Settings },
@@ -38,9 +38,7 @@ export function Shell() {
                 className={cn(
                   'ht-nav-link group relative flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1 text-xs font-medium transition-colors duration-[var(--ht-dur-fast)]',
                   'md:flex-none md:flex-row md:gap-2 md:px-3 md:py-2 md:text-sm',
-                  active
-                    ? 'text-link md:text-foreground'
-                    : 'text-muted-foreground hover:text-link',
+                  active ? 'text-link md:text-foreground' : 'text-muted-foreground hover:text-link',
                 )}
               >
                 <Icon

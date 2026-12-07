@@ -10,14 +10,16 @@ import {
 /** The next sensible steps for one request, the same on the job page and the Connections tab
  * (005 FR-009, FR-018, FR-019). Climb never sends; these only note what the person did. */
 export function ConnectionActions({ item, now }: { item: Connection; now: number }) {
-  const jobId = item.job.ref.replace(/^job:/, '')
+  const jobId = item.job?.ref.replace(/^job:/, '') ?? ''
   const undo = useUndoRecording(jobId)
   const change = useConnectionChange(jobId)
   const busy = undo.isPending || change.isPending
   const error = undo.error ?? change.error
-  const setStatus = (status: 'accepted' | 'gave_up') =>
+  const setStatus = (status: 'accepted' | 'messaged' | 'gave_up') =>
     change.mutate({ id: item.id, path: 'status', json: { status } })
   const open = item.status === 'pending' || item.status === 'accepted'
+  // a request without a job has no recorded message to move it, so the person says it (008)
+  const outside = item.job === null
 
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
@@ -42,6 +44,17 @@ export function ConnectionActions({ item, now }: { item: Connection; now: number
           Write the message
         </Button>
       )}
+      {item.status === 'accepted' && outside && (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          onClick={() => setStatus('messaged')}
+        >
+          I sent the message
+        </Button>
+      )}
       {open && (
         <Button
           type="button"
@@ -55,14 +68,14 @@ export function ConnectionActions({ item, now }: { item: Connection; now: number
       )}
       {/* Pending: Undo removes the recording (004); Accepted or Gave up: Undo the change.
           Messaged is undone with its message in the outreach history. */}
-      {item.status !== 'messaged' && item.undo_until && Date.parse(item.undo_until) > now && (
+      {(item.status !== 'messaged' || outside) && item.undo_until && Date.parse(item.undo_until) > now && (
         <Button
           type="button"
           size="sm"
           variant="ghost"
           disabled={busy}
           onClick={() =>
-            item.status === 'pending'
+            item.status === 'pending' && item.outreach_record_id
               ? undo.mutate(item.outreach_record_id)
               : change.mutate({ id: item.id, path: 'undo' })
           }
