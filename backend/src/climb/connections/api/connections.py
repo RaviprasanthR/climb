@@ -175,7 +175,7 @@ class OutsideIn(BaseModel):
     source_link: str | None = Field(default=None, max_length=10_000)
     source_title: str | None = Field(default=None, max_length=5_000)
     source_company: str | None = Field(default=None, max_length=5_000)
-    note: str | None = Field(default=None, max_length=5_000)
+    note: str | None = Field(default=None, max_length=10_000)  # the 5000 rule answers too_long
     sent_on: date | None = None
 
 
@@ -213,7 +213,7 @@ class OutsideResolveIn(BaseModel):
     source_title: str | None = Field(default=None, max_length=5_000)
     source_company: str | None = Field(default=None, max_length=5_000)
     recipient_role: str | None = Field(default=None, max_length=5_000)
-    note: str | None = Field(default=None, max_length=5_000)
+    note: str | None = Field(default=None, max_length=10_000)  # the 5000 rule answers too_long
 
 
 class ResolveIn(BaseModel):

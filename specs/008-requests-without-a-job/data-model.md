@@ -15,7 +15,7 @@ One table changes: `connection_requests` (005, migration `0031`), by migration `
 | `source_link` | NEW, text, NULL | the post or posting link; at most 2000 characters |
 | `source_title` | NEW, text, NULL | the posting's job title; at most 200 characters |
 | `source_company` | NEW, text, NULL | the posting's company (or, for a post, the poster's company); at most 120 characters |
-| `note` | NEW, text, NULL | the person's own note; at most 500 characters |
+| `note` | NEW, text, NULL | the person's own note; at most 5000 characters (500 in 0037; 0038 raised it so a whole pasted post fits) |
 | `recipient_key` | NEW, text, NULL | `name_key(contact_name)`; set for reasons `post` and `posting` |
 | `source_key` | NEW, text, NULL | `link_key(source_link)`; set for reasons `post` and `posting` |
 | `recording_undo_until` | NEW, timestamptz, NULL | the 7-day Undo of the recording itself, for a request without a job |

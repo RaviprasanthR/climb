@@ -109,7 +109,7 @@ class OutsideRequestArgs(BaseModel):
     source_company: str | None = Field(None, max_length=500, description="Posting: the company")
     recipient_role: str | None = Field(None, max_length=500)
     recipient_profile_link: str | None = Field(None, max_length=1_000)
-    note: str | None = Field(None, max_length=1_000)
+    note: str | None = Field(None, max_length=5_000)
     sent_on: date | None = Field(None, description="If not today")
 
 
@@ -206,7 +206,7 @@ async def list_connections(ctx: ActionContext, args: ListConnectionsArgs) -> Rea
                     "link": bounded(v.source_link, 500).text,
                     "title": bounded(v.source_title or "", 200).text or None,
                     "company": bounded(v.source_company or "", 120).text or None,
-                    "note": bounded(v.note or "", 500).text or None,
+                    "note": bounded(v.note or "", 5000).text or None,
                 }
                 if v.source_link
                 else {}

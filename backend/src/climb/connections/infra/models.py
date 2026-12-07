@@ -34,7 +34,7 @@ LENGTHS = {  # 008 data-model.md
     "source_link": 2000,
     "source_title": 200,
     "source_company": 120,
-    "note": 500,
+    "note": 5000,  # 0038
 }
 OUTCOMES = ("matched", "ambiguous", "unmatched", "resolved", "dismissed")
 STATUS_DATES = (

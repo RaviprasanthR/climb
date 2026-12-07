@@ -473,7 +473,8 @@ async def _checked_against_profile(
     """The held text if the profile backs it; else one rewrite; else the claim is left out."""
     text = "".join(turn.buffered)
     context = "\n".join(turn.context)
-    unbacked = await deps.claims.unbacked(text, context)
+    typed = next((m.text for m in reversed(messages) if m.role == "person"), "")
+    unbacked = await deps.claims.unbacked(text, context, typed)
     if not unbacked:
         return text
     messages.append(
@@ -491,7 +492,7 @@ async def _checked_against_profile(
             if isinstance(e, TextDelta)
         ]
     )
-    if rewrite and not await deps.claims.unbacked(rewrite, context):
+    if rewrite and not await deps.claims.unbacked(rewrite, context, typed):
         return rewrite
     log.warning("Mikasa reply: unbacked profile claims remained after one rewrite")
     return UNBACKED_TEXT

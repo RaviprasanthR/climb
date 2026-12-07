@@ -130,8 +130,8 @@ export function RecordOutsideRequestDialog({
         <span>Note (optional)</span>
         <textarea
           className={INPUT}
-          rows={2}
-          maxLength={500}
+          rows={4}
+          maxLength={5000}
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />

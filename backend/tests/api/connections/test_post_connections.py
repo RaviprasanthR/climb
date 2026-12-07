@@ -47,7 +47,7 @@ async def test_FR004_refusals_are_plain(env: Env) -> None:
 
     assert await post(source_link="javascript:alert(1)") == (422, "invalid_link")
     assert await post(source_link="https://x.example/" + "a" * 2000) == (422, "invalid_link")
-    assert await post(note="x" * 501) == (422, "too_long")
+    assert await post(note="x" * 5001) == (422, "too_long")
     assert await post(recipient_name="") == (422, "missing_field")
     assert await post(sent_on="2026-12-04") == (422, "date_in_future")  # the fake clock is 12-03
     assert await post(reason="job") == (422, "invalid_reason")

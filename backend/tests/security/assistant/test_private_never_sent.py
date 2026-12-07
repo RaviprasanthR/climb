@@ -48,7 +48,7 @@ PLANTED = (
 
 
 class NoClaims:
-    async def unbacked(self, text: str, context: str) -> list[str]:
+    async def unbacked(self, text: str, context: str, names: str = "") -> list[str]:
         return []
 
 

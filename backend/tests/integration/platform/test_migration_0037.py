@@ -126,7 +126,7 @@ def test_FR001_FR002_FR005_constraints_tie_each_reason_to_its_fields(
             {"skey": None},
             {"reason": "posting"},  # a posting needs title and company
             {"reason": "posting", "title": "Engineer"},
-            {"note": "x" * 501},
+            {"note": "x" * 5001},  # 0038: a whole pasted post fits
             {"link": "https://x.example/" + "a" * 2000, "skey": "other"},
         ):
             _rejects(engine, bad)

@@ -87,7 +87,7 @@ def test_FR004_link_is_capped_at_2000_characters() -> None:
         ("recipient_name", 200),
         ("recipient_role", 120),
         ("source_company", 120),
-        ("note", 500),
+        ("note", 5000),
     ],
 )
 def test_FR004_too_long_names_the_field(field: str, limit: int) -> None:

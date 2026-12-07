@@ -25,7 +25,7 @@ LIMITS: Final = {
     "source_link": 2_000,
     "source_title": 200,
     "source_company": 120,
-    "note": 500,
+    "note": 5000,  # a whole pasted LinkedIn post (0038)
 }
 _SPACE: Final = re.compile(r"\s")
 

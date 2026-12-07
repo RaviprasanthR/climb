@@ -645,7 +645,7 @@ class ProfileClaims:
         self._tech_terms = tech_terms
         self._today = today
 
-    async def unbacked(self, text: str, context: str) -> list[str]:
+    async def unbacked(self, text: str, context: str, names: str = "") -> list[str]:
         profile = await self._profiles.current()
         if profile is None:
             return []  # nothing to claim from; the prompt says so instead
@@ -655,7 +655,7 @@ class ProfileClaims:
             [],
             drafting_facts(view),
             tech_terms=self._tech_terms,
-            allowed_names=allowed_names(view, "", ""),
+            allowed_names=[*allowed_names(view, "", ""), _TOKEN.sub(" ", names)],
             years=years_of_experience(view, self._today()),
             context=_TOKEN.sub(" ", context),
         )
