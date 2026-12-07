@@ -11,7 +11,7 @@ from functools import wraps
 from pathlib import Path
 from uuid import UUID
 
-from sqlalchemy import and_, delete, or_, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -42,6 +42,7 @@ from climb.mail.domain.confirmations.readers import VIA_OF_PLATFORM
 from climb.mail.domain.links import clean_link
 from climb.mail.domain.senders import window_start
 from climb.mail.domain.updates.shape import subject_shape
+from climb.mail.domain.updates.subject import thread_subject
 from climb.mail.infra.fake_gmail import FakeGmail
 from climb.mail.infra.fake_google import FakeGoogle
 from climb.mail.infra.gmail_client import GmailClient, GmailProfile
@@ -71,6 +72,7 @@ from climb.search.application.applications import (
     ApplicationInput,
     ApplicationOutcome,
     ChangedSinceError,
+    KnownJob,
     record_application,
     resolve_application,
     undo_application,
@@ -518,6 +520,35 @@ def _settle(row: ApplicationReadingRow, outcome: UpdateOutcome) -> None:
         row.before = {"candidates": row.candidates}
 
 
+async def _thread_job(
+    session: AsyncSession, email: ReadEmail, store: MailUpdatesStore
+) -> tuple[KnownJob | None, int | None]:
+    """The job the latest earlier email of the same thread was put on (not undone), and the round
+    number that email gave: same sender, same subject once reply, forward and reminder marks are
+    off."""
+    if not email.subject:
+        return None, None
+    wanted = thread_subject(email.subject)
+    earlier = await session.execute(
+        select(
+            ApplicationReadingRow.subject,
+            ApplicationReadingRow.job_id,
+            ApplicationReadingRow.round_number,
+        )
+        .where(
+            func.lower(ApplicationReadingRow.sender) == email.sender.lower(),
+            ApplicationReadingRow.job_id.is_not(None),
+            ApplicationReadingRow.undone_at.is_(None),
+            ApplicationReadingRow.subject.is_not(None),
+        )
+        .order_by(ApplicationReadingRow.received_at.desc())
+    )
+    for subject, job_id, round_number in earlier:
+        if subject and job_id and thread_subject(subject) == wanted:
+            return await store.get(job_id), round_number
+    return None, None
+
+
 @_race_safe(0)
 async def record_update(
     session: AsyncSession, email: ReadEmail, mail_check_id: UUID, now: datetime
@@ -554,19 +585,23 @@ async def record_update(
     await session.flush()  # the reading's id marks the rounds it adds
     if update.kind != "update" or update.event is None:
         return 0
+    store = MailUpdatesStore(session)
+    thread_job, thread_round = await _thread_job(session, email, store)
     outcome = await apply_update(
-        MailUpdatesStore(session),
+        store,
         JobUpdate(
             event=update.event,
             company=update.company,
             role=update.role,
             sent_on=email.received_at.date(),
-            round_number=update.round_number,
+            # a reminder repeats the round its thread already gave: the same round, not a new one
+            round_number=None if update.round_number == thread_round else update.round_number,
             interview_at=update.interview_at,
             applied_via=VIA_OF_PLATFORM.get(email.site or "", "other_site"),
         ),
         now,
         reading_id=row.id,
+        thread_job=thread_job,
     )
     _settle(row, outcome)
     if update.event == "applied":  # 004's Undo of an applied job reads these two

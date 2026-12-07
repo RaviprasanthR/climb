@@ -14,3 +14,12 @@ _MARKS: Final = re.compile(r"^(?:(?:re|fwd?|aw)\s*:\s*)+", re.IGNORECASE)
 
 def clean_subject(subject: str) -> str:
     return _MARKS.sub("", clean(subject))[:SUBJECT_MAX].strip()
+
+
+_THREAD_MARKS: Final = re.compile(r"^(?:(?:re|fwd?|aw|(?:gentle\s+)?reminder)\s*:\s*)+", re.I)
+
+
+def thread_subject(subject: str) -> str:
+    """The subject every email of one thread shares: no reply, forward or reminder marks, one
+    line, case folded ("Reminder : Next round" and "RE: next round" are the same)."""
+    return " ".join(_THREAD_MARKS.sub("", clean(subject)).split()).casefold()
