@@ -134,3 +134,18 @@ def test_SC004_seeded_fabrications_all_caught(text: str) -> None:
 def test_SC004_a_true_statement_passes() -> None:
     text = "I build Python APIs at Northwind Labs and moved a PostgreSQL schema to partitions."
     assert problems(text, cited=(f"{EXP_A}:role", "skill:python")) == []
+
+
+def test_008_a_name_the_person_typed_may_be_used_but_not_a_number() -> None:
+    """Mikasa's check passes the person's own message as an allowed name (ProfileClaims)."""
+    typed = "Write a short LinkedIn message to Dana Fernandes, who accepted my request."
+    text = "Hi Dana, thanks for connecting. I led 42 releases at Acme."
+    found = check_text(
+        text,
+        (),
+        FACTS,
+        tech_terms=TECH_TERMS,
+        allowed_names=(*NAMES, typed),
+        years=7,
+    )
+    assert [p.code for p in found] == ["number"]  # "Dana" passes, the invented 42 does not

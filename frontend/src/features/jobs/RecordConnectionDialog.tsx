@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { ApiError } from '@/api/client'
 import { Button } from '@/components/ui/button'
@@ -135,11 +136,24 @@ export function RecordConnectionDialog({
         </div>
       )}
       <div className="flex gap-2">
-        <Button type="submit" size="sm" disabled={!ready || !sentOn || save.isPending}>
-          Record
+        <Button
+          type="submit"
+          size="sm"
+          aria-label="Record"
+          title="Record"
+          disabled={!ready || !sentOn || save.isPending}
+        >
+          <Check aria-hidden="true" />
         </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-          Cancel
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          aria-label="Cancel"
+          title="Cancel"
+          onClick={onCancel}
+        >
+          <X aria-hidden="true" />
         </Button>
       </div>
     </form>

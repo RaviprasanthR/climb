@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { CompaniesPage } from '@/features/companies/CompaniesPage'
+import { ActionsPage } from '@/features/explore/ActionsPage'
 import { ExplorePage } from '@/features/explore/ExplorePage'
 import { PipelinePage } from '@/features/explore/PipelinePage'
 import { RunSummaryPage } from '@/features/explore/RunSummaryPage'
@@ -35,6 +36,7 @@ export const NotFoundPage = () => <Page title="Page not found" />
 
 export {
   CompaniesPage,
+  ActionsPage,
   ExplorePage,
   JobDetailPage,
   TailoredResumePage,

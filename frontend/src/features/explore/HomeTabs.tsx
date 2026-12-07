@@ -1,11 +1,18 @@
 import { PageTabs } from '@/components/PageTabs'
+import { useTabDots } from './tabDots'
 
-const TABS = [
-  { to: '/', label: 'In pipeline' },
-  { to: '/explore', label: 'Explore' },
-]
-
-/** The two tabs of Jobs: the jobs already applied to or asked about (the default), and new jobs to look at. */
+/** The tabs of Jobs: the jobs already applied to or asked about (the default), new jobs to look
+ * at, and the things waiting for the person. A red dot marks a tab with something new. */
 export function HomeTabs() {
-  return <PageTabs label="Jobs tabs" tabs={TABS} />
+  const dots = useTabDots()
+  return (
+    <PageTabs
+      label="Jobs tabs"
+      tabs={[
+        { to: '/', label: 'In pipeline', dot: dots.pipeline },
+        { to: '/explore', label: 'Explore', dot: dots.explore },
+        { to: '/actions', label: 'Actions', dot: dots.actions },
+      ]}
+    />
+  )
 }

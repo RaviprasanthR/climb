@@ -12,7 +12,7 @@ from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -25,13 +25,16 @@ from climb.connections.application.notices import (
     dismiss,
     list_notices,
     resolve_for_job,
+    resolve_for_outside,
     resolve_with_candidate,
 )
 from climb.connections.application.requests import (
     ConnectionView,
     RequestError,
     RequestStore,
+    attach_to_job,
     keep_waiting,
+    record_outside_request,
     record_request,
     set_status,
     undo,
@@ -41,6 +44,7 @@ from climb.platform.clock import ClockPort, SystemClock
 from climb.platform.web.problems import ProblemError
 
 Status = Literal["pending", "accepted", "messaged", "gave_up"]
+Reason = Literal["job", "post", "posting"]
 _STATUS = {
     "not_found": 404,
     "company_not_listed": 409,
@@ -51,6 +55,8 @@ _STATUS = {
     "not_allowed": 409,
     "nothing_to_undo": 409,
     "undo_expired": 409,
+    "use_recorded_message": 409,
+    "not_outside": 409,
     "invalid_kind": 422,
 }
 
@@ -97,9 +103,20 @@ class ConnectionContactOut(BaseModel):
     linkedin_url: str | None
 
 
+class SourceOut(BaseModel):
+    link: str
+    title: str | None
+    company: str | None
+
+
 class ConnectionOut(BaseModel):
     id: UUID
-    job: JobOut
+    reason: Reason
+    job: JobOut | None  # only for a request for a listed job (008)
+    source: SourceOut | None  # only for a post or a posting
+    recipient_role: str | None
+    recipient_profile_link: str | None
+    note: str | None
     contact: ConnectionContactOut | None
     contact_name: str
     sent_on: date
@@ -110,14 +127,23 @@ class ConnectionOut(BaseModel):
     last_change_on: date
     days_since_change: int
     undo_until: datetime | None
-    outreach_record_id: UUID
+    outreach_record_id: UUID | None
 
 
 def connection_out(view: ConnectionView, today: date) -> ConnectionOut:
     changed = view.last_change_on
     return ConnectionOut(
         id=view.id,
-        job=JobOut(ref=f"job:{view.job_id}", title=view.job_title, company=view.company),
+        reason=view.reason,
+        job=None
+        if view.job_id is None or view.job_title is None or view.company is None
+        else JobOut(ref=f"job:{view.job_id}", title=view.job_title, company=view.company),
+        source=None
+        if view.source_link is None
+        else SourceOut(link=view.source_link, title=view.source_title, company=view.source_company),
+        recipient_role=view.recipient_role,
+        recipient_profile_link=view.recipient_profile_link,
+        note=view.note,
         contact=None
         if view.contact is None
         else ConnectionContactOut(
@@ -139,6 +165,20 @@ def connection_out(view: ConnectionView, today: date) -> ConnectionOut:
     )
 
 
+class OutsideIn(BaseModel):
+    """A request for a post or a posting; the rules (and the limits) are in ``reasons.py``."""
+
+    reason: str = Field(max_length=20)
+    recipient_name: str | None = Field(default=None, max_length=5_000)
+    recipient_role: str | None = Field(default=None, max_length=5_000)
+    recipient_profile_link: str | None = Field(default=None, max_length=5_000)
+    source_link: str | None = Field(default=None, max_length=10_000)
+    source_title: str | None = Field(default=None, max_length=5_000)
+    source_company: str | None = Field(default=None, max_length=5_000)
+    note: str | None = Field(default=None, max_length=10_000)  # the 5000 rule answers too_long
+    sent_on: date | None = None
+
+
 class AcceptanceOut(BaseModel):
     id: UUID
     name: str
@@ -153,15 +193,31 @@ class NoticeOut(BaseModel):
     acceptance: AcceptanceOut | None
 
 
+class AttachIn(BaseModel):
+    job_ref: str = Field(max_length=60)
+
+
 class StatusIn(BaseModel):
-    status: Literal["accepted", "gave_up"]
+    status: Literal["accepted", "messaged", "gave_up"]
 
 
 class AnsweredIn(BaseModel):
     kind: Literal["accepted", "accepted_stale"]
 
 
+class OutsideResolveIn(BaseModel):
+    """The rest of a request without a job; the name and profile link come from the email."""
+
+    reason: str = Field(max_length=20)
+    source_link: str | None = Field(default=None, max_length=10_000)
+    source_title: str | None = Field(default=None, max_length=5_000)
+    source_company: str | None = Field(default=None, max_length=5_000)
+    recipient_role: str | None = Field(default=None, max_length=5_000)
+    note: str | None = Field(default=None, max_length=10_000)  # the 5000 rule answers too_long
+
+
 class ResolveIn(BaseModel):
+    outside: OutsideResolveIn | None = None
     connection_id: UUID | None = None
     job_ref: str | None = Field(default=None, max_length=60)
     contact_ref: str | None = Field(default=None, max_length=60)
@@ -213,6 +269,8 @@ def _contact_id(ref: str) -> UUID:
 
 def _problem(error: RequestError) -> ProblemError:
     extra: dict[str, str] = {}
+    if error.field is not None:
+        extra["field"] = error.field
     if error.ref is not None:
         key, prefix = (
             ("contact_ref", "contact:") if error.reason == "same_name_contact" else ("id", "")
@@ -256,6 +314,26 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
             id=done.id, status="pending", job_state=done.job_state, undo_until=done.undo_until
         )
 
+    @router.post("/connections", status_code=201)
+    async def record_outside(body: OutsideIn) -> ConnectionOut:
+        """The person sent a request because of a LinkedIn post or a job posting outside the
+        list; record it (008 FR-001). No job, company or contact is created."""
+        now = deps.clock.now()
+        async with deps.sessions() as session:
+            try:
+                done = await record_outside_request(
+                    deps.store(session),
+                    today=now.date(),
+                    now=now,
+                    **body.model_dump(),
+                )
+            except RequestError as error:
+                raise _problem(error) from error
+            view = await deps.notices(session).view(done.id)
+            await session.commit()
+        assert view is not None
+        return connection_out(view, now.date())
+
     @router.get("/jobs/{job_id}/connections")
     async def for_job(job_id: UUID) -> list[ConnectionOut]:
         async with deps.sessions() as session:
@@ -266,10 +344,13 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
         return [connection_out(view, today) for view in views]
 
     @router.get("/connections")
-    async def all_connections(status: Status | None = None) -> list[ConnectionOut]:
-        """Every recorded request across jobs, newest first, for the Connections tab (FR-018)."""
+    async def all_connections(
+        status: Status | None = None, kind: Reason | None = None
+    ) -> list[ConnectionOut]:
+        """Every recorded request, newest first, for the Connections tab (FR-018). ``kind`` is its
+        reason: a listed job, a post or a posting (008 FR-015)."""
         async with deps.sessions() as session:
-            views = await deps.store(session).views(status)
+            views = await deps.store(session).views(status, kind)
         today = deps.clock.now().date()
         return [connection_out(view, today) for view in views]
 
@@ -292,6 +373,22 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
             await session.commit()
         return connection_out(view, now.date())
 
+    @router.post("/connections/{request_id}/attach")
+    async def attach(request_id: UUID, body: AttachIn) -> ConnectionOut:
+        """Put a request for a post or posting on a listed job later (008 FR-017); Undo for 7
+        days returns it."""
+        now = deps.clock.now()
+        job_id = _job_id(body.job_ref)
+        async with deps.sessions() as session:
+            try:
+                view = await attach_to_job(
+                    deps.notices(session), deps.sent(session), request_id, job_id, now
+                )
+            except RequestError as error:
+                raise _problem(error) from error
+            await session.commit()
+        return connection_out(view, now.date())
+
     @router.post("/connections/{request_id}/keep-waiting")
     async def keep_waiting_on(request_id: UUID) -> ConnectionOut:
         """Hide the waiting notice for another 7 days (FR-015)."""
@@ -304,9 +401,14 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
             await session.commit()
         return connection_out(view, today)
 
-    @router.post("/connections/{request_id}/undo")
-    async def undo_change(request_id: UUID) -> ConnectionOut:
-        """Undo the request's last status change (FR-006)."""
+    @router.post(
+        "/connections/{request_id}/undo",
+        response_model=None,
+        responses={200: {"model": ConnectionOut}, 204: {"description": "The request was removed."}},
+    )
+    async def undo_change(request_id: UUID) -> ConnectionOut | Response:
+        """Undo the request's last status change (FR-006). A request without a job that has no
+        status change left is removed with its recording: 204 (008 FR-008)."""
         now = deps.clock.now()
         async with deps.sessions() as session:
             try:
@@ -314,6 +416,8 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
             except RequestError as error:
                 raise _problem(error) from error
             await session.commit()
+        if view is None:
+            return Response(status_code=204)
         return connection_out(view, now.date())
 
     @router.post("/connections/{request_id}/notice-answered", status_code=204)
@@ -329,8 +433,11 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
     async def resolve(acceptance_id: UUID, body: ResolveIn) -> ConnectionOut:
         """Settle an acceptance the check could not match: pick the request it was for, or record
         it for a job (FR-011). The request becomes Accepted on the email's date."""
-        if (body.connection_id is None) == (body.job_ref is None):
-            raise ProblemError(422, "Pick a request or a job.", reason="connection_or_job")
+        chosen = [x for x in (body.connection_id, body.job_ref, body.outside) if x is not None]
+        if len(chosen) != 1:
+            raise ProblemError(
+                422, "Pick a request, a job, or a post or posting.", reason="one_of_required"
+            )
         now = deps.clock.now()
         async with deps.sessions() as session:
             store = deps.notices(session)
@@ -338,6 +445,14 @@ def create_connections_router(deps: ConnectionsApiDeps) -> APIRouter:
                 if body.connection_id is not None:
                     view = await resolve_with_candidate(
                         store, acceptance_id, body.connection_id, now
+                    )
+                elif body.outside is not None:
+                    view = await resolve_for_outside(
+                        store,
+                        deps.store(session),
+                        acceptance_id,
+                        now=now,
+                        **body.outside.model_dump(),
                     )
                 else:
                     assert body.job_ref is not None

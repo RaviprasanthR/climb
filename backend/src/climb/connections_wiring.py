@@ -4,20 +4,27 @@ with the search module's jobs and contacts and the drafts module's outreach reco
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import ColumnElement, select
+from sqlalchemy import ColumnElement, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from climb.connections.application.acceptances import AcceptanceReading, take_acceptance
+from climb.connections.application.acceptances import (
+    AcceptanceReading,
+    UndoError,
+    take_acceptance,
+)
 from climb.connections.application.notices import OPEN_OUTCOMES, OpenAcceptance
 from climb.connections.application.requests import ConnectionView, ContactView
 from climb.connections.domain.matching import Candidate
+from climb.connections.domain.reasons import OutsideRequest
+from climb.connections.domain.reasons import name_key as outside_name_key
 from climb.connections.domain.status import WAIT, RequestDates, StatusChange
 from climb.connections.infra.models import ConnectionAcceptanceRow, ConnectionRequestRow
 from climb.connections.infra.repos import ConnectionRequestsRepo
 from climb.drafts.infra.models import OutreachRecordRow
-from climb.drafts_wiring import job_company_id
+from climb.drafts_wiring import SqlSentStore, job_company_id
 from climb.mail.domain.acceptances import Acceptance
 from climb.search.domain.contacts import link_key, name_key
 from climb.search.infra.models import ContactRow, JobRow
@@ -48,25 +55,38 @@ class SqlRequestStore:
         row = await ConnectionRequestsRepo(self._session).for_record(record_id)
         return None if row is None else row.id
 
+    async def open_outside(self, recipient_key: str, source_key: str) -> UUID | None:
+        row = await ConnectionRequestsRepo(self._session).open_outside(recipient_key, source_key)
+        return None if row is None else row.id
+
+    async def add_outside(self, request: OutsideRequest, *, undo_until: datetime) -> UUID:
+        row = await ConnectionRequestsRepo(self._session).add_outside(request, undo_until)
+        return row.id
+
     async def views_for_job(self, job_id: UUID) -> list[ConnectionView] | None:
         job = await self._session.get(JobRow, job_id)
         if job is None or job.state == "deleted":
             return None
         return await _views(self._session, ConnectionRequestRow.job_id == job_id)
 
-    async def views(self, status: str | None) -> list[ConnectionView]:
-        if status is None:
-            return await _views(self._session)
-        return await _views(self._session, ConnectionRequestRow.status == status)
+    async def views(self, status: str | None, kind: str | None = None) -> list[ConnectionView]:
+        conditions = [
+            *([ConnectionRequestRow.status == status] if status else []),
+            *([ConnectionRequestRow.reason == kind] if kind else []),
+        ]
+        return await _views(self._session, *conditions)
 
 
 async def _views(session: AsyncSession, *conditions: ColumnElement[bool]) -> list[ConnectionView]:
     rows = await session.execute(
         select(ConnectionRequestRow, ContactRow, JobRow, OutreachRecordRow.undo_until)
-        .join(OutreachRecordRow, OutreachRecordRow.id == ConnectionRequestRow.outreach_record_id)
-        .join(JobRow, JobRow.id == ConnectionRequestRow.job_id)
+        .outerjoin(
+            OutreachRecordRow, OutreachRecordRow.id == ConnectionRequestRow.outreach_record_id
+        )
+        .outerjoin(JobRow, JobRow.id == ConnectionRequestRow.job_id)
         .outerjoin(ContactRow, ContactRow.id == ConnectionRequestRow.contact_id)
-        .where(JobRow.state != "deleted", *conditions)  # a deleted job takes them away (FR-020)
+        # a deleted job takes its requests away (FR-020); one without a job has none to lose
+        .where(or_(JobRow.id.is_(None), JobRow.state != "deleted"), *conditions)
         .order_by(ConnectionRequestRow.sent_on.desc(), ConnectionRequestRow.created_at.desc())
         .execution_options(populate_existing=True)
     )
@@ -120,11 +140,83 @@ class SqlAcceptanceStore:
             row.remind_on = on
             await self._session.flush()
 
+    async def recording_undo_until(self, request_id: UUID) -> datetime | None:
+        row = await self._request(request_id)
+        return None if row is None else row.recording_undo_until
+
+    async def remove_request(self, request_id: UUID) -> None:
+        await ConnectionRequestsRepo(self._session).remove(request_id)
+
+    async def open_for_person(self, job_id: UUID, person_key: str) -> UUID | None:
+        rows = await self._session.scalars(
+            select(ConnectionRequestRow).where(
+                ConnectionRequestRow.job_id == job_id,
+                ConnectionRequestRow.status.in_(("pending", "accepted")),
+            )
+        )
+        return next((r.id for r in rows if outside_name_key(r.contact_name) == person_key), None)
+
+    async def apply_attach(
+        self,
+        request_id: UUID,
+        job_id: UUID,
+        *,
+        job_before: dict[str, Any],
+        job_after: dict[str, Any],
+        undo_until: datetime,
+    ) -> None:
+        """The request moves onto the job; what it had as a post or posting is kept in
+        ``previous`` so Undo can put it back (research R9)."""
+        row = await self._request(request_id)
+        if row is None:
+            return
+        row.previous = {
+            "attached": {
+                "reason": row.reason,
+                "source_link": row.source_link,
+                "source_title": row.source_title,
+                "source_company": row.source_company,
+                "recipient_key": row.recipient_key,
+                "source_key": row.source_key,
+                "job_before": job_before,
+                "job_after": job_after,
+            }
+        }
+        row.undo_until = undo_until
+        row.reason = "job"
+        row.job_id = job_id
+        row.source_link = row.source_title = row.source_company = None
+        row.recipient_key = row.source_key = None
+        await self._session.flush()
+
+    async def _restore_attach(self, row: ConnectionRequestRow, kept: dict[str, Any]) -> None:
+        taken = kept["recipient_key"] and await ConnectionRequestsRepo(self._session).open_outside(
+            kept["recipient_key"], kept["source_key"]
+        )
+        if taken:
+            raise UndoError("already_recorded", "The same request was recorded again meanwhile.")
+        sent = SqlSentStore(self._session)
+        job_id, before, after = row.job_id, kept["job_before"], kept["job_after"]
+        if job_id is not None and before != after and await sent.job_status(job_id) == after:
+            await sent.restore_job_status(job_id, before)  # only while nothing changed it since
+        row.reason = kept["reason"]
+        row.job_id = None
+        row.source_link = kept["source_link"]
+        row.source_title = kept["source_title"]
+        row.source_company = kept["source_company"]
+        row.recipient_key = kept["recipient_key"]
+        row.source_key = kept["source_key"]
+        row.previous = {}
+        row.undo_until = None
+
     async def restore(self, request_id: UUID, previous: dict[str, str | None]) -> None:
         row = await self._request(request_id)
         if row is None:
             return
-        ConnectionRequestsRepo.restore_previous(row)
+        if row.previous.get("attached"):
+            await self._restore_attach(row, row.previous["attached"])
+        else:
+            ConnectionRequestsRepo.restore_previous(row)
         await self._session.flush()
 
     async def already_read(self, message_id: str) -> bool:
@@ -138,13 +230,17 @@ class SqlAcceptanceStore:
     async def pending_candidates(self) -> list[Candidate]:
         rows = await self._session.execute(
             select(
-                ConnectionRequestRow.id, ConnectionRequestRow.contact_name, ContactRow.linkedin_url
+                ConnectionRequestRow.id,
+                ConnectionRequestRow.contact_name,
+                ContactRow.linkedin_url,
+                ConnectionRequestRow.recipient_profile_link,
             )
             .outerjoin(ContactRow, ContactRow.id == ConnectionRequestRow.contact_id)
             .where(ConnectionRequestRow.status == "pending")
             .order_by(ConnectionRequestRow.created_at)
         )
-        return [Candidate(rid, name, link) for rid, name, link in rows]
+        # a request without a contact (008) is matched by the profile link it was recorded with
+        return [Candidate(rid, name, link or own) for rid, name, link, own in rows]
 
     async def add_acceptance(
         self,
@@ -174,9 +270,14 @@ class SqlAcceptanceStore:
             if request is None or request.contact_id is None
             else await self._session.get(ContactRow, request.contact_id)
         )
-        if contact is None or contact.linkedin_url:
-            return
         url = f"https://www.linkedin.com/in/{slug}"
+        if contact is None:  # no contact: the request keeps the link itself (008 R4)
+            if request is not None and not request.recipient_profile_link:
+                request.recipient_profile_link = url
+                await self._session.flush()
+            return
+        if contact.linkedin_url:
+            return
         taken = await ContactsRepo(self._session).find_by_link_key(
             contact.company_id, link_key(url)
         )
@@ -293,13 +394,16 @@ class SqlAcceptanceSink:
 
 
 def _view(
-    request: ConnectionRequestRow, contact: ContactRow | None, job: JobRow, record_undo: datetime
+    request: ConnectionRequestRow,
+    contact: ContactRow | None,
+    job: JobRow | None,
+    record_undo: datetime | None,
 ) -> ConnectionView:
     return ConnectionView(
         id=request.id,
-        job_id=job.id,
-        job_title=job.title,
-        company=job.company_name,
+        job_id=None if job is None else job.id,
+        job_title=None if job is None else job.title,
+        company=None if job is None else job.company_name,
         contact=None
         if contact is None
         else ContactView(contact.id, contact.name, contact.role, contact.linkedin_url),
@@ -310,6 +414,13 @@ def _view(
         messaged_on=request.messaged_on,
         closed_on=request.closed_on,
         # a status change has its own Undo (R4); before any, Undo removes the recording
-        undo_until=request.undo_until or record_undo,
+        undo_until=request.undo_until or request.recording_undo_until or record_undo,
         outreach_record_id=request.outreach_record_id,
+        reason=request.reason,
+        source_link=request.source_link,
+        source_title=request.source_title,
+        source_company=request.source_company,
+        recipient_role=request.recipient_role,
+        recipient_profile_link=request.recipient_profile_link,
+        note=request.note,
     )

@@ -10,10 +10,6 @@ import { Section } from '@/features/jobs/Section'
 import { PasteJobDialog } from '@/features/jobs/PasteJobDialog'
 import { firstMissingStep, setupIsDone } from '@/features/home/setup'
 import { DuplicatesPanel } from './DuplicatesPanel'
-import { ApplicationsNotice } from '@/features/home/ApplicationsNotice'
-import { WaitingUpdates } from '@/features/home/WaitingUpdates'
-import { ConnectionNotices } from '@/features/home/ConnectionNotices'
-import { ReviewNotice } from '@/features/home/ReviewNotice'
 import { HomeTabs } from './HomeTabs'
 import { Pill } from './Pill'
 import { SearchOverview, SearchPanel } from './SearchPanel'
@@ -158,7 +154,10 @@ export function JobCardItem({ job }: { job: JobCard }) {
         className={`ht-row cursor-pointer border-t border-divider align-top ${open ? 'bg-raised' : ''}`}
         onClick={toggle}
         onKeyDown={(event) => {
-          if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+          if (
+            event.target === event.currentTarget &&
+            (event.key === 'Enter' || event.key === ' ')
+          ) {
             event.preventDefault()
             toggle()
           }
@@ -212,7 +211,11 @@ export function JobCardItem({ job }: { job: JobCard }) {
           )}
         </td>
         <td role="cell" data-label="Posted" className="px-3 py-2 whitespace-nowrap">
-          {job.posted_at ? formatDate(job.posted_at) : <span className="text-muted-small">Not set</span>}
+          {job.posted_at ? (
+            formatDate(job.posted_at)
+          ) : (
+            <span className="text-muted-small">Not set</span>
+          )}
         </td>
         <td role="cell" data-label="Source" className="px-3 py-2">
           {source ? (
@@ -226,7 +229,11 @@ export function JobCardItem({ job }: { job: JobCard }) {
             <span className="text-muted-small">Not set</span>
           )}
         </td>
-        <td role="cell" className="px-3 py-2 md:whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+        <td
+          role="cell"
+          className="px-3 py-2 md:whitespace-nowrap"
+          onClick={(e) => e.stopPropagation()}
+        >
           <PipelineControl
             id={job.id}
             state={job.state}
@@ -408,10 +415,6 @@ export function ExplorePage() {
           </Button>
         )}
       </div>
-      <ReviewNotice />
-      <ApplicationsNotice />
-      <WaitingUpdates />
-      <ConnectionNotices />
       <HomeTabs />
       {adding && <PasteJobDialog onClose={() => setAdding(false)} />}
       {setupDone && <SearchPanel />}

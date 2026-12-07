@@ -97,7 +97,7 @@ test('US6_check_for_updates_journey', async ({ page, request }) => {
   await expect
     .poll(async () => (await pipeline(request)).find((j) => j.company_name === 'Cyberdyne Analytics')?.outcome)
     .toBe('rejected')
-  await page.reload()
+  await page.goto('/actions') // notices live in the Actions tab
   await page.getByRole('button', { name: '1 update from email' }).click()
   const notice = page.getByRole('region', { name: 'Updates from email' })
   await expect(notice).toContainText('Cyberdyne Analytics')

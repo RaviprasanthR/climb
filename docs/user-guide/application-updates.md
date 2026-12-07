@@ -11,7 +11,7 @@ When Gmail is connected, Climb reads the emails you get about your applications 
 
 ## What changes
 
-- The job moves or is marked automatically, and a line says what happened. Open **N updates from email** on Home or Jobs.
+- The job moves or is marked automatically, and a line says what happened. Open **N updates from email** in **Jobs → Actions** (a red dot on the tab means something new).
 - A rejection, an offer or a closed role is an outcome on the job, not a stage. The job keeps its stage and shows the outcome.
 - An interview adds a round. The same interview with a new time moves that round's time. An interview that was already booked is not added twice.
 - A job never moves backwards. An older step (an "under review" email after an interview) is recorded and changes nothing. A job that already has an outcome is never reopened: another email about it waits for you.
@@ -24,7 +24,7 @@ Each change has **Undo** for 7 days. Undo puts the job back exactly as it was. I
 
 ## Emails that wait
 
-An email waits when Climb cannot tell which job it is about (two could match, none does, or the company is missing), when the AI is not sure, or when the job already has an outcome. They are listed under **Emails waiting for you** on Home and Jobs, with the sender, the subject, the date and the reason. For each one you can:
+An email waits when Climb cannot tell which job it is about (two could match, none does, or the company is missing), when the AI is not sure, or when the job already has an outcome. They are listed under **Emails waiting for you** in **Jobs → Actions**, with the sender, the subject, the date and the reason. For each one you can:
 
 - **This is the job**: choose the job. Your choice is always applied.
 - **Add as new**: only for an application or a rejection.
@@ -32,7 +32,7 @@ An email waits when Climb cannot tell which job it is about (two could match, no
 
 ## Corrections
 
-If Climb read an email wrong, use **Not right?** on its line (on Home, or in the job's **Updates from email**) and choose **Not a job email** or what it really was. Climb undoes the wrong change (within 7 days), applies the right one and remembers your answer for the same sender and subject shape. The shape is the subject with the company, the role and numbers taken out. Settings → Gmail lists what is remembered, and each one can be removed.
+If Climb read an email wrong, use **Not right?** on its line (in **Jobs → Actions**, or in the job's **Updates from email**) and choose **Not a job email** or what it really was. Climb undoes the wrong change (within 7 days), applies the right one and remembers your answer for the same sender and subject shape. The shape is the subject with the company, the role and numbers taken out. Settings → Gmail lists what is remembered, and each one can be removed.
 
 ## The two buttons
 

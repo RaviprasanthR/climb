@@ -107,7 +107,7 @@ LinkedIn's real job-alert digest and job-suggestion emails are read with their c
 
 ### Edge Cases
 
-- **Acceptance for a request never recorded** (sent before this feature, or not recorded): Home shows one notice "<name> (<headline>) accepted your connection request. Record it for a job?"; the person picks a job and it is recorded as Accepted (contact added to the job's company as in FR-005), or dismisses it. Nothing is recorded without a job (Ravi, 2026-12-01).
+- **Acceptance for a request never recorded** (sent before this feature, or not recorded): Home shows one notice "<name> (<headline>) accepted your connection request. Record it for a job?"; the person picks a job and it is recorded as Accepted (contact added to the job's company as in FR-005), or dismisses it. Nothing is recorded without a job (Ravi, 2026-12-01). *Superseded by 008 (2026-12-06): it can also be recorded for a LinkedIn post or a job posting.*
 - **The same person for two jobs**: one request per contact and job; an acceptance matching both asks which one.
 - **Recording a second request to the same contact for the same job** while one is Pending or Accepted: refused with "already recorded", showing the existing one. After Gave up, a new request may be recorded.
 - **A request recorded after its acceptance email was already read** (the person records it late): the earlier acceptance is not re-read; the person can mark it Accepted by hand.
@@ -123,7 +123,7 @@ LinkedIn's real job-alert digest and job-suggestion emails are read with their c
 **Recording requests**
 
 - **FR-001**: The person MUST be able to record a LinkedIn connection request against a job, from the job page and by telling Mikasa, with the recipient (a contact of the job's company, or a new one with a name and, optionally, a role and LinkedIn profile link) and the date sent (default today, never in the future).
-- **FR-002**: Every request MUST belong to exactly one job; Climb MUST NOT record requests without a job.
+- **FR-002**: Every request MUST belong to exactly one job; Climb MUST NOT record requests without a job. *Superseded by 008 FR-001: every request has a reason (a listed job, a LinkedIn post or a job posting outside the list).*
 - **FR-003**: Recording a request MUST NOT require a draft. A connection note Mikasa drafted and the person marked sent (004 FR-020) MUST create the same Pending request; at most one open request (Pending or Accepted) MAY exist per contact and job.
 - **FR-004**: Recording a request MUST mark the job inquired via connection request when it is not yet in the pipeline, and MUST leave a job that is already inquired or applied in its state (004 FR-023).
 - **FR-005**: A new contact created for a request MUST be added to the job's company, and adding a company that is not on the list MUST be confirmed by the person first (004 FR-024). A contact with the same name at that company MUST be offered instead of creating a second one.

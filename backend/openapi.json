@@ -419,6 +419,20 @@
         "title": "AssistantStatusOut",
         "type": "object"
       },
+      "AttachIn": {
+        "properties": {
+          "job_ref": {
+            "maxLength": 60,
+            "title": "Job Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_ref"
+        ],
+        "title": "AttachIn",
+        "type": "object"
+      },
       "AuthorizeModel": {
         "properties": {
           "authorize_url": {
@@ -1205,7 +1219,14 @@
             "type": "string"
           },
           "job": {
-            "$ref": "#/components/schemas/JobOut"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "last_change_on": {
             "format": "date",
@@ -1224,15 +1245,74 @@
             ],
             "title": "Messaged On"
           },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
           "outreach_record_id": {
-            "format": "uuid",
-            "title": "Outreach Record Id",
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outreach Record Id"
+          },
+          "reason": {
+            "enum": [
+              "job",
+              "post",
+              "posting"
+            ],
+            "title": "Reason",
             "type": "string"
+          },
+          "recipient_profile_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Profile Link"
+          },
+          "recipient_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Role"
           },
           "sent_on": {
             "format": "date",
             "title": "Sent On",
             "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/climb__connections__api__connections__SourceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "enum": [
@@ -1259,7 +1339,12 @@
         },
         "required": [
           "id",
+          "reason",
           "job",
+          "source",
+          "recipient_role",
+          "recipient_profile_link",
+          "note",
           "contact",
           "contact_name",
           "sent_on",
@@ -4413,6 +4498,192 @@
         "title": "OutreachOut",
         "type": "object"
       },
+      "OutsideIn": {
+        "description": "A request for a post or a posting; the rules (and the limits) are in ``reasons.py``.",
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason": {
+            "maxLength": 20,
+            "title": "Reason",
+            "type": "string"
+          },
+          "recipient_name": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Name"
+          },
+          "recipient_profile_link": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Profile Link"
+          },
+          "recipient_role": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Role"
+          },
+          "sent_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent On"
+          },
+          "source_company": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Company"
+          },
+          "source_link": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Link"
+          },
+          "source_title": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "OutsideIn",
+        "type": "object"
+      },
+      "OutsideResolveIn": {
+        "description": "The rest of a request without a job; the name and profile link come from the email.",
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason": {
+            "maxLength": 20,
+            "title": "Reason",
+            "type": "string"
+          },
+          "recipient_role": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Role"
+          },
+          "source_company": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Company"
+          },
+          "source_link": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Link"
+          },
+          "source_title": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "OutsideResolveIn",
+        "type": "object"
+      },
       "PasteOut": {
         "properties": {
           "applied_on": {
@@ -6078,6 +6349,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ConnectionNewContactIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outside": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutsideResolveIn"
               },
               {
                 "type": "null"
@@ -8421,11 +8702,49 @@
         "title": "SentIn",
         "type": "object"
       },
+      "climb__connections__api__connections__SourceOut": {
+        "properties": {
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "link": {
+            "title": "Link",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "link",
+          "title",
+          "company"
+        ],
+        "title": "SourceOut",
+        "type": "object"
+      },
       "climb__connections__api__connections__StatusIn": {
         "properties": {
           "status": {
             "enum": [
               "accepted",
+              "messaged",
               "gave_up"
             ],
             "title": "Status",
@@ -10353,7 +10672,7 @@
     },
     "/api/v1/connections": {
       "get": {
-        "description": "Every recorded request across jobs, newest first, for the Connections tab (FR-018).",
+        "description": "Every recorded request, newest first, for the Connections tab (FR-018). ``kind`` is its\nreason: a listed job, a post or a posting (008 FR-015).",
         "operationId": "all_connections_api_v1_connections_get",
         "parameters": [
           {
@@ -10376,6 +10695,27 @@
                 }
               ],
               "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "job",
+                    "post",
+                    "posting"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
             }
           }
         ],
@@ -10406,6 +10746,46 @@
           }
         },
         "summary": "All Connections",
+        "tags": [
+          "connections"
+        ]
+      },
+      "post": {
+        "description": "The person sent a request because of a LinkedIn post or a job posting outside the\nlist; record it (008 FR-001). No job, company or contact is created.",
+        "operationId": "record_outside_api_v1_connections_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutsideIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Outside",
         "tags": [
           "connections"
         ]
@@ -10521,6 +10901,60 @@
           }
         },
         "summary": "Notices",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/v1/connections/{request_id}/attach": {
+      "post": {
+        "description": "Put a request for a post or posting on a listed job later (008 FR-017); Undo for 7\ndays returns it.",
+        "operationId": "attach_api_v1_connections__request_id__attach_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Attach",
         "tags": [
           "connections"
         ]
@@ -10672,7 +11106,7 @@
     },
     "/api/v1/connections/{request_id}/undo": {
       "post": {
-        "description": "Undo the request's last status change (FR-006).",
+        "description": "Undo the request's last status change (FR-006). A request without a job that has no\nstatus change left is removed with its recording: 204 (008 FR-008).",
         "operationId": "undo_change_api_v1_connections__request_id__undo_post",
         "parameters": [
           {
@@ -10696,6 +11130,9 @@
               }
             },
             "description": "Successful Response"
+          },
+          "204": {
+            "description": "The request was removed."
           },
           "422": {
             "content": {

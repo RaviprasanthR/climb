@@ -28,12 +28,16 @@ async def test_FR007_a_refused_change_is_409_not_allowed(env: Env) -> None:
     assert refused.json()["reason"] == "not_allowed"
 
 
-async def test_FR009_only_accepted_or_gave_up_can_be_set(env: Env) -> None:
+async def test_FR009_a_listed_job_request_is_messaged_by_its_recorded_message(env: Env) -> None:
     request_id = await env.record(env.job_id, f"contact:{env.contact_id}")
     response = await env.client.post(
         f"/api/v1/connections/{request_id}/status", json={"status": "messaged"}
     )
-    assert response.status_code == 422
+    assert (response.status_code, response.json()["reason"]) == (409, "use_recorded_message")
+    unknown = await env.client.post(
+        f"/api/v1/connections/{request_id}/status", json={"status": "lost"}
+    )
+    assert unknown.status_code == 422
 
 
 async def test_unknown_request_is_404(env: Env) -> None:

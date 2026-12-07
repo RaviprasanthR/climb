@@ -425,6 +425,15 @@ Later screens, each added by its feature: Search rules · Companies · Jobs (mat
 - **Notices** (waiting more than 7 days, accepted without a message, an unmatched acceptance) are
   computed on read, so nothing is scheduled and Home shows them.
 - **Tokens** never leave `mail/` (`tests/security/connections/test_no_tokens_leak.py`).
+- **Reasons (feature 008)**: a request has a `reason` on the same table: `job` (as above), `post` or
+  `posting`. The last two have no job, outreach record or contact; the person's name, optional
+  role, profile link, the post or posting link, title, company and a note live on the row
+  (`connections/domain/reasons.py` holds the pure rules; check constraints tie each reason to its
+  fields; one partial unique index keeps one open request per person and link). Matching, notices,
+  statuses and Undo are the same code for all three; the matcher reads a request's own profile link
+  when it has no contact. A request is recorded by `POST /connections` or by Mikasa
+  (`record_outside_connection_request`), removed by its own 7-day Undo, and can later be attached to
+  a listed job (`POST /connections/{id}/attach`). Links are validated and never opened.
 
 ## 10d. Application updates from email (feature 007)
 

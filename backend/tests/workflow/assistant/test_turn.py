@@ -72,9 +72,11 @@ class FakeClaims:
 
     unbacked_words: tuple[str, ...] = ()
     checked: list[str] = field(default_factory=list)
+    typed: list[str] = field(default_factory=list)
 
-    async def unbacked(self, text: str, context: str) -> list[str]:
+    async def unbacked(self, text: str, context: str, names: str = "") -> list[str]:
         self.checked.append(text)
+        self.typed.append(names)
         return [w for w in self.unbacked_words if w in text]
 
 
@@ -203,8 +205,8 @@ async def test_FR023_each_round_logged(sessions: async_sessionmaker[AsyncSession
     async with sessions() as session:
         rows = list(await session.scalars(select(LlmCallRow).order_by(LlmCallRow.created_at)))
     assert [(r.task, r.prompt_name, r.prompt_version, r.outcome) for r in rows] == [
-        ("mikasa_turn", "mikasa_chat", "2", "ok"),
-        ("mikasa_turn", "mikasa_chat", "2", "ok"),
+        ("mikasa_turn", "mikasa_chat", "3", "ok"),
+        ("mikasa_turn", "mikasa_chat", "3", "ok"),
     ]
 
 
@@ -373,6 +375,7 @@ async def test_FR018a_unbacked_claim_repaired_then_replaced(
     events = await turn(deps(sessions, llm, catalog, claims), await conversation(sessions), "?")
 
     assert done(events).text == "You know Python."
+    assert claims.typed == ["?", "?"]  # 008: names the person typed may be used, both checks
     assert NoticeEvent("checking_profile", "Checking against your profile…") in events
     # nothing held for the check was streamed
     assert [e.delta for e in events if isinstance(e, TextEvent)] == []

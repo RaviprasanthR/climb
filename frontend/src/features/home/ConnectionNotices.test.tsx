@@ -184,14 +184,17 @@ describe("ConnectionNotices", () => {
     ]);
     renderIt();
     expect(
-      await screen.findByText(/record it for a job\?/i),
+      await screen.findByText(/record it for a job, a post or a posting\?/i),
     ).toBeInTheDocument();
 
+    await userEvent.click(
+      await screen.findByRole("button", { name: "A job in my list" }),
+    );
     await userEvent.selectOptions(
       await screen.findByRole("combobox", { name: "Job for Priya Rao" }),
       "j9",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Record it" }));
+    await userEvent.click(screen.getByRole("button", { name: "Record" }));
     await waitFor(() => expect(posts).toHaveLength(1));
     expect(posts[0]).toEqual({
       url: "/api/v1/connections/acceptances/a2/resolve",
@@ -336,5 +339,162 @@ describe("ConnectionNotices", () => {
         body: { kind: "accepted_stale" },
       },
     ]);
+  });
+});
+
+const outside = (over: Record<string, unknown> = {}) =>
+  connection({
+    id: "o1",
+    reason: "post",
+    job: null,
+    contact: null,
+    contact_name: "Priya Rao",
+    source: {
+      link: "https://www.linkedin.com/posts/p-1",
+      title: null,
+      company: null,
+    },
+    note: "backend team, mentioned Go",
+    outreach_record_id: null,
+    ...over,
+  });
+
+describe("ConnectionNotices for a request without a job (008)", () => {
+  it("US3_AS1_AS4_SC004 an accepted post request says what it was for and opens the prepared turn", async () => {
+    const posts = stub([
+      { kind: "accepted", connection: outside(), acceptance: null },
+    ]);
+    const heard: CustomEvent[] = [];
+    window.addEventListener(
+      PREPARE_EVENT,
+      (e) => heard.push(e as CustomEvent),
+      { once: true },
+    );
+    renderIt();
+    expect(
+      await screen.findByText(
+        /Priya Rao accepted your connection request \(Post by Priya Rao\): send your message\?/,
+      ),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Write the message" }),
+    );
+    expect(heard[0]?.detail.text).toMatch(
+      /Write a short LinkedIn message to Priya Rao/,
+    );
+    expect(heard[0]?.detail.text).toMatch(/Use the note I saved on that request/);
+    expect(heard[0]?.detail.text).not.toMatch(/backend team, mentioned Go/);
+    expect(heard[0]?.detail.text).not.toMatch(/http/);
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(posts[0]?.url).toBe("/api/v1/connections/o1/notice-answered");
+  });
+
+  it("US4_AS3_FR012 the waiting notice names the posting", async () => {
+    stub([
+      {
+        kind: "waiting",
+        connection: outside({
+          reason: "posting",
+          source: {
+            link: "https://careers.globex.example/42",
+            title: "Backend Engineer",
+            company: "Globex",
+          },
+          status: "pending",
+          days_since_change: 9,
+        }),
+        acceptance: null,
+      },
+    ]);
+    renderIt();
+    expect(
+      await screen.findByText(
+        /Priya Rao has not answered your connection request \(Backend Engineer at Globex\) for 9 days/,
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("US4_AS5 the second question about a post request names it", async () => {
+    stub([
+      {
+        kind: "accepted_stale",
+        connection: outside({ days_since_change: 8 }),
+        acceptance: null,
+      },
+    ]);
+    renderIt();
+    expect(
+      await screen.findByText(
+        /Priya Rao accepted 8 days ago \(Post by Priya Rao\) and no message is recorded/,
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("US3_AS3_SC003 two candidates are named by what each was for", async () => {
+    stub([
+      {
+        kind: "acceptance",
+        connection: null,
+        acceptance: {
+          id: "a1",
+          name: "Priya Rao",
+          headline: null,
+          outcome: "ambiguous",
+          candidates: [
+            connection({
+              id: "c1",
+              status: "pending",
+              contact_name: "Priya Rao",
+            }),
+            outside({ status: "pending" }),
+          ],
+        },
+      },
+    ]);
+    renderIt();
+    expect(
+      await screen.findByRole("button", { name: "Backend Engineer at Acme" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Post by Priya Rao" }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("an unmatched acceptance offers a post or a posting (008 US5)", () => {
+  it("US5_AS1_AS2 opens the dialog with the name from the email and records it", async () => {
+    const posts = stub([
+      {
+        kind: "acceptance",
+        connection: null,
+        acceptance: {
+          id: "a1",
+          name: "Sam Lee",
+          headline: "Recruiter at Globex",
+          outcome: "unmatched",
+          candidates: [],
+        },
+      },
+    ]);
+    renderIt();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "A post or posting" }),
+    );
+    expect(screen.queryByLabelText("Name")).toBeNull(); // the email gave it
+    await userEvent.type(
+      screen.getByLabelText("Post link"),
+      "https://www.linkedin.com/posts/sam-hiring",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Record" }));
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(posts[0]).toEqual({
+      url: "/api/v1/connections/acceptances/a1/resolve",
+      body: {
+        outside: {
+          reason: "post",
+          source_link: "https://www.linkedin.com/posts/sam-hiring",
+        },
+      },
+    });
   });
 });

@@ -437,7 +437,9 @@ describe('ExplorePage', () => {
 
     expect(await screen.findByText('Company: Acme')).toBeInTheDocument()
     await waitFor(() => {
-      const first = calls.find((c) => c.path.startsWith('/jobs?'))
+      const first = calls.find(
+        (c) => c.path.startsWith('/jobs?list=explore') && !c.path.endsWith('sort=newest'), // not a tab dot
+      )
       expect(first?.path).toContain('company_id=c1')
       expect(first?.path).not.toContain('area')
     })

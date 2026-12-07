@@ -71,7 +71,7 @@ describe('ReviewNotice', () => {
     ])
   })
 
-  it.each(['/', '/pipeline'])(
+  it.each(['/actions', '/?view=connections'])(
     'US5 AS2 %s shows the count and links to the review page',
     async (path) => {
       stub(items(1))
@@ -85,14 +85,14 @@ describe('ReviewNotice', () => {
 
   it('US5 AS2 several items are counted', async () => {
     stub(items(3))
-    renderAt('/')
+    renderAt('/actions')
 
     expect(await screen.findByRole('link', { name: '3 items need your review' })).toBeVisible()
   })
 
   it('US5 AS3 no notice when nothing waits', async () => {
     stub([])
-    renderAt('/')
+    renderAt('/actions')
     await screen.findByRole('navigation', { name: 'Jobs tabs' })
 
     expect(screen.queryByText(/your review/)).not.toBeInTheDocument()

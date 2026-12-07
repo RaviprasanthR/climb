@@ -4,7 +4,7 @@ import { PipelineChart } from './PipelineChart'
 import { OverviewLayout } from '@/components/OverviewLayout'
 import { SourceTag } from '@/components/SourceTag'
 import { tagOfSourceKind } from '@/components/sourceTagKinds'
-import { Link, useSearchParams } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import {
   ArrowUpRight,
   ExternalLink,
@@ -16,10 +16,6 @@ import {
   Users,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ApplicationsNotice } from '@/features/home/ApplicationsNotice'
-import { WaitingUpdates } from '@/features/home/WaitingUpdates'
-import { ConnectionNotices } from '@/features/home/ConnectionNotices'
-import { ReviewNotice } from '@/features/home/ReviewNotice'
 import { InterviewPanel } from '@/features/jobs/interview/InterviewPanel'
 import { LeaveGuard } from '@/features/jobs/interview/LeaveGuard'
 import { outcomeStatus, roundStatus } from '@/features/jobs/interview/roundStatus'
@@ -28,7 +24,6 @@ import { useUnsavedRegistry, type UnsavedRegistry } from '@/features/jobs/interv
 import { EditJobDialog } from '@/features/jobs/EditJobDialog'
 import { resumeName } from '@/features/jobs/resume/resumeApi'
 import { CheckForUpdates } from './CheckForUpdates'
-import { ConnectionsTab } from './ConnectionsTab'
 import { HomeTabs } from './HomeTabs'
 import { formatDay, usePipelineJobs, useJob, type JobCard } from './api'
 
@@ -164,7 +159,10 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
         className={`ht-row cursor-pointer border-t border-divider align-top ${open ? 'bg-raised' : ''}`}
         onClick={toggle}
         onKeyDown={(event) => {
-          if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+          if (
+            event.target === event.currentTarget &&
+            (event.key === 'Enter' || event.key === ' ')
+          ) {
             event.preventDefault()
             toggle()
           }
@@ -221,44 +219,16 @@ function Row({ job, registry }: { job: JobCard; registry: UnsavedRegistry }) {
   )
 }
 
-const VIEWS = [
-  { key: 'jobs', label: 'Jobs' },
-  { key: 'connections', label: 'Connections' },
-] as const
-
-/** Jobs or Connections inside In pipeline (005 FR-018: no new main navigation item). The choice is
- * kept in the address so a reload or a link opens the same one. */
-function ViewSwitch({ view, onChange }: { view: string; onChange: (key: string) => void }) {
-  return (
-    <div role="tablist" aria-label="In pipeline views" className="flex gap-1">
-      {VIEWS.map(({ key, label }) => (
-        <button
-          key={key}
-          type="button"
-          role="tab"
-          aria-selected={view === key}
-          className={`rounded-md px-3 py-1.5 text-sm font-medium ${
-            view === key ? 'bg-raised text-foreground' : 'text-muted-small hover:text-link'
-          }`}
-          onClick={() => onChange(key)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/** Every job marked as applied or inquired, newest first, as a table whose rows open up; or every
- * connection request recorded, in the Connections view. */
+/** Every job marked as applied or inquired, newest first, as a table whose rows open up.
+ * Connection requests and notices live in the Actions tab. */
 export function PipelinePage() {
-  const [params, setParams] = useSearchParams()
-  const view = params.get('view') === 'connections' ? 'connections' : 'jobs'
+  const [params] = useSearchParams()
   const jobs = usePipelineJobs()
   const registry = useUnsavedRegistry()
   const items = jobs.data?.pages.flatMap((page) => page.items) ?? []
 
   let body
+  if (params.get('view') === 'connections') return <Navigate to="/actions" replace /> // old links
   if (jobs.isPending) body = <p>Loading…</p>
   else if (jobs.isError) body = <p role="alert">Could not load your pipeline.</p>
   else if (items.length === 0)
@@ -308,23 +278,11 @@ export function PipelinePage() {
         <h1 className="text-2xl font-semibold">Jobs</h1>
         <CheckForUpdates />
       </div>
-      <ReviewNotice />
-      <ApplicationsNotice />
-      <WaitingUpdates />
-      <ConnectionNotices />
       <LeaveGuard when={registry.any} />
       <HomeTabs />
-      <ViewSwitch
-        view={view}
-        onChange={(key) => setParams(key === 'jobs' ? {} : { view: key })}
-      />
-      {view === 'connections' ? (
-        <ConnectionsTab />
-      ) : (
-        <OverviewLayout label="Pipeline overview" overview={<PipelineChart />} overviewFirst>
-          {body}
-        </OverviewLayout>
-      )}
+      <OverviewLayout label="Pipeline overview" overview={<PipelineChart />} overviewFirst>
+        {body}
+      </OverviewLayout>
     </section>
   )
 }

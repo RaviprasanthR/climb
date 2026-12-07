@@ -77,9 +77,11 @@ class ProfileClaimsChecker(Protocol):
     in ``text`` that the confirmed profile does not back. Empty when the reply is fine.
 
     ``context`` is what the turn's other actions returned (job titles, company names, dates):
-    a reply may name those, but never claim them as the person's own experience."""
+    a reply may name those, but never claim them as the person's own experience. ``names`` is
+    what the person typed this turn: a name they gave ("write to Priya Rao") may be used, while
+    numbers and skills they type still need the profile."""
 
-    async def unbacked(self, text: str, context: str) -> list[str]: ...
+    async def unbacked(self, text: str, context: str, names: str = "") -> list[str]: ...
 
 
 @dataclass(frozen=True, slots=True)
