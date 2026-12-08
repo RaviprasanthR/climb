@@ -131,7 +131,7 @@ describe('CompaniesPage', () => {
     ).toBeTruthy()
   })
 
-  it('an icon opens the company site in a new tab, and a company without one has none', async () => {
+  it('the name opens the company site in a new tab, and a company without one has no link', async () => {
     renderPage((call) =>
       call.path.startsWith('/companies')
         ? {
@@ -150,7 +150,8 @@ describe('CompaniesPage', () => {
     expect(link).toHaveAttribute('href', 'https://acme.example.com')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'noreferrer noopener')
-    expect(link).toHaveAttribute('title', 'Company site')
+    expect(link).toHaveAttribute('title', 'Open company site')
+    expect(link).toHaveTextContent('Acme') // the name itself is the link
     const nolink = screen.getByRole('listitem', { name: 'Nolink' })
     expect(within(nolink).queryByRole('link', { name: /website/i })).toBeNull()
   })
@@ -488,16 +489,17 @@ describe('CompaniesPage', () => {
       expect(careers).toHaveAttribute('target', '_blank')
     })
 
-    it('only the company site has an icon on the row', async () => {
+    it('the company name opens the company site; the row has no site icon', async () => {
       renderPage(list)
       const row = await screen.findByRole('listitem', { name: 'Acme' })
 
       expect(within(row).queryByRole('link', { name: 'Open Acme careers page' })).toBeNull()
       const site = within(row).getByRole('link', { name: 'Open Acme website' })
       expect(site).toHaveAttribute('href', 'https://acme.example.com')
-      expect(site).toHaveAttribute('title', 'Company site')
       expect(site).toHaveAttribute('target', '_blank')
-      expect(site.querySelector('svg')).not.toBeNull()
+      expect(site).toHaveTextContent('Acme')
+      expect(site.querySelector('svg')).toBeNull()
+      expect(within(row).getAllByRole('link')).toHaveLength(1)
     })
 
     it('a company with only a website still has the icon', async () => {
@@ -545,7 +547,7 @@ describe('CompaniesPage', () => {
             name,
           }),
         ).toHaveClass(colour)
-      tone('Open Acme website', 'text-subtle')
+      tone('Details for Acme', 'text-subtle')
       tone('Edit Acme', 'text-subtle')
       expect(within(row).queryByRole('button', { name: /^Hide / })).toBeNull()
     })

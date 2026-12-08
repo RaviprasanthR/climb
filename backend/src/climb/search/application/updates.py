@@ -183,11 +183,24 @@ def _job_fields(job: KnownJob) -> dict[str, Any]:
 
 
 async def apply_update(
-    store: UpdatesStore, update: JobUpdate, now: datetime, reading_id: UUID | None = None
+    store: UpdatesStore,
+    update: JobUpdate,
+    now: datetime,
+    reading_id: UUID | None = None,
+    thread_job: KnownJob | None = None,
 ) -> UpdateOutcome:
+    """``thread_job`` is the job an earlier email of the same thread was put on: a reminder or a
+    reply whose company or role reads differently still belongs to it."""
     if update.event == "applied":
         return await _applied(store, update, now)
     found = await find_job(store, update)
+    if (
+        isinstance(found, UpdateOutcome)
+        and found.reason in ("no_job", "no_company")
+        and thread_job is not None
+        and thread_job.state in PIPELINE
+    ):
+        found = thread_job
     if isinstance(found, UpdateOutcome):
         if update.event == "rejected" and found.reason == "no_job" and update.company:
             return await _rejected_new_job(store, update, now)

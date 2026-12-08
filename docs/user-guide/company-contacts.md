@@ -5,8 +5,8 @@ The Companies page keeps, for each company, the people you know there and one pr
 ## 1. See and edit
 
 - Each row shows the company, its city, an **Applied** or **Inquired** chip when you have marked a job there as applied or inquired (Applied wins), the number of contacts, and the start of your note.
-- The company name opens the company's website; the globe icon opens the website and the briefcase icon the careers page.
-- The arrow on the right opens the row: every detail Climb has about the company, then its contacts and the note. Add, edit or delete a contact there; only the name is required. LinkedIn links must be web addresses (`https://…`).
+- The company name opens the company's website in a new tab; the careers page link is in the row's details.
+- The arrow on the right, or a click anywhere else on the row, opens the row: every detail Climb has about the company, then its contacts and the note. Add, edit or delete a contact there; only the name is required. LinkedIn links must be web addresses (`https://…`).
 - Click a column title to sort (click again to reverse it). Sorting by **Pipeline** puts Applied first, then Inquired. Use the search box to find a company by name or city.
 - On a job's page, the people you know at that company are shown with the job.
 

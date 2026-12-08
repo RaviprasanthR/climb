@@ -2,7 +2,7 @@ import {
   ArrowDown,
   ArrowUp,
   Building2,
-  Globe,
+  ChevronDown,
   Pencil,
   Plus,
   Radar,
@@ -244,8 +244,8 @@ function CompanyRow({ company }: { company: Company }) {
         showPanel || editing || confirming ? '' : 'hover:bg-raised'
       }`}
     >
-      {/* A click anywhere on the row opens or closes it; the name is the same switch for the
-          keyboard. Links and buttons in the row keep their own job. */}
+      {/* A click anywhere on the row opens or closes it; the arrow is the same switch for the
+          keyboard. The name opens the company site; links and buttons keep their own job. */}
       <div
         className={`flex min-h-8 cursor-pointer flex-wrap items-center gap-x-4 gap-y-1 ${COLUMNS}`}
         onClick={(event) => {
@@ -256,15 +256,20 @@ function CompanyRow({ company }: { company: Company }) {
       >
         <div className="min-w-0">
           <h2 className="min-w-0 font-semibold md:truncate">
-            <button
-              type="button"
-              aria-expanded={showPanel}
-              aria-label={`Details for ${company.name}`}
-              onClick={() => setShowPanel(!showPanel)}
-              className="max-w-full rounded text-left hover:text-link md:truncate focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {company.name}
-            </button>
+            {company.website ? (
+              <a
+                href={safeHttpUrl(company.website)}
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Open company site"
+                aria-label={`Open ${company.name} website`}
+                className="max-w-full rounded hover:text-link hover:underline md:truncate focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {company.name}
+              </a>
+            ) : (
+              company.name
+            )}
             {company.hidden && <span className="ml-2 text-sm text-muted-small">(hidden)</span>}
           </h2>
         </div>
@@ -292,26 +297,18 @@ function CompanyRow({ company }: { company: Company }) {
         <div className="ml-auto flex justify-end gap-1 md:ml-0">
           {!editing && !confirming && (
             <>
-              {company.website ? (
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="icon-sm"
-                  className="text-subtle hover:bg-raised hover:text-foreground"
-                >
-                  <a
-                    href={safeHttpUrl(company.website)}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    title="Company site"
-                    aria-label={`Open ${company.name} website`}
-                  >
-                    <Globe aria-hidden />
-                  </a>
-                </Button>
-              ) : (
-                <span className="size-7" aria-hidden />
-              )}
+              <IconButton
+                title={showPanel ? 'Hide details' : 'Show details'}
+                label={`Details for ${company.name}`}
+                tone="text-subtle hover:bg-raised hover:text-foreground"
+                aria-expanded={showPanel}
+                onClick={() => setShowPanel(!showPanel)}
+              >
+                <ChevronDown
+                  aria-hidden
+                  className={`transition-transform motion-reduce:transition-none ${showPanel ? 'rotate-180' : ''}`}
+                />
+              </IconButton>
               <IconButton
                 title="Edit"
                 label={`Edit ${company.name}`}
@@ -500,8 +497,10 @@ export function CompaniesPage() {
     )
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col">
-      <div className="shrink-0 space-y-3">
+    <section className="flex min-h-0 flex-1 flex-col gap-4">
+      {/* keeps the same scrollbar strip as the list below, so the button ends where the table
+          ends; the 4px of padding leaves room for focus rings inside the clip */}
+      <div className="-m-1 shrink-0 space-y-3 overflow-y-hidden p-1 [scrollbar-gutter:stable]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold">Companies</h1>
           <label className="relative min-w-48 flex-1 sm:max-w-sm">
